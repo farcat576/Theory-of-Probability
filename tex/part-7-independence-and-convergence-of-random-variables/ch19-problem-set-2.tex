@@ -1,0 +1,90 @@
+\chapter{Problem Set 2 (April 5)}
+\label{ch:problem_set_2}
+
+\begin{problem}
+	Let $\{A_n : n \geq 1\}$ be a sequence of events such that $P(A_n) \to 0$ as $n \to \infty$ and
+	\[ \sum_{n=1}^\infty P(A_n^C \cap A_{n+1})<\infty \]
+	Show that the $A_n$'s occur finitely often with probability $1$.
+	\begin{soltwo}
+		Suppose that $\omega \in A_n$ for infinitely many $n$. There are two cases:
+		\begin{itemize}
+			\item $\omega \notin A_n$ for only finitely many $n$. Then $\omega \in \liminf_n A_n$
+			\item $\omega \notin A_n$ for infinitely many $n$. After every such $n$ there is some $m>n$ with $\omega \in A_m$. If $m$ is the smallest one, then $\omega \in A_{m-1}^C \cap A_m$. So $\omega \in A_n^C \cap A_{n+1}$ for infinitely many $n$
+		\end{itemize}
+		Hence $\limsup_n A_n \subseteq (\liminf_n A_n) \cup \limsup_n (A_n^C \cap A_{n+1})$. By \Cref{lem:limsup_events}, $P(\liminf_n A_n) \leq \liminf_n P(A_n)=0$. By the first Borel-Cantelli lemma (\Cref{thm:borel_cantelli_1}), $P(\limsup_n (A_n^C \cap A_{n+1}))=0$. So $P(\limsup_n A_n)=0$.
+	\end{soltwo}
+\end{problem}
+
+\begin{problem}
+	On $\NN$, the set of all positive integers, a point $i$ is painted blue with probability $\frac12$ and red with probability $\frac12$, independently of other points. Show that, with probability $1$, there are infinitely many stretches of two blues separated by five reds.
+	\begin{soltwo}
+		For $i \geq 0$, let $A_i$ be the event that among the points $7i+1,\ldots,7i+7$, the first and the last one are blue and the other five are red. Then $P(A_i)=\frac{1}{2^7}$. The events $A_0,A_1,\ldots$ are independent, as they depend on disjoint sets of points. As $\sum_{i=0}^\infty P(A_i)=\infty$, by the second Borel-Cantelli lemma (\Cref{thm:borel_cantelli_2}) infinitely many of the $A_i$ occur with probability $1$. Each of them gives a different stretch.
+	\end{soltwo}
+\end{problem}
+
+\begin{problem}
+	Let $(\Omega,\mathcal F,P)$ be a probability space and let $A \in \mathcal F$ be such that $P(A)>0$. Define $\mathcal F_A=\{B \cap A : B \in \mathcal F\}$.
+	\begin{enumerate}[i)]
+		\item Show that $\mathcal F_A$ is a $\sigma$-algebra on $A$.
+		\item Let $P_A$ be defined by $P_A(C)=\frac{P(C)}{P(A)}$ for $C \in \mathcal F_A$. Show that $(A,\mathcal F_A,P_A)$ is a probability space.
+	\end{enumerate}
+	\begin{soltwo}
+		\begin{enumerate}[i)]
+			\item $\mathcal F_A$ is the trace of $\mathcal F$ on $A$ from Lecture 3. We have $A=\Omega \cap A \in \mathcal F_A$. If $B \cap A \in \mathcal F_A$, then $A \setminus (B \cap A)=B^C \cap A \in \mathcal F_A$. If $B_n \cap A \in \mathcal F_A$ for $n \geq 1$, then $\cup_{n \geq 1} (B_n \cap A)=(\cup_{n \geq 1} B_n) \cap A \in \mathcal F_A$.
+			\item As $A \in \mathcal F$, $\mathcal F_A \subseteq \mathcal F$ and so $P_A$ is well-defined and non-negative. Also, $P_A(\phi)=0$ and $P_A(A)=\frac{P(A)}{P(A)}=1$. If $C_n \in \mathcal F_A$, $n \geq 1$, are disjoint, then
+			\[ P_A\left(\bigcup_{n \geq 1} C_n\right)=\frac{1}{P(A)} P\left(\bigcup_{n \geq 1} C_n\right)=\sum_{n \geq 1} \frac{P(C_n)}{P(A)}=\sum_{n \geq 1} P_A(C_n) \]
+		\end{enumerate}
+	\end{soltwo}
+\end{problem}
+
+\begin{problem}
+	Let $Y_1,Y_2,\ldots$ be i.i.d. (independent and identically distributed) random variables given by $Y_1=j$ with probability $\frac{1}{10}$ for $j \in \{0,1,\ldots,9\}$. Let
+	\[ X_n=\sum_{i=1}^n Y_i \cdot 10^{-i} \]
+	Show that $X_n$ converges almost surely to $X$, where $X$ has a uniform distribution over the interval $[0,1]$.
+	\begin{soltwo}
+		For every $\omega$, $X_n(\omega)$ is non-decreasing in $n$ and at most $\sum_{i=1}^\infty 9 \cdot 10^{-i}=1$. So $X_n$ converges pointwise, and hence almost surely, to $X=\sum_{i=1}^\infty Y_i \cdot 10^{-i} \in [0,1]$. Being a limit of random variables, $X$ is a random variable.
+
+		We show that $F_X(x)=x$ $\forall x \in [0,1)$. As $X \in [0,1]$, we then have $F_X(x)=0$ for $x<0$ and $F_X(x)=1$ for $x \geq 1$, which is the cdf of the uniform distribution on $[0,1]$.
+
+		Let $k \in \NN$. By independence, every string of $k$ digits has probability $10^{-k}$. So $X_k$ takes each of the values $j \cdot 10^{-k}$, $0 \leq j<10^k$, with probability $10^{-k}$. Moreover,
+		\[ X_k \leq X \leq X_k+\sum_{i=k+1}^\infty 9 \cdot 10^{-i}=X_k+10^{-k} \]
+		Fix $x \in [0,1)$ and let $m=\floor{10^k x}$, so that $m \cdot 10^{-k} \leq x<(m+1) \cdot 10^{-k}$.
+		\begin{itemize}
+			\item If $X \leq x$, then $X_k \leq x$ and so $X_k \leq m \cdot 10^{-k}$. Thus $F_X(x) \leq (m+1) \cdot 10^{-k} \leq x+10^{-k}$
+			\item If $X_k \leq (m-1) \cdot 10^{-k}$, then $X \leq m \cdot 10^{-k} \leq x$. Thus $F_X(x) \geq m \cdot 10^{-k} \geq x-10^{-k}$
+		\end{itemize}
+		Taking $k \to \infty$, $F_X(x)=x$.
+	\end{soltwo}
+\end{problem}
+
+\begin{problem}
+	Show that:
+	\begin{enumerate}[i)]
+		\item $X_n \xrightarrow{L^r} X \implies \EE[X_n^r] \to \EE[X^r]$ for $r \geq 1$
+		\item $X_n \xrightarrow{L^1} X \implies \EE[X_n] \to \EE[X]$. Is the converse true?
+		\item $X_n \xrightarrow{L^2} X \implies \Var(X_n) \to \Var(X)$
+	\end{enumerate}
+	(Assume that $\EE[|X|^r]<\infty$ in i), with $r=1$ in ii) and $r=2$ in iii). If $r$ is not an integer, assume also that $X_n,X \geq 0$ in i), so that the powers are defined.)
+	\begin{soltwo}
+		\begin{enumerate}[i)]
+			\item Let $\varphi(x)=x^r$, defined on $\RR$ if $r$ is an integer and on $[0,\infty)$ otherwise. As $|\varphi'(x)|=r|x|^{r-1}$, by the mean value theorem
+			\[ |\varphi(x)-\varphi(y)| \leq r|x-y|(|x|+|y|)^{r-1} \]
+			We use two elementary inequalities for $a,b \geq 0$ and $\eps>0$:
+			\[ ab^{r-1} \leq \eps b^r+\eps^{1-r} a^r \quad\text{and}\quad (a+b)^r \leq 2^r(a^r+b^r) \]
+			For the first one, if $a \leq \eps b$ then $ab^{r-1} \leq \eps b^r$, and otherwise $b<\frac a\eps$ and $ab^{r-1} \leq \eps^{1-r} a^r$. The second one holds as $a+b \leq 2\max\{a,b\}$.
+
+			Let $D_n=|X_n-X|$, so that $\EE[D_n^r] \to 0$. As $|X_n|+|X| \leq D_n+2|X|$,
+			\begin{align*}
+				|X_n^r-X^r| &\leq rD_n(D_n+2|X|)^{r-1} \\
+				&\leq r\eps(D_n+2|X|)^r+r\eps^{1-r} D_n^r \\
+				&\leq r\eps 2^r(D_n^r+2^r|X|^r)+r\eps^{1-r} D_n^r
+			\end{align*}
+			The right hand side has finite expectation for all large $n$. Hence so does $|X_n^r| \leq |X_n^r-X^r|+|X|^r$, and taking expectations and $n \to \infty$,
+			\[ \limsup_{n \to \infty} |\EE[X_n^r]-\EE[X^r]| \leq \limsup_{n \to \infty} \EE[|X_n^r-X^r|] \leq r\eps 4^r \EE[|X|^r] \]
+			As $\eps>0$ was arbitrary, $\EE[X_n^r] \to \EE[X^r]$
+			\item This is i) with $r=1$. The converse is not true. Let $X=0$ and let $X_n=1$ or $X_n=-1$ with probability $\frac12$ each. Then $\EE[X_n]=0=\EE[X]$, but $\EE[|X_n-X|]=1$ $\forall n \geq 1$
+			\item Let $D_n=|X_n-X|$. As $0 \leq \Var(D_n)=\EE[D_n^2]-(\EE[D_n])^2$, we have $\EE[D_n] \leq \sqrt{\EE[D_n^2]} \to 0$, i.e. $X_n \xrightarrow{L^1} X$. Similarly, $\EE[|X|] \leq \sqrt{\EE[X^2]}<\infty$. By ii), $\EE[X_n] \to \EE[X]$, and by i) with $r=2$, $\EE[X_n^2] \to \EE[X^2]$. So
+			\[ \Var(X_n)=\EE[X_n^2]-(\EE[X_n])^2 \to \EE[X^2]-(\EE[X])^2=\Var(X) \]
+		\end{enumerate}
+	\end{soltwo}
+\end{problem}

@@ -77,7 +77,15 @@ Here is a short overview of what you might expect to see in each part.
 	\pitch{part:integration}{November 13 to December 11}{Lectures 21 to 27}
 	We construct sets which are not \buzzword{measurable}, and then return to the integral.
 	We define the \buzzword{expectation} of a random variable, prove that the integral is linear and monotone,
-	and finish with the \buzzword{convergence theorems} which tell us when limits and integrals can be exchanged.
+	and prove the \buzzword{convergence theorems} which tell us when limits and integrals can be exchanged.
+	The part ends with a comparison between the Lebesgue integral and the \buzzword{Riemann integral}.
+
+	\pitch{part:independence}{February 7 to April 27}{Lectures 28 to 33 and Problem Sets 2 and 3, given by Dr.\ Rahul Roy}
+	We study \buzzword{independent} events and random variables.
+	The \buzzword{Borel-Cantelli lemmas} tell us which events occur infinitely often,
+	and we apply them to \buzzword{random walks} and \buzzword{normal numbers}.
+	We then prove \buzzword{Kolmogorov's zero-one law} and compare the ways in which random variables can converge.
+	The part ends with two problem sets and a problem session, which gives a first look at the \buzzword{central limit theorem}.
 \end{itemize}
 
 \needspace{8\baselineskip}
@@ -159,7 +167,9 @@ so feel free to skip this and come back when something looks unfamiliar.
 
 \subsection{Limits of sets}
 $A_n \uparrow A$ means that $A_1 \subseteq A_2 \subseteq \cdots$ and $\cup_{n \geq 1} A_n=A$. \\
-Similarly, $A_n \downarrow A$ means that $A_1 \supseteq A_2 \supseteq \cdots$ and $\cap_{n \geq 1} A_n=A$.
+Similarly, $A_n \downarrow A$ means that $A_1 \supseteq A_2 \supseteq \cdots$ and $\cap_{n \geq 1} A_n=A$. \\
+For any sequence of sets, $\limsup_n A_n$ is the set of points which are in infinitely many $A_n$,
+and $\liminf_n A_n$ is the set of points which are in all but finitely many $A_n$.
 
 \subsection{Measures and infinity}
 \begin{itemize}
@@ -169,6 +179,7 @@ Similarly, $A_n \downarrow A$ means that $A_1 \supseteq A_2 \supseteq \cdots$ an
 	which is why we check that a measure is finite before we subtract it.
 	\ii $\mu^*$ is an outer measure and $\mathcal M(\mu^*)$ is the collection of $\mu^*$-measurable sets.
 	\ii $\mathcal L$ is the Lebesgue measure.
+	\ii $\nu \ll \mu$ means that $\nu$ is absolutely continuous with respect to $\mu$.
 	\ii $\mathbf 1\{\cdots\}$ is $1$ if the statement in the brackets is true and $0$ otherwise,
 	and $\mathbf 1_A$ is the function with $\mathbf 1_A(\omega)=\mathbf 1\{\omega \in A\}$.
 	\ii $\ol\RR=\RR \cup \{-\infty,\infty\}$ is the extended real line, and $0 \cdot \infty=0$ inside integrals.
@@ -187,6 +198,9 @@ We also write $\{f>g\}$ for $\{\omega \mid f(\omega)>g(\omega)\}$.
 \subsection{Probability}
 $P$ is a probability measure, $P_X$ is the distribution of a random variable $X$ and $F_X$ is its cdf.
 $\EE[X]$ is the expectation of $X$ and $\Var(X)$ is its variance.
+In \Cref{part:independence}, $\mathcal F$ is the $\sigma$-algebra of events, and
+$\asto$, $\xrightarrow{P}$, $\xrightarrow{L^r}$ and $\xrightarrow{d}$ denote convergence
+almost surely, in probability, in the $r$th mean and in distribution.
 
 \subsection{Shorthand}
 \begin{itemize}

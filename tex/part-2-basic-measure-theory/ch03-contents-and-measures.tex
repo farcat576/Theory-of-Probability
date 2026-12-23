@@ -187,6 +187,8 @@ The following lemma is used over and over again later: a semiring is closed unde
 	Apply the induction hypothesis to the two unions of $n-1$ sets. The first gives all the terms with $n \notin \{i_1,\ldots,i_k\}$. The second, with its minus sign, gives all the terms with $n \in \{i_1,\ldots,i_k\}$ and $k \geq 2$, and $\mu(A_n)$ is the remaining term.
 \end{proof}
 
+\section{Lecture 4 (August 28): Continuity of contents}
+
 \begin{definition}[Monotone limits of sets]
 	\begin{enumerate}[i)]
 		\item $A_n \uparrow A$ if $A_n \subseteq A_{n+1}$ $\forall n \geq 1$ and $\cup_{n \geq 1} A_n=A$
@@ -218,7 +220,7 @@ The following lemma is used over and over again later: a semiring is closed unde
 
 The proof is the first topic of the next lecture.
 
-\section{Lecture 5 (August 31): Continuity of contents}
+\section{Lecture 5 (August 31): Continuity of contents, continued}
 
 \begin{proof}[Proof of \Cref{thm:continuity_equivalence}]
 	\textbf{i) $\implies$ ii):} Let $A_n,A \in \mathcal A$ be such that $A \subseteq \cup_{n \geq 1} A_n$. Let $B_n=A_n \setminus \cup_{i=1}^{n-1} A_i$, which are disjoint and satisfy $\cup_{n \geq 1} B_n=\cup_{n \geq 1} A_n$. Then $\{A \cap B_n\}$ are disjoint, $A \cap B_n \in \mathcal A$ $\forall n \geq 1$ and $A \cap B_n \subseteq B_n \subseteq A_n$. Using i) and monotonicity,

@@ -43,9 +43,7 @@ To pass to $\sigma$-finite measures, we restrict everything to sets of finite me
 	Now let $h \geq 0$. By definition, $\int_A h \, d\mu$ is the supremum of $\int_\Omega s \, d\mu$ over $s \in E^+$ with $s \leq h\,\mathbf 1_A$. Such an $s$ vanishes outside $A$, so $\int_\Omega s \, d\mu=\int_A s \, d\mu=\int_A s|_A \, d\mu|_A$, and $s|_A$ is a simple function on $A$ with $0 \leq s|_A \leq h|_A$. Conversely, every simple function on $A$ between $0$ and $h|_A$ is of this form, since we can extend it by $0$. So both integrals are suprema of the same set.
 \end{proof}
 
-\section{Lecture 25 (November 27): Monotone convergence and Fatou's lemma}
-
-\subsection{Comparing functions, continued}
+\section{Lecture 25 (November 27): Comparing functions, continued}
 
 \begin{proof}[Proof of \Cref{lem:restriction}, continued]
 	Let $h$ be such that $\int_\Omega h \, d\mu$ exists. Then $\int_A h \, d\mu$ exists by \Cref{lem:restricted_exists}. As $(h|_A)^+=h^+|_A$ and $(h|_A)^-=h^-|_A$, by the non-negative case
@@ -60,7 +58,7 @@ To pass to $\sigma$-finite measures, we restrict everything to sets of finite me
 	As $\mu_n$ is a finite measure on $(A_n,\mathcal A|_{A_n})$, $f_n \leq g_n$ $\mu_n$-a.e. by the first part of the proof. Hence $\mu(N \cap A_n)=\mu_n(\{\omega \in A_n \mid f_n(\omega)>g_n(\omega)\})=0$
 \end{proof}
 
-\subsection{Monotone convergence and Fatou's lemma}
+\section{Lecture 25 (November 27): Monotone convergence and Fatou's lemma}
 
 \begin{theorem}[Monotone Convergence Theorem]
 	\label{thm:mct}
@@ -80,6 +78,7 @@ To pass to $\sigma$-finite measures, we restrict everything to sets of finite me
 \end{proof}
 
 \begin{corollary}
+	\label{cor:series}
 	Let $h_n \geq 0$ a.e. $\forall n \in \NN$. Then $\int_\Omega \sum_{n \geq 1} h_n \, d\mu=\sum_{n \geq 1} \int_\Omega h_n \, d\mu$
 \end{corollary}
 
@@ -109,11 +108,10 @@ To pass to $\sigma$-finite measures, we restrict everything to sets of finite me
 	\end{enumerate}
 \end{proof}
 
-\section{Lecture 26 (November 29): Dominated convergence and inequalities}
-
-\subsection{Dominated convergence}
+\section{Lecture 26 (November 29): Dominated convergence}
 
 \begin{remark}
+	\label{rem:ae_order}
 	In Fatou's lemma, ``$f_n \geq f$ a.e.'' could mean two things: that for almost every $\omega$ we have $f_n(\omega) \geq f(\omega)$ $\forall n$, or that for every $n$ we have $f_n \geq f$ a.e. These are the same, because
 	\[ \{\omega : \exists n \text{ such that } f_n(\omega)<f(\omega)\}=\bigcup_{n \geq 1} \{\omega : f_n(\omega)<f(\omega)\} \]
 	is a countable union. So it has measure zero iff every set in the union has measure zero.
@@ -142,6 +140,7 @@ To pass to $\sigma$-finite measures, we restrict everything to sets of finite me
 \end{proof}
 
 \begin{corollary}[Bounded Convergence Theorem]
+	\label{cor:bct}
 	Let $\mu$ be a finite measure, and let $B \in \RR$ be such that $|f_n| \leq B$ a.e. $\forall n \geq 1$. If $f_n \to f$ a.e., then $\int_\Omega f_n \, d\mu \to \int_\Omega f \, d\mu \in \RR$
 \end{corollary}
 
@@ -155,7 +154,7 @@ To pass to $\sigma$-finite measures, we restrict everything to sets of finite me
 	\[ \int_\Omega f_n \, d\mu=n\mathcal L\left(\left(0,\frac1n\right)\right)=1 \;\forall n \geq 1 \quad\text{and}\quad \int_\Omega f \, d\mu=0 \]
 \end{example}
 
-\subsection{Markov's and Chebyshev's inequalities}
+\section{Lecture 26 (November 29): Markov's and Chebyshev's inequalities}
 
 \begin{theorem}[Markov's inequality]
 	\label{thm:markov}
@@ -181,24 +180,59 @@ To pass to $\sigma$-finite measures, we restrict everything to sets of finite me
 If $\mu=P$ is a probability measure and $f=X$ is a random variable, then $m=\EE[X]$ is the mean and $\sigma^2=\Var(X) \coloneqq \EE[(X-\EE[X])^2]$ is the variance of $X$. The two inequalities become
 \[ P(X \geq a) \leq \frac{\EE[X^p]}{a^p} \text{ (for $X \geq 0$)} \quad\text{and}\quad P(|X-\EE[X]| \geq k\sigma) \leq \frac{1}{k^2} \]
 
-\subsection{Expectation through the density}
+\section{Lecture 26 (November 29): Integrals with a parameter}
 
-We can finally recover the formula for the expectation which one sees in a first course.
+Suppose that $f$ also depends on a parameter $x$, and let $F(x)=\int_\Omega f(\omega,x) \, d\mu$. The Dominated Convergence Theorem tells us when $F$ is continuous, and when we can differentiate under the integral. We write $f(\cdot,x)$ for the function $\omega \mapsto f(\omega,x)$.
 
-\begin{theorem}
-	Let $X$ be a random variable with pdf $f_X$. If $\EE[X]$ exists, then
-	\[ \EE[X]=\int_{-\infty}^\infty x f_X(x) \, dx \]
-	where the right hand side is the integral of $x \mapsto x f_X(x)$ with respect to $\mathcal L$
+\begin{theorem}[Continuity under the integral]
+	\label{thm:parameter_continuity}
+	Let $(E,d)$ be a metric space, let $x_0 \in E$ and let $f : \Omega \times E \to \ol\RR$ be such that:
+	\begin{enumerate}[i)]
+		\item For every $x \in E$, $f(\cdot,x)$ is $\mathcal A$-$\mathcal B(\ol\RR)$ measurable
+		\item For almost every $\omega \in \Omega$, the function $x \mapsto f(\omega,x)$ is continuous at $x_0$
+		\item There is a measurable $h : (\Omega,\mathcal A) \to (\ol\RR,\mathcal B(\ol\RR))$ with $\int_\Omega h \, d\mu<\infty$ such that for almost every $\omega \in \Omega$, $|f(\omega,x)| \leq h(\omega)$ $\forall x \in E$
+	\end{enumerate}
+	Then $F : E \to \RR$ given by $F(x)=\int_\Omega f(\omega,x) \, d\mu$ is continuous at $x_0$
 \end{theorem}
 
-\begin{proof}[Proof (not in the lecture notes)]
-	By \Cref{thm:integral_measure}, $\nu(A)=\int_A f_X \, d\mathcal L$ is a measure on $(\RR,\mathcal B(\RR))$, and $\nu((-\infty,x])=F_X(x)=P_X((-\infty,x])$. So $\nu$ and $P_X$ are probability measures which agree on the $\pi$-system $\{(-\infty,x] \mid x \in \RR\}$, which generates $\mathcal B(\RR)$. By \Cref{thm:uniqueness_extension}, $P_X=\nu$.
-
-	Next, we claim that $\int_\RR g \, dP_X=\int_\RR g f_X \, d\mathcal L$ for every measurable $g \geq 0$. For $g=\mathbf 1_A$, this says $P_X(A)=\nu(A)$. By linearity it holds for simple functions, and by monotone convergence for all $g \geq 0$. Applying this to $x^+$ and $x^-$, and using the Image Measure Theorem,
-	\[ \EE[X]=\int_\Omega X \, dP=\int_\RR x \, dP_X=\int_\RR x^+ f_X \, d\mathcal L-\int_\RR x^- f_X \, d\mathcal L=\int_\RR x f_X(x) \, d\mathcal L \qedhere \]
+\begin{proof}
+	By iii) and \Cref{lem:dominated}, $F(x) \in \RR$ $\forall x \in E$. Let $x_n \in E$ be such that $x_n \to x_0$. It is enough to show that $F(x_n) \to F(x_0)$. Define $f_n(\omega)=f(\omega,x_n)$ and $g(\omega)=f(\omega,x_0)$, which are measurable by i). Then $|f_n| \leq h$ a.e. by iii), and $f_n \to g$ a.e. by ii). By the Dominated Convergence Theorem,
+	\[ \lim_{n \to \infty} F(x_n)=\lim_{n \to \infty} \int_\Omega f_n \, d\mu=\int_\Omega g \, d\mu=F(x_0) \qedhere \]
 \end{proof}
 
-\subsection{Recap}
+\begin{theorem}[Differentiation under the integral]
+	\label{thm:parameter_derivative}
+	Let $I \subseteq \RR$ be a non-empty open interval and let $f : \Omega \times I \to \RR$ be such that:
+	\begin{enumerate}[i)]
+		\item For every $x \in I$, $f(\cdot,x)$ is $\mathcal A$-$\mathcal B(\RR)$ measurable and $\int_\Omega f(\omega,x) \, d\mu \in \RR$
+		\item For almost every $\omega \in \Omega$, the function $x \mapsto f(\omega,x)$ is differentiable at every $x \in I$. We write $f'(\omega,x)$ for its derivative
+		\item There is a measurable $h : (\Omega,\mathcal A) \to (\ol\RR,\mathcal B(\ol\RR))$ with $\int_\Omega h \, d\mu<\infty$ such that for almost every $\omega \in \Omega$, $|f'(\omega,x)| \leq h(\omega)$ $\forall x \in I$
+	\end{enumerate}
+	Then $F : I \to \RR$ given by $F(x)=\int_\Omega f(\omega,x) \, d\mu$ is differentiable, and
+	\[ F'(x)=\int_\Omega f'(\omega,x) \, d\mu \quad \forall x \in I \]
+\end{theorem}
+
+\begin{proof}
+	Let $N \in \mathcal A$ be a null set such that ii) and iii) hold for every $\omega \notin N$. We set $f'(\omega,x)=0$ for $\omega \in N$, which does not affect any integral. Fix $x_0 \in I$ and any sequence $x_n \in I$ such that $x_n \to x_0$ and $x_n \neq x_0$. Define
+	\[ g_n(\omega)=\frac{f(\omega,x_n)-f(\omega,x_0)}{x_n-x_0} \]
+	By i), $g_n$ is measurable, and by ii), $g_n(\omega) \to f'(\omega,x_0)$ $\forall \omega \notin N$. In particular, $f'(\cdot,x_0)$ is measurable, as it is the limit of $g_n \mathbf 1_{N^C}$.
+
+	Let $\omega \notin N$. By the mean value theorem, for every $n \geq 1$ there is some $y_n(\omega) \in I$ between $x_n$ and $x_0$ such that $g_n(\omega)=f'(\omega,y_n(\omega))$. So $|g_n(\omega)| \leq h(\omega)$ by iii). Hence $|g_n| \leq h$ a.e. $\forall n \geq 1$, and by the Dominated Convergence Theorem
+	\[ \lim_{n \to \infty} \int_\Omega g_n \, d\mu=\int_\Omega f'(\omega,x_0) \, d\mu \in \RR \]
+	By i), $F(x_n)$ and $F(x_0)$ are real, and so by linearity
+	\[ \lim_{n \to \infty} \frac{F(x_n)-F(x_0)}{x_n-x_0}=\lim_{n \to \infty} \int_\Omega g_n \, d\mu=\int_\Omega f'(\omega,x_0) \, d\mu \]
+	As $x_0$ and the sequence $x_n$ were arbitrary, we are done.
+\end{proof}
+
+\begin{remark}
+	In iii), we need that for almost every $\omega$, $|f'(\omega,x)| \leq h(\omega)$ holds $\forall x \in I$. It is not enough that for every $x \in I$, $|f'(\cdot,x)| \leq h$ a.e., since the point $y_n(\omega)$ in the proof depends on $\omega$. Unlike in \Cref{rem:ae_order}, these two statements are different, as $I$ is uncountable.
+\end{remark}
+
+\section{Lecture 26 (November 29): Densities and a recap}
+
+We can also recover the formula for the expectation which one sees in a first course. If $X$ is a random variable with pdf $f_X$ and $\EE[X]$ exists, then
+\[ \EE[X]=\int_{-\infty}^\infty x f_X(x) \, dx \]
+We prove this in the next lecture (\Cref{thm:expectation_pdf}), after comparing Riemann and Lebesgue integrals.
 
 Here is what we have covered so far:
 \begin{itemize}
@@ -210,11 +244,33 @@ Here is what we have covered so far:
 	\ii The Lebesgue integral and expectation: definition, linearity, monotonicity and the convergence theorems (\Cref{ch:lebesgue_integral,ch:integral_properties,ch:convergence})
 \end{itemize}
 
+\section{Lecture 27 (December 11): Completion of a measure space}
+
+Let $\mathcal A \subseteq 2^\Omega$ be a semiring, let $\mu$ be a measure on $\sigma(\mathcal A)$ which is $\sigma$-finite on $\mathcal A$, and let $\mu^*$ be the outer measure induced by $\mu$. How much larger than $\sigma(\mathcal A)$ is $\mathcal M(\mu^*)$? The answer is that we only add subsets of null sets. Let
+\[ \mathcal N_\mu \coloneqq \{N' \subseteq \Omega : \exists N \in \sigma(\mathcal A) \text{ such that } N' \subseteq N \text{ and } \mu(N)=0\} \]
+
+\begin{theorem}[Completion]
+	\label{thm:completion}
+	Let $\mathcal A_{co} \coloneqq \{A' \cup N' : A' \in \sigma(\mathcal A),\; N' \in \mathcal N_\mu\}$. Then:
+	\begin{enumerate}[i)]
+		\item $\sigma(\mathcal A) \subseteq \mathcal A_{co}$
+		\item $\mathcal A_{co}$ is a $\sigma$-algebra
+		\item $\mathcal A_{co}=\mathcal M(\mu^*)$
+	\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+	i) holds as $\phi \in \mathcal N_\mu$. Parts ii) and iii) are \Cref{prob:completion}, which is solved in \Cref{app:sol_set_1}. Note that $\mu$ is the only extension of its restriction to $\mathcal A$ by \Cref{thm:uniqueness_extension}, so it is the measure given by the Carath\'eodory Extension Theorem.
+\end{proof}
+
+We call $\mathcal M(\mu^*)$ the completion of $\sigma(\mathcal A)$ with respect to $\mu$. For example, $\mathcal L(\RR^n)$ is the completion of $\mathcal B(\RR^n)$ with respect to the Lebesgue measure.
+
 \section{Lecture 27 (December 11): Functions which agree almost everywhere}
 
 Changing a measurable function on a null set may destroy its measurability with respect to $\mathcal A$. The next result says that this does not happen if we use $\mathcal M(\mu^*)$ instead, where $\mu^*$ is the outer measure induced by $\mu$.
 
 \begin{theorem}
+	\label{thm:ae_measurable}
 	Let $f : (\Omega,\mathcal A) \to (\Omega',\mathcal A')$ be measurable and let $g : \Omega \to \Omega'$ be such that $f=g$ $\mu$-a.e. Then $g$ is $\mathcal M(\mu^*)$-$\mathcal A'$ measurable
 \end{theorem}
 
@@ -223,5 +279,5 @@ Changing a measurable function on a null set may destroy its measurability with 
 	\[ g^{-1}(A)=\left(g^{-1}(A) \cap B\right) \cup \left(g^{-1}(A) \cap B^C\right) \]
 	Now $g^{-1}(A) \cap B^C=f^{-1}(A) \cap B^C \in \mathcal A \subseteq \mathcal M(\mu^*)$, as $f$ is $\mathcal A$-$\mathcal A'$ measurable and $B \in \mathcal A$.
 
-	For the other part (this last step is not in the lecture notes), as $\mu^*(B)=\mu(B)=0$ and $g^{-1}(A) \cap B \subseteq B$, we have $g^{-1}(A) \cap B \in \mathcal M(\mu^*)$ by \Cref{lem:null_sets}. So $g^{-1}(A) \in \mathcal M(\mu^*)$, which is a $\sigma$-algebra.
+	For the other part, as $\mu^*(B)=\mu(B)=0$ and $g^{-1}(A) \cap B \subseteq B$, we have $g^{-1}(A) \cap B \in \mathcal M(\mu^*)$ by \Cref{lem:null_sets}. So $g^{-1}(A) \in \mathcal M(\mu^*)$, which is a $\sigma$-algebra.
 \end{proof}

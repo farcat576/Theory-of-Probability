@@ -1,0 +1,236 @@
+\chapter{Independence and the Borel-Cantelli Lemmas}
+\label{ch:borel_cantelli}
+
+\emph{Lectures 28 to 33 and Problem Sets 2 and 3, which make up this part, were given by Dr.\ Rahul Roy.}
+
+From now on, $(\Omega,\mathcal F,P)$ is a probability space. The sets in $\mathcal F$ are called events.
+
+\section{Lecture 28 (February 7): Limits of events}
+
+\begin{definition}[Limsup and liminf of events]
+	Let $A_1,A_2,\ldots \in \mathcal F$. Define
+	\[ \limsup_{n \to \infty} A_n \coloneqq \bigcap_{n=1}^\infty \bigcup_{k=n}^\infty A_k \quad\text{and}\quad \liminf_{n \to \infty} A_n \coloneqq \bigcup_{n=1}^\infty \bigcap_{k=n}^\infty A_k \]
+\end{definition}
+
+If $\omega \in \limsup_n A_n$, then $\forall n \geq 1$, $\exists k \geq n$ such that $\omega \in A_k$. In other words, $\omega \in A_k$ for infinitely many $k$. If $\omega \in \liminf_n A_n$, then $\exists n \geq 1$ such that $\omega \in A_k$ $\forall k \geq n$. In other words, $\omega \in A_k$ except for finitely many $k$. So
+\[ \limsup_{n \to \infty} A_n=\{A_n \text{ occurs infinitely often}\} \quad\text{and}\quad \liminf_{n \to \infty} A_n=\{A_n \text{ occurs eventually}\} \]
+
+\begin{lemma}
+	\label{lem:limsup_events}
+	Let $A_1,A_2,\ldots \in \mathcal F$. Then:
+	\begin{enumerate}[a)]
+		\item $\liminf_{n \to \infty} A_n \subseteq \limsup_{n \to \infty} A_n$
+		\item $P(\liminf_n A_n) \leq \liminf_n P(A_n) \leq \limsup_n P(A_n) \leq P(\limsup_n A_n)$
+	\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+	Let $B_n=\cup_{k=n}^\infty A_k$ and $C_n=\cap_{k=n}^\infty A_k$, so that $B_n \downarrow \limsup_n A_n$ and $C_n \uparrow \liminf_n A_n$.
+	\begin{enumerate}[a)]
+		\item Let $m,n \in \NN$. If $\omega \in C_m$, then $\omega \in A_{\max\{m,n\}} \subseteq B_n$. So $C_m \subseteq B_n$ $\forall m,n \in \NN$, and hence $\cup_{m=1}^\infty C_m \subseteq \cap_{n=1}^\infty B_n$
+		\item As $C_n \subseteq A_n \subseteq B_n$, $P(C_n) \leq P(A_n) \leq P(B_n)$ by monotonicity. By semicontinuity of $P$, $P(C_n) \to P(\liminf_n A_n)$ and $P(B_n) \to P(\limsup_n A_n)$. Taking $\liminf$ and $\limsup$ of the two inequalities, we are done.
+	\end{enumerate}
+\end{proof}
+
+If $\limsup_n A_n=\liminf_n A_n=A$, then we write $A_n \to A$. By the lemma, $P(A_n) \to P(A)$ in this case.
+
+\section{Lecture 28 (February 7): Independent events}
+
+\begin{definition}[Independent events]
+	Let $A,B,A_1,A_2,\ldots$ be events.
+	\begin{enumerate}[i)]
+		\item Events $A$ and $B$ are independent if $P(A \cap B)=P(A)P(B)$
+		\item Events $A_1,\ldots,A_n$ are independent if for every non-empty $\{k_1,\ldots,k_j\} \subseteq [n]$,
+		\[ P(A_{k_1} \cap \cdots \cap A_{k_j})=\prod_{l=1}^j P(A_{k_l}) \]
+		\item Events $A_1,A_2,\ldots$ are independent if $A_1,\ldots,A_n$ are independent $\forall n \in \NN$
+	\end{enumerate}
+\end{definition}
+
+The next two examples show that we cannot leave out any of the subsets in ii).
+
+\begin{example}
+	[Pairwise independence is not enough]
+	Toss a fair coin 3 times. Let $A$, $B$ and $C$ be the events that tosses 1 and 2, tosses 1 and 3, and tosses 2 and 3 have the same outcome. Then $P(A)=P(B)=P(C)=\frac12$ and
+	\[ P(A \cap B)=P(B \cap C)=P(C \cap A)=\frac{2}{2^3}=\frac14 \]
+	So any two of these events are independent. But $P(A \cap B \cap C)=\frac14 \neq P(A)P(B)P(C)$, and so $A,B,C$ are not independent.
+\end{example}
+
+\begin{example}
+	[The product over all events is not enough]
+	Throw a fair die, and let $A=\{1,2,3,4\}$ and $B=C=\{4,5,6\}$. Then
+	\[ P(A \cap B \cap C)=P(\{4\})=\frac16=\frac23 \cdot \frac12 \cdot \frac12=P(A)P(B)P(C) \]
+	But $P(B \cap C)=\frac12 \neq P(B)P(C)$, and so $A,B,C$ are not independent.
+\end{example}
+
+\begin{sproblem}[Homework 1]
+	\label{prob:independent_complements}
+	Let $A$ and $B$ be independent. Show that $A^C$ and $B$, $A$ and $B^C$, and $A^C$ and $B^C$ are independent.
+\end{sproblem}
+
+\begin{soln}
+	As $B$ is the disjoint union of $A \cap B$ and $A^C \cap B$,
+	\[ P(A^C \cap B)=P(B)-P(A \cap B)=P(B)-P(A)P(B)=P(A^C)P(B) \]
+	So $A^C$ and $B$ are independent. By symmetry, $A$ and $B^C$ are independent. Applying the first part to $A$ and $B^C$, we see that $A^C$ and $B^C$ are independent.
+\end{soln}
+
+The same argument shows that if $A_1,\ldots,A_n$ are independent, then they remain independent if we replace any one of them by its complement. Repeating this, $A_1^C,\ldots,A_n^C$ are also independent.
+
+\needspace{10\baselineskip}
+
+\section{Lecture 28 (February 7): The Borel-Cantelli lemmas}
+
+\begin{theorem}[First Borel-Cantelli lemma]
+	\label{thm:borel_cantelli_1}
+	Let $A_1,A_2,\ldots$ be events. If $\sum_{n=1}^\infty P(A_n)<\infty$, then $P(\limsup_{n \to \infty} A_n)=0$
+\end{theorem}
+
+\begin{proof}
+	For every $n \in \NN$, $\limsup_m A_m \subseteq \cup_{k=n}^\infty A_k$. By monotonicity and $\sigma$-subadditivity,
+	\[ P\left(\limsup_{m \to \infty} A_m\right) \leq P\left(\bigcup_{k=n}^\infty A_k\right) \leq \sum_{k=n}^\infty P(A_k) \]
+	The right hand side is the tail of a convergent series, so it converges to $0$ as $n \to \infty$.
+\end{proof}
+
+\begin{example}
+	[When the series diverges]
+	If $\sum_{n=1}^\infty P(A_n)=\infty$, then both of the following can happen.
+	\begin{enumerate}[i)]
+		\item Let $\Omega=[0,1]$ with the Lebesgue measure and let $A_n=[0,\frac1n]$. Then $P(A_n)=\frac1n$ and the series diverges, but $\limsup_n A_n=\{0\}$ has probability zero
+		\item Let $P(A)>0$ and let $A_n=A$ $\forall n \in \NN$. Then $\sum_{n=1}^\infty P(A_n)=\infty$ and $\limsup_n A_n=A$ has positive probability
+	\end{enumerate}
+\end{example}
+
+For independent events, there is only one possibility.
+
+\begin{theorem}[Second Borel-Cantelli lemma]
+	\label{thm:borel_cantelli_2}
+	Let $A_1,A_2,\ldots$ be independent events. If $\sum_{n=1}^\infty P(A_n)=\infty$, then $P(\limsup_n A_n)=1$
+\end{theorem}
+
+\begin{proof}
+	By De Morgan's laws, $(\limsup_n A_n)^C=\cup_{n=1}^\infty B_n$, where $B_n=\cap_{k=n}^\infty A_k^C$. By $\sigma$-subadditivity, it is enough to show that $P(B_n)=0$ $\forall n \geq 1$. Recall that $1-x \leq e^{-x}$ $\forall x \in \RR$. As the events $A_k^C$ are independent, $\forall j \in \NN$ we have
+	\[ P(B_n) \leq P\left(\bigcap_{k=n}^{n+j} A_k^C\right)=\prod_{k=n}^{n+j} (1-P(A_k)) \leq \prod_{k=n}^{n+j} e^{-P(A_k)}=\exp\left(-\sum_{k=n}^{n+j} P(A_k)\right) \]
+	As $j \to \infty$, the right hand side converges to $0$, and so $P(B_n)=0$
+\end{proof}
+
+\section{Lecture 29 (February 14): Random walks on $\ZZ^d$}
+
+Let $e_1,\ldots,e_d$ be the standard unit vectors, and let $X_1,X_2,\ldots$ be independent steps with
+\[ P(X_n=e_i)=P(X_n=-e_i)=\frac{1}{2d} \quad \forall 1 \leq i \leq d \]
+The simple symmetric random walk on $\ZZ^d$ is $S_0=0$ and $S_n=X_1+\cdots+X_n$, which is the position of the walk at time $n$. How often does it return to $0$? This is only possible at even times, so let $E_n=\{S_{2n}=0\}$. We write $a_n \approx b_n$ if $\frac{a_n}{b_n} \to 1$, and use Stirling's formula $n! \approx n^n e^{-n} \sqrt{2\pi n}$. In particular,
+\begin{equation}
+	\label{eq:central_binomial}
+	\frac{1}{2^{2n}} \binom{2n}{n} \approx \frac{1}{2^{2n}} \cdot \frac{(2n)^{2n} e^{-2n} \sqrt{4\pi n}}{(n^n e^{-n} \sqrt{2\pi n})^2}=\frac{1}{\sqrt{\pi n}}
+\end{equation}
+
+\textbf{$d=1$:} The walk returns to $0$ at time $2n$ iff exactly $n$ of the $2n$ steps go to the right. So
+\[ \sum_{n=1}^\infty P(E_n)=\sum_{n=1}^\infty \binom{2n}{n} \frac{1}{2^{2n}}=\infty \]
+by comparison with $\sum_{n=1}^\infty \frac{1}{\sqrt{\pi n}}$.
+
+\textbf{$d=2$:} If $k$ steps go to the right, then $k$ steps go to the left, and $n-k$ steps each go up and down. So
+\begin{align*}
+	P(E_n)=\frac{1}{4^{2n}} \sum_{k=0}^n \frac{(2n)!}{k!\,k!\,(n-k)!\,(n-k)!} &= \frac{1}{4^{2n}} \binom{2n}{n} \sum_{k=0}^n \binom nk^2 \\
+	&= \left(\frac{1}{2^{2n}} \binom{2n}{n}\right)^2 \approx \frac{1}{\pi n}
+\end{align*}
+as $\sum_{k=0}^n \binom nk^2=\binom{2n}{n}$. So again, $\sum_{n=1}^\infty P(E_n)=\infty$.
+
+\textbf{$d=3$:} Similarly, with the sums taken over all $j,k,l \geq 0$ such that $j+k+l=n$,
+\[ P(E_n)=\frac{1}{6^{2n}} \sum_{j,k,l} \frac{(2n)!}{(j!\,k!\,l!)^2}=\frac{1}{2^{2n}} \binom{2n}{n} \sum_{j,k,l} \left(\frac{1}{3^n} \cdot \frac{n!}{j!\,k!\,l!}\right)^2 \]
+The numbers $p_{j,k,l}=\frac{1}{3^n} \cdot \frac{n!}{j!\,k!\,l!}$ are the probabilities of a multinomial distribution, so $\sum_{j,k,l} p_{j,k,l}=1$. Hence $\sum_{j,k,l} p_{j,k,l}^2 \leq m_n$, where $m_n=\max_{j,k,l} p_{j,k,l}$. If $n$ is divisible by $3$, the maximum occurs at $j=k=l=\frac n3$, and by Stirling's formula
+\[ m_n=\frac{1}{3^n} \cdot \frac{n!}{\left(\frac n3!\right)^3} \approx \frac{1}{3^n} \cdot \frac{n^n e^{-n} \sqrt{2\pi n}}{\left(\frac n3\right)^n e^{-n} \left(\frac{2\pi n}{3}\right)^{3/2}}=\frac{3^{3/2}}{2\pi n} \]
+Conditioning on the last trial shows that $m_{n+1} \leq m_n$. So there is a constant $K$ such that $m_n \leq \frac Kn$ $\forall n \in \NN$. Together with \eqref{eq:central_binomial}, for some constant $K'$,
+\[ \sum_{n=1}^\infty P(E_n) \leq \sum_{n=1}^\infty \frac{1}{2^{2n}} \binom{2n}{n} \cdot \frac Kn \leq \sum_{n=1}^\infty \frac{K'}{n\sqrt n}<\infty \]
+By the first Borel-Cantelli lemma, $P(\limsup_n E_n)=0$. So with probability $1$, the walk on $\ZZ^3$ returns to $0$ only finitely often.
+
+\begin{remark}
+	(Not in the lecture notes.) For $d=1$ and $d=2$, we cannot use the second Borel-Cantelli lemma, as the events $E_n$ are not independent. Still, the walk returns to $0$ infinitely often with probability $1$. Let $p$ be the probability that the walk ever returns to $0$. After each return, the walk starts afresh, so the probability of at least $k$ returns is $p^k$. The expected number of returns is therefore $\sum_{k=1}^\infty p^k$, but it is also $\sum_{n=1}^\infty P(E_n)=\infty$. This forces $p=1$, and then the walk returns at least $k$ times with probability $1$ for every $k$.
+\end{remark}
+
+\section{Lecture 29 (February 14): Random digits}
+
+Let $\Omega=(0,1]$, $\mathcal F=\mathcal B(\RR)|_{(0,1]}$ and let $P$ be the Lebesgue measure on $(0,1]$. Every $\omega \in \Omega$ has a unique non-terminating binary expansion
+\[ \omega=\sum_{i=1}^\infty \frac{d_i(\omega)}{2^i}=0.d_1(\omega)d_2(\omega)\ldots, \quad d_i(\omega) \in \{0,1\} \]
+Drawing $\omega \in \Omega$ uniformly is the same as tossing a fair coin infinitely often:
+
+\begin{lemma}
+	\label{lem:binary_digits}
+	$P(d_1=u_1,\ldots,d_n=u_n)=\frac{1}{2^n}$ $\forall n \in \NN$ and $u_1,\ldots,u_n \in \{0,1\}$. In particular, if $u_1,u_2,\ldots \in \{0,1\}$, then the events $\{d_i=u_i\}$, $i \in \NN$, are independent
+\end{lemma}
+
+\begin{proof}
+	As the expansion is non-terminating, $d_i(\omega)=u_i$ $\forall 1 \leq i \leq n$ iff
+	\[ \sum_{i=1}^n \frac{u_i}{2^i}<\omega \leq \sum_{i=1}^n \frac{u_i}{2^i}+\sum_{i=n+1}^\infty \frac{1}{2^i}=\sum_{i=1}^n \frac{u_i}{2^i}+\frac{1}{2^n} \]
+	which is an interval of length $\frac{1}{2^n}$. Summing over the other digits, the same formula holds for any $n$ positions, and this is independence.
+\end{proof}
+
+\begin{theorem}
+	Let $s \in \{0,1\}^k$ be a fixed string of length $k \geq 1$. With probability $1$, $s$ occurs infinitely often in the binary expansion of $\omega$
+\end{theorem}
+
+\begin{proof}
+	Break the digits of $\omega$ into blocks of length $k$, and let $A_i$ be the event that the $i$th block is equal to $s$. By \Cref{lem:binary_digits}, $P(A_i)=\frac{1}{2^k}$ and the $A_i$ are independent, since they depend on disjoint sets of digits. As $\sum_{i=1}^\infty P(A_i)=\infty$, $P(\limsup_i A_i)=1$ by the second Borel-Cantelli lemma.
+\end{proof}
+
+\begin{remark}
+	The same proof works in any base.
+\end{remark}
+
+\begin{definition}[Normal number]
+	$\omega \in (0,1]$ is called normal if $\displaystyle \lim_{n \to \infty} \frac1n \sum_{i=1}^n d_i(\omega)=\frac12$
+\end{definition}
+
+\begin{remark}
+	(Not in the lecture notes.) Many books call this ``simply normal in base $2$'', and use ``normal'' if every string of length $k$ occurs with frequency $b^{-k}$ in every base $b$.
+\end{remark}
+
+\section{Lecture 30 (February 21): Borel's normal number theorem}
+
+How many 1s are there among $d_1(\omega),\ldots,d_n(\omega)$? This is the number of heads in $n$ tosses of a fair coin. So the probability of exactly $k$ of them is $\binom nk \frac{1}{2^n}$. Let
+\[ N=\left\{\omega \in (0,1] \;\middle|\; \lim_{n \to \infty} \frac1n \sum_{i=1}^n d_i(\omega)=\frac12\right\} \]
+be the set of normal numbers.
+
+\begin{theorem}[Borel's normal number theorem]
+	\label{thm:normal_numbers}
+	$P(N)=1$
+\end{theorem}
+
+\subsection{Rademacher functions and a first attempt}
+
+\begin{definition}[Rademacher functions]
+	For $n \in \NN$, define $r_n(\omega)=2d_n(\omega)-1 \in \{-1,1\}$ and $S_n(\omega)=\sum_{i=1}^n r_i(\omega)$
+\end{definition}
+
+So $S_n$ is the location at time $n$ of a simple symmetric random walk on $\ZZ$. By \Cref{lem:binary_digits}, $(r_1,\ldots,r_n)$ is uniformly distributed on $\{-1,1\}^n$. Flipping the sign of one coordinate, we see that
+\begin{equation}
+	\label{eq:rademacher_moments}
+	\EE[r_1^{a_1} \cdots r_n^{a_n}]=\begin{cases} 1 & \text{if all } a_i \text{ are even} \\ 0 & \text{otherwise} \end{cases}
+\end{equation}
+Hence $\EE[S_n]=0$ and $\Var(S_n)=\EE[S_n^2]=\sum_{i=1}^n \EE[r_i^2]+2\sum_{i<j} \EE[r_i r_j]=n$. By Chebyshev's inequality,
+\[ P(|S_n| \geq n\eps) \leq \frac{\Var(S_n)}{n^2\eps^2}=\frac{1}{n\eps^2} \quad \forall \eps>0 \]
+As $S_n=2\sum_{i=1}^n d_i-n$, we have $\frac{S_n}{2n}=\frac1n \sum_{i=1}^n d_i-\frac12$. So using $2\eps$ in place of $\eps$,
+\[ P\left(\left|\frac1n \sum_{i=1}^n d_i-\frac12\right| \geq \eps\right)=P(|S_n| \geq 2n\eps) \leq \frac{1}{4n\eps^2} \to 0 \]
+This is called convergence in probability, and we write $\frac1n \sum_{i=1}^n d_i \xrightarrow{P} \frac12$. But this is weaker than the theorem, and as $\sum_{n=1}^\infty \frac1n=\infty$, we cannot use Borel-Cantelli. So we need a better bound.
+
+\subsection{The fourth moment}
+
+\begin{lemma}
+	\label{lem:fourth_moment}
+	$\EE[S_n^4]=3n^2-2n$
+\end{lemma}
+
+\begin{proof}
+	Expand $S_n^4=\left(\sum_{i=1}^n r_i\right)^4$. By \eqref{eq:rademacher_moments}, only the following terms have a non-zero expectation, which is $1$:
+	\begin{itemize}
+		\item $r_i^4$, of which there are $n$
+		\item $r_i^2 r_j^2$ with $i<j$. There are $\binom n2$ such pairs, and each one occurs $\binom 42=6$ times. So there are $6\binom n2=3n(n-1)$ such terms
+	\end{itemize}
+	All other terms, i.e. $r_i^3 r_j$, $r_i r_j r_l^2$ and $r_i r_j r_k r_l$ for distinct indices, have expectation $0$. So $\EE[S_n^4]=n+3n(n-1)=3n^2-2n$
+\end{proof}
+
+\begin{proof}[Proof of \Cref{thm:normal_numbers}]
+	As $\frac{S_n}{2n}=\frac1n \sum_{i=1}^n d_i-\frac12$, we have $N=\{\omega \mid \lim_{n \to \infty} \frac{S_n(\omega)}{n}=0\}$. Let $\eps>0$. By Markov's inequality (\Cref{thm:markov}) with $p=4$ and \Cref{lem:fourth_moment},
+	\[ P(|S_n| \geq n\eps) \leq \frac{\EE[S_n^4]}{n^4\eps^4}=\frac{3n^2-2n}{n^4\eps^4} \leq \frac{3}{n^2\eps^4} \]
+	So $\sum_{n=1}^\infty P(|S_n| \geq n\eps)<\infty$. By the first Borel-Cantelli lemma, $P(D_\eps)=0$, where
+	\[ D_\eps=\limsup_{n \to \infty} \{\omega \mid |S_n(\omega)| \geq n\eps\} \]
+	If $\omega \notin N$, then $\frac{S_n(\omega)}{n}$ does not converge to $0$. So $\exists m \in \NN$ such that $\left|\frac{S_n(\omega)}{n}\right| \geq \frac1m$ for infinitely many $n$, i.e. $\omega \in D_{1/m}$. Thus $N^C \subseteq \cup_{m \geq 1} D_{1/m}$, and by $\sigma$-subadditivity
+	\[ P(N^C) \leq \sum_{m=1}^\infty P(D_{1/m})=0 \qedhere \]
+\end{proof}

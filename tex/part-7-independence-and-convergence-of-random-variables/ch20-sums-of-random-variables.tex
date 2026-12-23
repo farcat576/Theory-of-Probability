@@ -1,0 +1,125 @@
+\chapter{Sums of Random Variables}
+\label{ch:sums}
+
+\emph{Lecture 33 was a problem session on the material of this part, given by Dr.\ Rahul Roy.}
+
+\section{Lecture 33 (April 24): Sums of convergent sequences}
+
+Let $X,Y,X_1,Y_1,X_2,Y_2,\ldots$ be real valued random variables on $(\Omega,\mathcal F,P)$. If $X_n \to X$ and $Y_n \to Y$, does it follow that $X_n+Y_n \to X+Y$? For the convergence in the second mean, we need the following inequality.
+
+\begin{lemma}[Cauchy-Schwarz inequality]
+	\label{lem:cauchy_schwarz}
+	Let $U$ and $V$ be random variables with $\EE[U^2],\EE[V^2]<\infty$. Then $\EE[|UV|] \leq \sqrt{\EE[U^2]\,\EE[V^2]}$
+\end{lemma}
+
+\begin{proof}[Proof (not in the lecture notes)]
+	As $(\sqrt t|U|-\frac{1}{\sqrt t}|V|)^2 \geq 0$, we have $2|UV| \leq tU^2+\frac1t V^2$ $\forall t>0$. So $2\EE[|UV|] \leq t\EE[U^2]+\frac1t \EE[V^2]$. If both expectations are positive, take $t=\sqrt{\EE[V^2]/\EE[U^2]}$. If one of them is $0$, then $UV=0$ a.e. by \Cref{lem:ae_zero} and both sides are $0$.
+\end{proof}
+
+\begin{theorem}
+	\label{thm:sums_converge}
+	Sums preserve the following modes of convergence:
+	\begin{enumerate}[i)]
+		\item If $X_n \asto X$ and $Y_n \asto Y$, then $X_n+Y_n \asto X+Y$
+		\item If $X_n \xrightarrow{P} X$ and $Y_n \xrightarrow{P} Y$, then $X_n+Y_n \xrightarrow{P} X+Y$
+		\item If $X_n \xrightarrow{L^1} X$ and $Y_n \xrightarrow{L^1} Y$, then $X_n+Y_n \xrightarrow{L^1} X+Y$
+		\item If $X_n \xrightarrow{L^2} X$ and $Y_n \xrightarrow{L^2} Y$, then $X_n+Y_n \xrightarrow{L^2} X+Y$
+	\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+	\begin{enumerate}[i)]
+		\item Let $A=\{\omega \mid X_n(\omega) \to X(\omega)\}$ and $B=\{\omega \mid Y_n(\omega) \to Y(\omega)\}$. As $P(A)=P(B)=1$, we also have $P(A \cup B)=1$ and
+		\[ P(A \cap B)=P(A)+P(B)-P(A \cup B)=1 \]
+		If $\omega \in A \cap B$, then $X_n(\omega)+Y_n(\omega) \to X(\omega)+Y(\omega)$. So this happens with probability $1$.
+		\item Fix $\eps>0$. If $|X_n+Y_n-(X+Y)|>\eps$, then $|X_n-X|>\frac\eps2$ or $|Y_n-Y|>\frac\eps2$ by the triangle inequality. Hence
+		\[ P(|X_n+Y_n-(X+Y)|>\eps) \leq P\left(|X_n-X|>\frac\eps2\right)+P\left(|Y_n-Y|>\frac\eps2\right) \to 0 \]
+		\item By the triangle inequality, $\EE[|X_n+Y_n-(X+Y)|] \leq \EE[|X_n-X|]+\EE[|Y_n-Y|] \to 0$
+		\item By the triangle inequality and the Cauchy-Schwarz inequality,
+		\begin{align*}
+			\EE[|X_n+Y_n-(X+Y)|^2] &\leq \EE[|X_n-X|^2]+\EE[|Y_n-Y|^2]+2\EE[|X_n-X||Y_n-Y|] \\
+			&\leq \EE[|X_n-X|^2]+\EE[|Y_n-Y|^2] \\
+			&\quad +2\sqrt{\EE[|X_n-X|^2]\,\EE[|Y_n-Y|^2]}
+		\end{align*}
+		and all three terms converge to $0$.
+	\end{enumerate}
+\end{proof}
+
+\begin{remark}
+	(Not in the lecture notes.) This is not true for convergence in distribution. Let $X=1$ or $X=-1$ with probability $\frac12$ each, and let $X_n=X$ and $Y_n=-X$ $\forall n \geq 1$. As $-X$ has the same distribution as $X$, we have $X_n \xrightarrow{d} X$ and $Y_n \xrightarrow{d} X$. But $X_n+Y_n=0$ does not converge to $2X$ in distribution.
+\end{remark}
+
+\section{Lecture 33 (April 24): Random walks leave every window}
+
+Let $X_1,X_2,\ldots$ be independent with $P(X_n=1)=P(X_n=-1)=\frac12$, and let $S_n=X_1+\cdots+X_n$ be the simple symmetric random walk on $\ZZ$.
+
+\begin{theorem}
+	\label{thm:walk_window}
+	With probability $1$, $|S_n|>3$ for infinitely many $n$
+\end{theorem}
+
+In other words, with probability $1$ there is no $N \in \NN$ such that $|S_n| \leq 3$ $\forall n \geq N$.
+
+\begin{proof}
+	The idea is that the window $[-3,3]$ has length $6$. So wherever the walk is in this window, $7$ steps to the right take it out. Let $A_k=\{X_k=X_{k+1}=\cdots=X_{k+6}=1\}$, so that $P(A_k)=\frac{1}{2^7}$ and $\sum_{k=1}^\infty P(A_k)=\infty$. We cannot apply the second Borel-Cantelli lemma to these events, as they are not independent. But $A_7,A_{14},A_{21},\ldots$ are independent, since they depend on disjoint sets of steps, and $\sum_{k=1}^\infty P(A_{7k})=\infty$. By \Cref{thm:borel_cantelli_2}, $A_{7k}$ occurs for infinitely many $k$ with probability $1$.
+
+	If $A_{7k}$ occurs, then $S_{7k+6}=S_{7k-1}+7$. So $S_{7k-1}$ and $S_{7k+6}$ cannot both be in $[-3,3]$. Hence at least one of $|S_{7k-1}|>3$ and $|S_{7k+6}|>3$ holds, and this happens for infinitely many $k$.
+\end{proof}
+
+\begin{remark}
+	(Not in the lecture notes.) The same proof with blocks of $2M+1$ steps shows that for every $M \in \NN$, $|S_n|>M$ for infinitely many $n$ with probability $1$. Taking the intersection over all $M$, $\limsup_{n \to \infty} |S_n|=\infty$ with probability $1$.
+\end{remark}
+
+\section{Lecture 33 (April 24): Tossing coins that change}
+
+Fix $\alpha>0$ and toss infinitely many coins independently, where the $n$-th toss is a head with probability $\frac{1}{n^\alpha}$ and a tail with probability $1-\frac{1}{n^\alpha}$. So heads become rarer and rarer. Do we still see infinitely many of them?
+
+\begin{theorem}
+	\label{thm:changing_coins}
+	The following hold with probability $1$:
+	\begin{enumerate}[i)]
+		\item There are infinitely many tails for every $\alpha>0$
+		\item There are infinitely many heads if $\alpha \leq 1$, and only finitely many heads if $\alpha>1$
+	\end{enumerate}
+	In particular, whenever infinitely many heads occur, infinitely many tails occur as well
+\end{theorem}
+
+\begin{proof}
+	\begin{enumerate}[i)]
+		\item Let $A_n$ be the event that the $n$-th toss is a tail. Then
+		\[ \sum_{n=1}^\infty P(A_n)=\lim_{m \to \infty} \sum_{n=1}^m \left(1-\frac{1}{n^\alpha}\right)=\lim_{m \to \infty} \left(m-\sum_{n=1}^m \frac{1}{n^\alpha}\right) \]
+		If $\alpha>1$, then $\sum_{n=1}^\infty \frac{1}{n^\alpha}<\infty$, and so the limit is $\infty$. If $\alpha \leq 1$, then both $m$ and $\sum_{n=1}^m \frac{1}{n^\alpha}$ diverge, and we have to compare them. As $\frac{1}{x^\alpha}$ is decreasing,
+		\[ \sum_{n=1}^m \frac{1}{n^\alpha} \leq 1+\int_1^m \frac{1}{x^\alpha}\,dx=\begin{cases} 1+\log m & \text{if } \alpha=1 \\[2pt] 1+\dfrac{m^{1-\alpha}-1}{1-\alpha} & \text{if } 0<\alpha<1 \end{cases} \]
+		Divided by $m$, the right side converges to $0$. So $m-\sum_{n=1}^m \frac{1}{n^\alpha} \to \infty$ again. The $A_n$ are independent, and hence $P(\limsup_{n \to \infty} A_n)=1$ by \Cref{thm:borel_cantelli_2}.
+		\item The $n$-th toss is a head on $A_n^c$, and $\sum_{n=1}^\infty P(A_n^c)=\sum_{n=1}^\infty \frac{1}{n^\alpha}$. If $\alpha \leq 1$, this is $\infty$, and there are infinitely many heads with probability $1$ by \Cref{thm:borel_cantelli_2}. If $\alpha>1$, it is finite, and there are only finitely many heads with probability $1$ by \Cref{thm:borel_cantelli_1}. \qedhere
+	\end{enumerate}
+\end{proof}
+
+\section{Lecture 33 (April 24): The random walk and the central limit theorem}
+
+Let $S_n=X_1+\cdots+X_n$ be the simple symmetric random walk again. How large is $|S_n|$ for a typical $n$? We have $\EE[X_1]=0$ and $\EE[X_1^2]=\frac12 \cdot 1^2+\frac12 \cdot (-1)^2=1$. The central limit theorem, which was used without proof, then says that
+\[ \frac{S_n}{\sqrt n} \xrightarrow{d} Z \]
+where $Z$ has the standard normal distribution $\mathcal N(0,1)$, that is,
+\[ P(Z \leq x)=\int_{-\infty}^x \frac{1}{\sqrt{2\pi}}e^{-t^2/2}\,dt \]
+So $|S_n|$ is typically of the order $\sqrt n$.
+
+\begin{proposition}
+	\label{prop:walk_size}
+	As $n \to \infty$,
+	\begin{enumerate}[i)]
+		\item $P(|S_n| \leq \sqrt n\,\log n) \to 1$
+		\item $P\left(|S_n| \leq \dfrac{\sqrt n}{\log n}\right) \to 0$
+	\end{enumerate}
+\end{proposition}
+
+\begin{proof}[Proof (not in the lecture notes)]
+	The distribution function of $Z$ is continuous. So for every $c>0$, we have $P(|S_n| \leq c\sqrt n) \to P(|Z| \leq c)$.
+	\begin{enumerate}[i)]
+		\item Fix $c>0$. If $\log n \geq c$, then $P(|S_n| \leq \sqrt n\,\log n) \geq P(|S_n| \leq c\sqrt n) \to P(|Z| \leq c)$. Let $c \to \infty$.
+		\item Fix $c>0$. If $\frac{1}{\log n} \leq c$, then $P\left(|S_n| \leq \frac{\sqrt n}{\log n}\right) \leq P(|S_n| \leq c\sqrt n) \to P(|Z| \leq c)$. Let $c \to 0$. \qedhere
+	\end{enumerate}
+\end{proof}
+
+\begin{remark}
+	(Not in the lecture notes.) The logarithm has to be a factor. Since $\frac{\log n}{\sqrt n} \to 0$, adding or subtracting $\log n$ makes no difference in the limit: both $P(|S_n| \leq \sqrt n+\log n)$ and $P(|S_n| \leq \sqrt n-\log n)$ converge to $P(|Z| \leq 1) \approx 0.68$.
+\end{remark}

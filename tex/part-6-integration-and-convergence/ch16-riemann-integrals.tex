@@ -1,0 +1,328 @@
+\chapter{Riemann Integrals and Continuous Random Variables}
+\label{ch:riemann}
+
+How does the Lebesgue integral relate to the integral from a calculus course? We show that the two agree whenever the Riemann integral exists, and then use this to compute expectations of continuous random variables.
+
+\section{Lecture 27 (December 11): The Riemann integral}
+
+Let $a<b$ and let $f : [a,b] \to \RR$ be a bounded function, i.e. $\exists B \in [0,\infty)$ such that $\sup_{x \in [a,b]} |f(x)| \leq B$.
+
+\begin{definition}[Partition]
+	$P=(x_0,\ldots,x_k)$ is a partition of $[a,b]$ if $a=x_0<x_1<\cdots<x_k=b$. Its size is $k$ and its length is $|P| \coloneqq \max_{1 \leq i \leq k} (x_i-x_{i-1})$. The pieces of $P$ are $P^{(1)}=[x_0,x_1]$ and $P^{(i)}=(x_{i-1},x_i]$ for $i \geq 2$
+\end{definition}
+
+\begin{definition}[Refinement]
+	Let $P$ and $Q$ be partitions of $[a,b]$. We say that $Q$ refines $P$, and write $Q \leq P$, if every piece of $Q$ is contained in a piece of $P$. A sequence of partitions $\{P_k\}_{k \geq 1}$ is called a refining sequence if $P_{k+1} \leq P_k$ $\forall k \geq 1$ and $|P_k| \to 0$ as $k \to \infty$
+\end{definition}
+
+\begin{definition}[Lower and upper sums]
+	For a partition $P=(x_0,\ldots,x_k)$ of $[a,b]$, let $m_i=\inf_{x \in P^{(i)}} f(x)$ and $M_i=\sup_{x \in P^{(i)}} f(x)$. Define
+	\[ L(P,f) \coloneqq \sum_{i=1}^k m_i(x_i-x_{i-1}) \quad\text{and}\quad U(P,f) \coloneqq \sum_{i=1}^k M_i(x_i-x_{i-1}) \]
+\end{definition}
+
+If $Q \leq P$, then $L(P,f) \leq L(Q,f) \leq U(Q,f) \leq U(P,f)$, since an infimum over a smaller set is larger and a supremum over a smaller set is smaller. So for a refining sequence $\{P_k\}$, $L(P_k,f)$ is non-decreasing and $U(P_k,f)$ is non-increasing. Moreover, $L(P_k,f) \leq B(b-a)$ and $U(P_k,f) \geq -B(b-a)$. So both sequences converge and
+\[ \lim_{k \to \infty} L(P_k,f) \leq \lim_{k \to \infty} U(P_k,f) \]
+
+\begin{definition}[Riemann integral]
+	A bounded function $f : [a,b] \to \RR$ is Riemann integrable if $\exists r_{ab}(f) \in \RR$ such that for every refining sequence $\{P_k\}$,
+	\[ \lim_{k \to \infty} L(P_k,f)=\lim_{k \to \infty} U(P_k,f)=r_{ab}(f) \]
+	In this case, the Riemann integral of $f$ is $\int_a^b f(x) \, dx \coloneqq r_{ab}(f)$
+\end{definition}
+
+The results do not change if we use $P^{(1)}=(x_0,x_1]$ instead, since this only affects one piece, whose length converges to $0$.
+
+We do not need to check that the limit is the same for all refining sequences:
+
+\begin{lemma}
+	\label{lem:riemann_criterion}
+	Let $f : [a,b] \to \RR$ be bounded. If $\lim_{k \to \infty} L(P_k,f)=\lim_{k \to \infty} U(P_k,f)$ for every refining sequence $\{P_k\}$, then $f$ is Riemann integrable
+\end{lemma}
+
+\begin{proof}
+	Let $\{P_{k,1}\}$ and $\{P_{k,2}\}$ be refining sequences with limits $r_1$ and $r_2$. Let $Q_k$ be the partition formed by all the points of $P_{k,1}$ and $P_{k,2}$. Then $Q_k \leq P_{k,1}$, $Q_k \leq P_{k,2}$ and
+	\[ L(P_{k,2},f) \leq L(Q_k,f) \leq U(Q_k,f) \leq U(P_{k,1},f) \]
+	Taking $k \to \infty$, $r_2 \leq r_1$. By symmetry, $r_1 \leq r_2$ and so $r_1=r_2$
+\end{proof}
+
+\section{Lecture 27 (December 11): Riemann integrals are Lebesgue integrals}
+
+Consider the measure space $([a,b],\mathcal L(\RR)|_{[a,b]},\mathcal L)$, where we also write $\mathcal L$ for its restriction to $[a,b]$. Fix a refining sequence $\{P_k\}$, where $P_k=(x_{k,0},\ldots,x_{k,n_k})$. For $x \in P_k^{(i)}$, define
+\[ \alpha_k(x)=\sup_{y \in P_k^{(i)}} f(y) \quad\text{and}\quad \beta_k(x)=\inf_{y \in P_k^{(i)}} f(y) \]
+
+\begin{lemma}
+	\label{lem:riemann_step_functions}
+	Let $f : [a,b] \to \RR$ be bounded. Then:
+	\begin{enumerate}[i)]
+		\item $\alpha_k$ and $\beta_k$ are $\mathcal B(\RR)|_{[a,b]}$-$\mathcal B(\RR)$ measurable
+		\item There are functions $\alpha,\beta : [a,b] \to \RR$ such that $\alpha_k \downarrow \alpha$ and $\beta_k \uparrow \beta$. Hence $\alpha$ and $\beta$ are also $\mathcal B(\RR)|_{[a,b]}$-$\mathcal B(\RR)$ measurable, and $\beta \leq f \leq \alpha$
+		\item $\lim_{k \to \infty} U(P_k,f)=\int_{[a,b]} \alpha \, d\mathcal L$ and $\lim_{k \to \infty} L(P_k,f)=\int_{[a,b]} \beta \, d\mathcal L$
+	\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+	\begin{enumerate}[i)]
+		\item As $P_k^{(i)} \in \mathcal B(\RR)|_{[a,b]}$, $\alpha_k$ and $\beta_k$ are simple functions
+		\item Fix $x \in [a,b]$. As the pieces containing $x$ get smaller, $\alpha_k(x)$ is non-increasing and $\beta_k(x)$ is non-decreasing. Also, $-B \leq \beta_k(x) \leq f(x) \leq \alpha_k(x) \leq B$. So both limits exist, and limits of measurable functions are measurable
+		\item As $|\alpha_k| \leq B$, $\alpha_k \to \alpha$ and $\mathcal L([a,b])<\infty$, by the Bounded Convergence Theorem (\Cref{cor:bct})
+		\begin{align*}
+			\int_{[a,b]} \alpha \, d\mathcal L=\lim_{k \to \infty} \int_{[a,b]} \alpha_k \, d\mathcal L &= \lim_{k \to \infty} \sum_{i=1}^{n_k} \left(\sup_{y \in P_k^{(i)}} f(y)\right) \mathcal L(P_k^{(i)}) \\
+			&= \lim_{k \to \infty} U(P_k,f)
+		\end{align*}
+		The proof for $\beta$ is the same.
+	\end{enumerate}
+\end{proof}
+
+\begin{lemma}
+	\label{lem:riemann_continuity}
+	Let $f : [a,b] \to \RR$ be bounded and let $x \in [a,b] \setminus \cup_{k \geq 1} \{x_{k,0},\ldots,x_{k,n_k}\}$. Then $f$ is continuous at $x$ iff $\alpha(x)=\beta(x)=f(x)$
+\end{lemma}
+
+\begin{proof}
+	``$\implies$'': Fix $\eps>0$. By continuity, $\exists \delta>0$ such that $|f(x)-f(x')|<\eps$ whenever $|x-x'|<\delta$. As $|P_k| \to 0$, $\exists N$ such that $|P_k|<\delta$ $\forall k \geq N$. Let $k \geq N$ and let $P_k^{(i)}$ be the piece containing $x$. For any $x' \in P_k^{(i)}$, $|x-x'|<\delta$ and so $|f(x)-f(x')|<\eps$. Hence
+	\[ f(x) \leq \alpha_k(x) \leq f(x)+\eps \quad\text{and}\quad f(x)-\eps \leq \beta_k(x) \leq f(x) \]
+	Taking $k \to \infty$ and then $\eps \to 0$, $\alpha(x)=\beta(x)=f(x)$.
+
+	``$\impliedby$'': Fix $\eps>0$. As $\alpha_k(x) \to f(x)$ and $\beta_k(x) \to f(x)$, $\exists N$ such that $\alpha_N(x)<f(x)+\frac\eps2$ and $\beta_N(x)>f(x)-\frac\eps2$. So $\alpha_N(x)-\beta_N(x)<\eps$. As $x$ is not a point of $P_N$, it is in the interior of some piece $P_N^{(i)}$. So $\exists \delta>0$ such that $(x-\delta,x+\delta) \subseteq P_N^{(i)}$. For any $x' \in (x-\delta,x+\delta)$, both $f(x)$ and $f(x')$ are in $[\beta_N(x),\alpha_N(x)]$, and hence $|f(x)-f(x')|<\eps$
+\end{proof}
+
+\begin{theorem}
+	\label{thm:riemann_lebesgue}
+	Let $f : [a,b] \to \RR$ be bounded.
+	\begin{enumerate}[i)]
+		\item $f$ is Riemann integrable iff $f$ is continuous a.e. in $[a,b]$
+		\item If $f$ is Riemann integrable, then $f$ is $\mathcal L(\RR)|_{[a,b]}$-$\mathcal B(\RR)$ measurable and $\int_{[a,b]} f \, d\mathcal L=\int_a^b f(x) \, dx$
+	\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+	Fix a refining sequence $\{P_k\}$, with $\alpha$ and $\beta$ as above. Let $N'$ be the set of all points of all the partitions $P_k$. It is countable, and so $\mathcal L(N')=0$.
+
+	\textbf{Riemann integrable $\implies$ continuous a.e.:} By \Cref{lem:riemann_step_functions}, $\int_{[a,b]} \alpha \, d\mathcal L=\int_{[a,b]} \beta \, d\mathcal L$. These are real valued as $\alpha$ and $\beta$ are bounded, so by linearity $\int_{[a,b]} (\alpha-\beta) \, d\mathcal L=0$. As $\alpha-\beta \geq 0$, $\alpha=\beta$ a.e. by \Cref{lem:ae_zero}. So there is a set $N$ with $\mathcal L(N)=0$ such that $\alpha(x)=\beta(x)$ $\forall x \notin N$. Since $\beta \leq f \leq \alpha$, we have $\alpha(x)=\beta(x)=f(x)$ $\forall x \notin N$. By \Cref{lem:riemann_continuity}, $f$ is continuous at every $x \in [a,b] \setminus (N \cup N')$, and $\mathcal L(N \cup N')=0$.
+
+	\textbf{Continuous a.e. $\implies$ Riemann integrable, and ii):} Let $N$ be a null set such that $f$ is continuous at every $x \notin N$. By \Cref{lem:riemann_continuity}, $\alpha(x)=\beta(x)=f(x)$ $\forall x \notin N \cup N'$. So $f=\alpha$ a.e. As $\alpha$ is $\mathcal B(\RR)|_{[a,b]}$-$\mathcal B(\RR)$ measurable, $f$ is $\mathcal L(\RR)|_{[a,b]}$-$\mathcal B(\RR)$ measurable by \Cref{thm:ae_measurable}. Hence
+	\[ \lim_{k \to \infty} U(P_k,f)=\int_{[a,b]} \alpha \, d\mathcal L=\int_{[a,b]} f \, d\mathcal L=\int_{[a,b]} \beta \, d\mathcal L=\lim_{k \to \infty} L(P_k,f) \]
+	The integral of $f$ does not depend on the choice of $\{P_k\}$. So $f$ is Riemann integrable with $\int_a^b f(x) \, dx=\int_{[a,b]} f \, d\mathcal L$. As every Riemann integrable function is continuous a.e., this also proves ii).
+\end{proof}
+
+\begin{example}
+	[A function which is not Riemann integrable]
+	Let $f=\mathbf 1_\QQ$ on $[0,1]$. It is not continuous at any point, and so it is not Riemann integrable. But $f=0$ a.e., and so $\int_{[0,1]} f \, d\mathcal L=0$. (This example is not in the lecture notes.)
+\end{example}
+
+\needspace{10\baselineskip}
+
+\section{Lecture 27 (December 11): Properties of Riemann integrals}
+
+\begin{lemma}
+	\label{lem:riemann_split}
+	Let $f : [a,b] \to \RR$ be Riemann integrable and let $c \in (a,b)$. Then $f$ is Riemann integrable on $[a,c]$ and on $[c,b]$, and $\int_a^b f(x) \, dx=\int_a^c f(x) \, dx+\int_c^b f(x) \, dx$
+\end{lemma}
+
+\begin{proof}
+	Let $\{P_{k,1}\}$ and $\{P_{k,2}\}$ be refining sequences of partitions of $[a,c]$ and $[c,b]$. Joining the points of $P_{k,1}$ and $P_{k,2}$, we get a partition $P_k$ of $[a,b]$, and $\{P_k\}$ is a refining sequence. The pieces of $P_k$ are the pieces of $P_{k,1}$ and $P_{k,2}$, except that the first piece $[c,y_k]$ of $P_{k,2}$ is replaced by $(c,y_k]$. As $|f| \leq B$, changing this one piece changes the lower and upper sums by at most $2B(y_k-c) \leq 2B|P_{k,2}|$. So
+	\begin{align*}
+		\left|L(P_k,f)-L(P_{k,1},f)-L(P_{k,2},f)\right| &\leq 2B|P_{k,2}| \to 0 \\
+		\left|U(P_k,f)-U(P_{k,1},f)-U(P_{k,2},f)\right| &\leq 2B|P_{k,2}| \to 0
+	\end{align*}
+	As $f$ is Riemann integrable on $[a,b]$, taking $k \to \infty$,
+	\begin{align*}
+		\lim_{k \to \infty} L(P_{k,1},f)+\lim_{k \to \infty} L(P_{k,2},f) &= \lim_{k \to \infty} U(P_{k,1},f)+\lim_{k \to \infty} U(P_{k,2},f) \\
+		&= \int_a^b f(x) \, dx
+	\end{align*}
+	But $\lim_{k \to \infty} L(P_{k,i},f) \leq \lim_{k \to \infty} U(P_{k,i},f)$ for $i=1,2$, and so both must be equalities. By \Cref{lem:riemann_criterion}, $f$ is Riemann integrable on $[a,c]$ and $[c,b]$, and the formula follows.
+\end{proof}
+
+Using this repeatedly, if $a=c_0<c_1<\cdots<c_n=b$, then $f$ is Riemann integrable on every $[c_{i-1},c_i]$ and $\int_a^b f(x) \, dx=\sum_{i=1}^n \int_{c_{i-1}}^{c_i} f(x) \, dx$.
+
+\begin{theorem}
+	\label{thm:riemann_properties}
+	Let $f,g : [a,b] \to \RR$ be Riemann integrable and let $c \in \RR$. Then:
+	\begin{enumerate}[i)]
+		\item If $f \geq g$, then $\int_a^b f(x) \, dx \geq \int_a^b g(x) \, dx$
+		\item $cf$ is Riemann integrable and $\int_a^b cf(x) \, dx=c\int_a^b f(x) \, dx$
+		\item $f+g$ is Riemann integrable and $\int_a^b (f(x)+g(x)) \, dx=\int_a^b f(x) \, dx+\int_a^b g(x) \, dx$
+		\item $|f|$ is Riemann integrable and $\left|\int_a^b f(x) \, dx\right| \leq \int_a^b |f(x)| \, dx$
+	\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+	Fix any refining sequence $\{P_k\}$ of partitions of $[a,b]$.
+	\begin{enumerate}[i)]
+		\item As $f \geq g$, $L(P_k,f) \geq L(P_k,g)$. Take $k \to \infty$
+		\item If $c \geq 0$, then $L(P_k,cf)=cL(P_k,f)$ and $U(P_k,cf)=cU(P_k,f)$. If $c<0$, then infima and suprema are exchanged, so $L(P_k,cf)=cU(P_k,f)$ and $U(P_k,cf)=cL(P_k,f)$. In both cases, both limits are equal to $c\int_a^b f(x) \, dx$
+		\item On every piece, $\sup(f+g) \leq \sup f+\sup g$ and $\inf(f+g) \geq \inf f+\inf g$. So
+		\[ L(P_k,f)+L(P_k,g) \leq L(P_k,f+g) \leq U(P_k,f+g) \leq U(P_k,f)+U(P_k,g) \]
+		Both ends converge to $\int_a^b f(x) \, dx+\int_a^b g(x) \, dx$
+		\item We claim that $\sup |f|-\inf |f| \leq \sup f-\inf f$ on every piece. If $\inf f \geq 0$ or $\sup f \leq 0$, then this is an equality. Otherwise, $\sup f>0>\inf f$, and so $\sup |f|=\max\{\sup f,-\inf f\} \leq \sup f-\inf f$, while $\inf |f| \geq 0$. This proves the claim, and hence
+		\[ 0 \leq U(P_k,|f|)-L(P_k,|f|) \leq U(P_k,f)-L(P_k,f) \to 0 \]
+		By \Cref{lem:riemann_criterion}, $|f|$ is Riemann integrable. As $-|f| \leq f \leq |f|$, the inequality follows from i) and ii)
+	\end{enumerate}
+\end{proof}
+
+\begin{theorem}
+	Let $f : [a,b] \to \RR$ be Riemann integrable. Let $c_n,d_n \in [a,b]$ be such that $c_n \uparrow c$, $d_n \downarrow d$ and $c<d$. Then $\int_{c_n}^{d_n} f(x) \, dx \to \int_c^d f(x) \, dx$
+\end{theorem}
+
+\begin{proof}
+	Let $B>0$ be such that $|f| \leq B$, and note that $c_n \leq c<d \leq d_n$. By \Cref{lem:riemann_split} and \Cref{thm:riemann_properties},
+	\begin{align*}
+		\left|\int_{c_n}^{d_n} f(x) \, dx-\int_c^d f(x) \, dx\right| &\leq \left|\int_{c_n}^c f(x) \, dx\right|+\left|\int_d^{d_n} f(x) \, dx\right| \\
+		&\leq \int_{c_n}^c B \, dx+\int_d^{d_n} B \, dx=B(c-c_n+d_n-d) \to 0 \qedhere
+	\end{align*}
+\end{proof}
+
+\begin{remark}
+	All these properties can also be proved very easily from the equivalence between Lebesgue and Riemann integrals (\Cref{thm:riemann_lebesgue}).
+\end{remark}
+
+\section{Lecture 27 (December 11): Improper Riemann integrals}
+
+\begin{definition}[Improper Riemann integral]
+	Let $f : \RR \to \RR$ be Riemann integrable on $[a,b]$ for every $a<b$. We say that the improper Riemann integral of $f$ exists if $\exists c \in \RR$ such that the limits $\int_{-\infty}^c f(x) \, dx \coloneqq \lim_{a \to -\infty} \int_a^c f(x) \, dx$ and $\int_c^\infty f(x) \, dx \coloneqq \lim_{b \to \infty} \int_c^b f(x) \, dx$ exist in $\ol\RR$ and their sum is well-defined. In this case, define
+	\[ \int_{-\infty}^\infty f(x) \, dx \coloneqq \int_{-\infty}^c f(x) \, dx+\int_c^\infty f(x) \, dx \]
+\end{definition}
+
+\begin{remark}
+	This does not depend on the choice of $c$. Let $c$ be as in the definition and let $c'>c$. By \Cref{lem:riemann_split}, for $a<c$ and $b>c'$,
+	\begin{align*}
+		\int_a^{c'} f(x) \, dx &= \int_a^c f(x) \, dx+\int_c^{c'} f(x) \, dx \\
+		\int_{c'}^b f(x) \, dx &= \int_c^b f(x) \, dx-\int_c^{c'} f(x) \, dx
+	\end{align*}
+	As $\int_c^{c'} f(x) \, dx \in \RR$, the limits as $a \to -\infty$ and $b \to \infty$ exist, their sum is well-defined and the two finite terms cancel. The case $c'<c$ is similar.
+\end{remark}
+
+\begin{theorem}
+	\label{thm:improper}
+	Let $f : \RR \to \RR$ be Riemann integrable on $[a,b]$ for every $a<b$. Then:
+	\begin{enumerate}[i)]
+		\item $f$ is $\mathcal L(\RR)$-$\mathcal B(\RR)$ measurable
+		\item The improper Riemann integrals of $f^+$ and $f^-$ exist, and
+		\[ \int_{-\infty}^\infty f^+(x) \, dx=\int_\RR f^+ \, d\mathcal L \quad\text{and}\quad \int_{-\infty}^\infty f^-(x) \, dx=\int_\RR f^- \, d\mathcal L \]
+		\item If $\int_{-\infty}^\infty f^+(x) \, dx-\int_{-\infty}^\infty f^-(x) \, dx$ is well-defined, i.e. if $\int_\RR f \, d\mathcal L$ exists, then the improper Riemann integral of $f$ exists and $\int_{-\infty}^\infty f(x) \, dx=\int_\RR f \, d\mathcal L$
+	\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+	\begin{enumerate}[i)]
+		\item Let $N$ be the set of points where $f$ is discontinuous. For every $n \in \NN$, $f$ is Riemann integrable on $[-n,n]$, and so $\mathcal L^*(N \cap (-n,n))=0$ by \Cref{thm:riemann_lebesgue}. By $\sigma$-subadditivity, $\mathcal L^*(N)=0$ and hence $N \in \mathcal L(\RR)$ with $\mathcal L(N)=0$.
+
+		Let $O \subseteq \RR$ be open. As $f$ is continuous at every point of $\RR \setminus N$, there is an open set $O' \subseteq \RR$ such that $f^{-1}(O) \cap (\RR \setminus N)=O' \cap (\RR \setminus N) \in \mathcal L(\RR)$. On the other hand, $f^{-1}(O) \cap N \subseteq N$ and so $f^{-1}(O) \cap N \in \mathcal L(\RR)$ by \Cref{lem:null_sets}. Thus $f^{-1}(O) \in \mathcal L(\RR)$, and we are done as open sets generate $\mathcal B(\RR)$.
+		\item The maps $x \mapsto x^+$ and $x \mapsto x^-$ are continuous. So $f^+$ and $f^-$ are continuous wherever $f$ is continuous, and hence they are Riemann integrable on every $[a,b]$ by \Cref{thm:riemann_lebesgue}. Let $a_n \downarrow -\infty$ with $a_n<0$. Then $f^+\mathbf 1_{[a_n,0]} \uparrow f^+\mathbf 1_{(-\infty,0]}$, and by the Monotone Convergence Theorem
+		\[ \int_{a_n}^0 f^+(x) \, dx=\int_{[a_n,0]} f^+ \, d\mathcal L \to \int_{(-\infty,0]} f^+ \, d\mathcal L \]
+		The limit does not depend on $\{a_n\}$, and so $\int_{-\infty}^0 f^+(x) \, dx=\int_{(-\infty,0]} f^+ \, d\mathcal L$. Similarly, $\int_0^\infty f^+(x) \, dx=\int_{[0,\infty)} f^+ \, d\mathcal L$. Both are non-negative, so their sum is well-defined, and it is $\int_\RR f^+ \, d\mathcal L$ as $\mathcal L(\{0\})=0$. The proof for $f^-$ is the same.
+		\item By ii), $\int_\RR f \, d\mathcal L=\int_{-\infty}^\infty f^+(x) \, dx-\int_{-\infty}^\infty f^-(x) \, dx$, and at least one of the two terms is finite. WLOG let $\int_{-\infty}^\infty f^-(x) \, dx<\infty$. Then $\int_{-\infty}^0 f^-(x) \, dx$ and $\int_0^\infty f^-(x) \, dx$ are finite. For $a<0$, $\int_a^0 f(x) \, dx=\int_a^0 f^+(x) \, dx-\int_a^0 f^-(x) \, dx$, and taking $a \to -\infty$,
+		\[ \int_{-\infty}^0 f(x) \, dx=\int_{-\infty}^0 f^+(x) \, dx-\int_{-\infty}^0 f^-(x) \, dx>-\infty \]
+		The same holds for $\int_0^\infty f(x) \, dx$. As both are greater than $-\infty$, their sum is well-defined, and adding them gives the result.
+	\end{enumerate}
+\end{proof}
+
+\needspace{14\baselineskip}
+
+\section{Lecture 27 (December 11): Continuous random variables}
+
+\begin{theorem}
+	\label{thm:density_change}
+	Let $(\Omega,\mathcal A,\mu)$ be a measure space, let $f : (\Omega,\mathcal A) \to (\ol\RR,\mathcal B(\ol\RR))$ be measurable with $f \geq 0$, and let $\nu(A)=\int_A f \, d\mu$, which is a measure by \Cref{thm:integral_measure}. Then for any measurable $g : (\Omega,\mathcal A) \to (\ol\RR,\mathcal B(\ol\RR))$,
+	\[ \int_\Omega g \, d\nu=\int_\Omega gf \, d\mu \]
+	provided that at least one of the integrals exists
+\end{theorem}
+
+\begin{proof}
+	\textbf{Simple functions:} Let $g=\sum_{i=1}^n \alpha_i \mathbf 1_{A_i} \in E^+$. By linearity for non-negative functions,
+	\[ \int_\Omega g \, d\nu=\sum_{i=1}^n \alpha_i \nu(A_i)=\sum_{i=1}^n \alpha_i \int_\Omega f\,\mathbf 1_{A_i} \, d\mu=\int_\Omega f \sum_{i=1}^n \alpha_i \mathbf 1_{A_i} \, d\mu=\int_\Omega gf \, d\mu \]
+
+	\textbf{Non-negative functions:} Let $g \geq 0$ and let $g_n \in E^+$ be such that $g_n \uparrow g$. As $f \geq 0$, $g_n f \uparrow gf$. By monotone convergence for non-negative functions on both sides,
+	\[ \int_\Omega g \, d\nu=\lim_{n \to \infty} \int_\Omega g_n \, d\nu=\lim_{n \to \infty} \int_\Omega g_n f \, d\mu=\int_\Omega gf \, d\mu \]
+
+	\textbf{General functions:} As $f \geq 0$, $(gf)^+=g^+f$ and $(gf)^-=g^-f$. So $\int_\Omega g^\pm \, d\nu=\int_\Omega (gf)^\pm \, d\mu$ by the previous case. Subtracting the two, we are done.
+\end{proof}
+
+A random variable is called continuous if it has a pdf. Let $X : (\Omega,\mathcal A) \to (\RR,\mathcal B(\RR))$ be a continuous random variable on a probability space $(\Omega,\mathcal A,P)$. In this section, we read $F_X(x)=\int_{-\infty}^x f_X(u) \, du$ as an improper Riemann integral. In particular, $f_X \geq 0$ is Riemann integrable on every $[a,b]$, and so $f_X$ is $\mathcal L(\RR)$-$\mathcal B(\RR)$ measurable by \Cref{thm:improper}.
+
+\begin{theorem}
+	\label{thm:pdf_measure}
+	Let $X$ be a continuous random variable with pdf $f_X$. Then $P_X(A)=\int_A f_X \, d\mathcal L$ $\forall A \in \mathcal B(\RR)$
+\end{theorem}
+
+\begin{proof}
+	Let $P'(A)=\int_A f_X \, d\mathcal L$, which is a measure as $f_X \geq 0$. Let $x \in \RR$ and let $a_n \downarrow -\infty$ with $a_n<x$. As Riemann and Lebesgue integrals agree on $[a_n,x]$,
+	\begin{align*}
+		P_X((-\infty,x])=\int_{-\infty}^x f_X(u) \, du &= \lim_{n \to \infty} \int_\RR f_X \mathbf 1_{[a_n,x]} \, d\mathcal L \\
+		&= \int_\RR f_X \mathbf 1_{(-\infty,x]} \, d\mathcal L=P'((-\infty,x])
+	\end{align*}
+	by the Monotone Convergence Theorem. Now $\{(-\infty,x] \mid x \in \RR\}$ is a $\pi$-system which generates $\mathcal B(\RR)$, and the sets $(-\infty,n]$ have finite measure and cover $\RR$. Hence $P_X=P'$ by \Cref{thm:uniqueness_extension}.
+\end{proof}
+
+\begin{theorem}
+	\label{thm:expectation_pdf}
+	Let $X$ be a continuous random variable with pdf $f_X$. Let $g : (\RR,\mathcal B(\RR)) \to (\RR,\mathcal B(\RR))$ be measurable, bounded on every bounded interval, and continuous a.e. If $\EE[g(X)]=\int_\Omega g \circ X \, dP$ exists, then
+	\[ \EE[g(X)]=\int_{-\infty}^\infty g(x)f_X(x) \, dx \]
+	In particular, $\EE[X]=\int_{-\infty}^\infty x f_X(x) \, dx$ if $\EE[X]$ exists
+\end{theorem}
+
+\begin{proof}
+	By the Image Measure Theorem (\Cref{thm:image_measure}), \Cref{thm:pdf_measure} and \Cref{thm:density_change},
+	\[ \int_\Omega g \circ X \, dP=\int_\RR g \, dP_X=\int_\RR gf_X \, d\mathcal L \]
+	It remains to show that the right hand side is an improper Riemann integral. Let $a<b$. If $gf_X$ is discontinuous at $x$, then $g$ or $f_X$ is discontinuous at $x$. The discontinuities of $g$ form a null set by assumption, and so do those of $f_X$ in $[a,b]$, as $f_X$ is Riemann integrable on $[a,b]$. So $gf_X$ is bounded and continuous a.e. on $[a,b]$, and hence it is Riemann integrable on $[a,b]$. As $\int_\RR gf_X \, d\mathcal L$ exists, $\int_\RR gf_X \, d\mathcal L=\int_{-\infty}^\infty g(x)f_X(x) \, dx$ by \Cref{thm:improper}. Taking $g(x)=x$ gives the last part.
+\end{proof}
+
+\section{Lecture 27 (December 11): Expectation through tail probabilities}
+
+For a non-negative random variable $X$, we can also compute $\EE[X]$ from the probabilities $P(X \geq x)$. This does not need a pdf.
+
+\begin{lemma}
+	\label{lem:monotone_riemann}
+	Let $f : \RR \to \RR$ be monotone. Then $f$ is Riemann integrable on $[a,b]$ for every $a<b$
+\end{lemma}
+
+\begin{proof}
+	$f$ is bounded on $[a,b]$, as its values are between $f(a)$ and $f(b)$. By \Cref{thm:riemann_lebesgue}, it is enough to show that the set $N$ of points where $f$ is discontinuous is countable, since then $\mathcal L(N)=0$. WLOG let $f$ be non-decreasing.
+
+	Let $x \in N$. By monotonicity, $\exists \eps>0$ such that at least one of the following holds:
+	\begin{enumerate}[a)]
+		\item $f(x) \geq f(x')+\eps$ $\forall x'<x$. In this case, let $I_x=(f(x)-\eps,f(x))$
+		\item $f(x) \leq f(x')-\eps$ $\forall x'>x$. In this case, let $I_x=(f(x),f(x)+\eps)$
+	\end{enumerate}
+	As $\QQ$ is dense in $\RR$, we can choose some $q_x \in I_x \cap \QQ$. Now let $x,y \in N$ with $x<y$, and pick $z \in (x,y)$. Every element of $I_x$ is less than $f(z)$ and every element of $I_y$ is greater than $f(z)$, since $f$ is non-decreasing. So $q_x<q_y$. Hence $x \mapsto q_x$ is an injective map from $N$ to $\QQ$, and so $N$ is countable.
+\end{proof}
+
+\begin{lemma}
+	\label{lem:dyadic_sum}
+	Let $f : [0,\infty) \to [0,\infty)$ be non-increasing. Then
+	\[ \int_0^\infty f(x) \, dx=\lim_{k \to \infty} 2^{-k} \sum_{i=1}^\infty f(i2^{-k}) \]
+\end{lemma}
+
+\begin{proof}
+	By \Cref{lem:monotone_riemann}, $f$ is Riemann integrable on $[0,b]$ $\forall b>0$, and as $f \geq 0$, $\int_0^\infty f(x) \, dx$ exists in $[0,\infty]$. Let $k \in \NN$ and $i \geq 0$. As $f$ is non-increasing, $f((i+1)2^{-k}) \leq f(x) \leq f(i2^{-k})$ $\forall x \in [i2^{-k},(i+1)2^{-k}]$, and so
+	\[ 2^{-k} f((i+1)2^{-k}) \leq \int_{i2^{-k}}^{(i+1)2^{-k}} f(x) \, dx \leq 2^{-k} f(i2^{-k}) \]
+	All terms are non-negative, so we can sum over all $i \geq 0$. With $s_k=2^{-k} \sum_{i=1}^\infty f(i2^{-k})$, this gives
+	\[ s_k \leq \int_0^\infty f(x) \, dx \leq 2^{-k} f(0)+s_k \]
+	If the integral is infinite, then $s_k=\infty$ $\forall k \in \NN$. Otherwise, $\int_0^\infty f(x) \, dx-2^{-k} f(0) \leq s_k \leq \int_0^\infty f(x) \, dx$, and we take $k \to \infty$.
+\end{proof}
+
+\begin{theorem}
+	\label{thm:tail_expectation}
+	Let $X : (\Omega,\mathcal A) \to (\RR,\mathcal B(\RR))$ be a random variable on a probability space $(\Omega,\mathcal A,P)$ such that $X \geq 0$ a.e. Then
+	\[ \sum_{n=1}^\infty P(X \geq n) \leq \EE[X] \leq \sum_{n=0}^\infty P(X>n) \quad\text{and}\quad \EE[X]=\int_0^\infty P(X \geq x) \, dx \]
+\end{theorem}
+
+\begin{proof}
+	Changing $X$ on a null set does not change any of these quantities, so WLOG let $X \geq 0$ everywhere. For $n \in \NN$, $\floor{X} \geq n \iff X \geq n$, and for $n \geq 0$, $\ceiling{X}>n \iff X>n$. As a non-negative integer $m$ is equal to the number of $n \in \NN$ with $m \geq n$, and also to the number of $n \geq 0$ with $m>n$,
+	\[ \floor{X}=\sum_{n=1}^\infty \mathbf 1_{\{X \geq n\}} \quad\text{and}\quad \ceiling{X}=\sum_{n=0}^\infty \mathbf 1_{\{X>n\}} \]
+	By \Cref{cor:series}, $\EE[\floor{X}]=\sum_{n=1}^\infty P(X \geq n)$ and $\EE[\ceiling{X}]=\sum_{n=0}^\infty P(X>n)$. As $\floor{X} \leq X \leq \ceiling{X}$, the first part follows by monotonicity.
+
+	For the second part, let $g(x)=P(X \geq x)$ for $x \geq 0$, which is non-negative and non-increasing. For $k \in \NN$, we use the first part for $2^k X$ and divide by $2^k$:
+	\[ 2^{-k} \sum_{i=1}^\infty P(2^k X \geq i) \leq \EE[X] \leq 2^{-k} \sum_{i=0}^\infty P(2^k X>i) \leq 2^{-k}+2^{-k} \sum_{i=1}^\infty P(2^k X \geq i) \]
+	As $P(2^k X \geq i)=g(i2^{-k})$, by \Cref{lem:dyadic_sum} both ends converge to $\int_0^\infty g(x) \, dx$ as $k \to \infty$.
+\end{proof}
+
+\section{Lecture 27 (December 11): Absolute continuity}
+
+\begin{definition}[Absolutely continuous]
+	Let $\mu$ and $\nu$ be measures on a measurable space $(\Omega,\mathcal A)$. We say that $\nu$ is absolutely continuous with respect to $\mu$, and write $\nu \ll \mu$, if $\nu(A)=0$ whenever $A \in \mathcal A$ and $\mu(A)=0$
+\end{definition}
+
+\begin{example}
+	[Measures with a density]
+	(Not in the lecture notes.) Let $f \geq 0$ be measurable and let $\nu(A)=\int_A f \, d\mu$. If $\mu(A)=0$, then $f\,\mathbf 1_A=0$ a.e. and so $\nu(A)=0$ by \Cref{lem:ae_zero}. Hence $\nu \ll \mu$. For example, if $X$ is a continuous random variable, then $P_X \ll \mathcal L$ by \Cref{thm:pdf_measure}.
+\end{example}

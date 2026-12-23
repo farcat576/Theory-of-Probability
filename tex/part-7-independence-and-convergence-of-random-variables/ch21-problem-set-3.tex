@@ -1,0 +1,138 @@
+\chapter{Problem Set 3 (April 27)}
+\label{ch:problem_set_3}
+
+\begin{problem}
+	Let $X_1,X_2,\ldots$ be a sequence of i.i.d.\ bounded random variables. Let
+	\[ Y_n=\frac{X_1+X_2+\cdots+X_n}{n \log n}, \quad n \geq 2 \]
+	Show that the sequence $Y_n$ converges pointwise to $0$.
+	\begin{solthree}
+		Let $M<\infty$ be such that $|X_n(\omega)| \leq M$ $\forall n \geq 1$ and $\forall \omega \in \Omega$. By the triangle inequality,
+		\[ |Y_n(\omega)| \leq \frac{|X_1(\omega)|+\cdots+|X_n(\omega)|}{n \log n} \leq \frac{nM}{n \log n}=\frac{M}{\log n} \to 0 \quad \forall \omega \in \Omega \]
+		We have not used independence, only the common bound $M$. If the bound only holds with probability $1$, i.e.\ $P(|X_1| \leq M)=1$, then the same argument works outside the null set $\cup_{n \geq 1} \{|X_n|>M\}$, and so $Y_n \asto 0$.
+	\end{solthree}
+\end{problem}
+
+\begin{problem}
+	Let $X_1,X_2,\ldots$ be a sequence of random variables (not necessarily independent) with the distribution of $X_n$ given by
+	\[ X_n=\begin{cases} 0 & \text{with probability } \frac1n \\ 1 & \text{with probability } 1-\frac1n \end{cases} \]
+	Which of the following statements are true? Justify your answer.
+	\begin{enumerate}[a)]
+		\item $X_n \to 1$ almost surely
+		\item $X_n \to 1$ in probability
+		\item $X_n \to 1$ in $L^1$
+	\end{enumerate}
+	\begin{solthree}
+		b) and c) are true, but a) need not be true.
+		\begin{enumerate}[a)]
+			\item This depends on how the $X_n$'s are related to each other.
+
+			If they are independent, then it is false. The events $\{X_n=0\}$ are independent and $\sum_{n=1}^\infty P(X_n=0)=\sum_{n=1}^\infty \frac1n=\infty$. By the second Borel-Cantelli lemma (\Cref{thm:borel_cantelli_2}), $X_n=0$ for infinitely many $n$ with probability $1$. So $P(X_n \to 1)=0$.
+
+			But it can also be true. Let $\Omega=(0,1]$ with the Lebesgue measure and let $X_n=\mathbf 1_{(\frac1n,1]}$. Then $P(X_n=0)=\frac1n$, and $X_n(\omega)=1$ whenever $n>\frac1\omega$. So $X_n \to 1$ everywhere.
+			\item If $0<\eps<1$, then $P(|X_n-1|>\eps)=P(X_n=0)=\frac1n \to 0$. If $\eps \geq 1$, this probability is $0$.
+			\item As $|X_n-1|$ is $1$ if $X_n=0$ and $0$ otherwise, $\EE[|X_n-1|]=P(X_n=0)=\frac1n \to 0$.
+		\end{enumerate}
+	\end{solthree}
+\end{problem}
+
+\begin{problem}
+	Let $X_1,X_2,\ldots$ be i.i.d.\ random variables with mean $0$ and variance $2$. Explain why
+	\[ \frac{X_1^2+X_2^2+\cdots+X_n^2}{n} \]
+	converges almost surely as $n \to \infty$. Also find the limit.
+	\begin{solthree}
+		We use the strong law of large numbers, which is not proved in these notes: if $Z_1,Z_2,\ldots$ are i.i.d.\ with $\EE[|Z_1|]<\infty$, then
+		\[ \frac{Z_1+\cdots+Z_n}{n} \asto \EE[Z_1] \]
+		Let $Z_n=X_n^2$. These are i.i.d., since every $Z_n$ is the same measurable function of $X_n$ and the $X_n$'s are i.i.d. Moreover, $\EE[|Z_1|]=\EE[X_1^2]=\Var(X_1)+(\EE[X_1])^2=2<\infty$. So the averages converge almost surely, and the limit is $2$.
+	\end{solthree}
+\end{problem}
+
+\begin{problem}
+	Let $X_1,X_2,\ldots$ be i.i.d.\ random variables with
+	\[ X_1=\begin{cases} +1 & \text{with probability } \frac12 \\ -1 & \text{with probability } \frac12 \end{cases} \]
+	and let $Y_1,Y_2,\ldots$ be another sequence of i.i.d.\ random variables with
+	\[ Y_1=\begin{cases} +2 & \text{with probability } \frac13 \\ -1 & \text{with probability } \frac23 \end{cases} \]
+	Let $S_n=X_1+\cdots+X_n$ and $T_n=Y_1+\cdots+Y_n$. What can we say about the limit (and in what sense) of the following?
+	\begin{enumerate}[a)]
+		\item $S_n-T_n$
+		\item $S_n+T_n$
+	\end{enumerate}
+	\begin{solthree}
+		We have $\EE[X_1]=0$ and $\Var(X_1)=1$, and also $\EE[Y_1]=\frac23-\frac23=0$ and $\Var(Y_1)=\EE[Y_1^2]=\frac43+\frac23=2$.
+
+		\paragraph{Divided by $n$.} By the strong law of large numbers, $\frac{S_n}{n} \asto 0$ and $\frac{T_n}{n} \asto 0$. By \Cref{thm:sums_converge},
+		\[ \frac{S_n-T_n}{n} \asto 0 \quad\text{and}\quad \frac{S_n+T_n}{n} \asto 0 \]
+
+		For the rest, we assume that the two sequences are also independent of each other. The question does not say this, but the answer depends on it. Let $U_n$ be $S_n-T_n$ in a) and $S_n+T_n$ in b). In both cases, $U_n=W_1+\cdots+W_n$, where $W_i=X_i \mp Y_i$ are i.i.d.\ with $\EE[W_1]=0$ and $\Var(W_1)=1+2=3$. So the answer is the same for both.
+
+		\paragraph{Divided by $\sqrt n$.} By the central limit theorem,
+		\[ \frac{U_n}{\sqrt{3n}} \xrightarrow{d} Z \]
+		where $Z$ has the $\mathcal N(0,1)$ distribution. In other words, $\frac{S_n-T_n}{\sqrt n}$ and $\frac{S_n+T_n}{\sqrt n}$ both converge in distribution to $\mathcal N(0,3)$.
+
+		\paragraph{Without dividing.} $U_n$ itself does not converge in any sense. Let $M>0$. For every $c>0$, we have $M \leq c\sqrt{3n}$ for all large $n$, and so
+		\[ \limsup_{n \to \infty} P(|U_n| \leq M) \leq \lim_{n \to \infty} P(|U_n| \leq c\sqrt{3n})=P(|Z| \leq c) \]
+		Taking $c \to 0$, $P(|U_n| \leq M) \to 0$ $\forall M>0$. So $U_n$ does not converge in distribution to any random variable, and by \Cref{thm:modes} also not in the stronger senses.
+
+		In fact, $\limsup_{n \to \infty} U_n=\infty$ and $\liminf_{n \to \infty} U_n=-\infty$ with probability $1$. Let $c>0$ and $A=\{\limsup_{n \to \infty} \frac{U_n}{\sqrt{3n}} \geq c\}$. By \Cref{lem:limsup_events},
+		\[ P(A) \geq P\left(\limsup_{n \to \infty} \{U_n \geq c\sqrt{3n}\}\right) \geq \limsup_{n \to \infty} P(U_n \geq c\sqrt{3n})=P(Z \geq c)>0 \]
+		For every $k$, $\frac{W_1+\cdots+W_k}{\sqrt{3n}} \to 0$ as $n \to \infty$. So $A$ does not depend on $W_1,\ldots,W_k$, i.e.\ it is a tail event for the independent $\sigma$-algebras $\sigma(W_1),\sigma(W_2),\ldots$. By Kolmogorov's zero-one law (\Cref{thm:zero_one}), $P(A)=1$, and hence $\limsup_{n \to \infty} U_n=\infty$ with probability $1$. For the $\liminf$, use the same argument for $-U_n$.
+	\end{solthree}
+\end{problem}
+
+\begin{problem}
+	\label{prob:countable_cocountable}
+	Let $\Omega=(0,1)$ and $\mathcal F=\{A \subseteq \Omega : \text{either } A \text{ or } A^C \text{ is countable}\}$. Show that $\mathcal F$ is a $\sigma$-algebra. Suppose $P$ is defined on $\mathcal F$ as follows:
+	\[ P(A)=\begin{cases} 0 & \text{if } A \text{ is countable} \\ 1 & \text{if } A^C \text{ is countable} \end{cases} \]
+	Show that $P$ is a probability measure on $(\Omega,\mathcal F)$.
+	\begin{solthree}
+		We first show that $\mathcal F$ is a $\sigma$-algebra:
+		\begin{enumerate}[i)]
+			\item $\Omega^C=\phi$ is countable, so $\Omega \in \mathcal F$
+			\item The condition is the same for $A$ and $A^C$, so $A \in \mathcal F \implies A^C \in \mathcal F$
+			\item Let $A_n \in \mathcal F$, $n \geq 1$. If all the $A_n$ are countable, then so is $\cup_{n \geq 1} A_n$. Otherwise $A_m^C$ is countable for some $m$, and $(\cup_{n \geq 1} A_n)^C \subseteq A_m^C$ is countable. In both cases, $\cup_{n \geq 1} A_n \in \mathcal F$
+		\end{enumerate}
+
+		Next, $P$ is well-defined: if both $A$ and $A^C$ were countable, then $\Omega=A \cup A^C$ would be countable, but $(0,1)$ is uncountable. Clearly $P \geq 0$, $P(\phi)=0$ and $P(\Omega)=1$. Let $A_n \in \mathcal F$, $n \geq 1$, be disjoint.
+		\begin{itemize}
+			\item If all the $A_n$ are countable, then so is their union, and $P(\cup_{n \geq 1} A_n)=0=\sum_{n \geq 1} P(A_n)$
+			\item Otherwise $A_m^C$ is countable for some $m$. If $n \neq m$, then $A_n \subseteq A_m^C$ as the sets are disjoint, so $A_n$ is countable and $P(A_n)=0$. Also, $(\cup_{n \geq 1} A_n)^C \subseteq A_m^C$ is countable. So $P(\cup_{n \geq 1} A_n)=1=P(A_m)=\sum_{n \geq 1} P(A_n)$
+		\end{itemize}
+	\end{solthree}
+\end{problem}
+
+\begin{problem}
+	On $\Omega$ as in \Cref{prob:countable_cocountable}, we define
+	\[ \mathcal G=\{A \subseteq \Omega : \text{either } A \text{ or } A^C \text{ is countable and } \min\{\#A,\#A^C\} \leq 5\} \]
+	where $\#A$ is the number of elements of $A$. Is $\mathcal G$ a $\sigma$-algebra?
+	\begin{solthree}
+		No. It contains $\Omega$ and is closed under complements, but not under unions. Let $A_n=\left\{\frac{1}{n+1}\right\}$ for $1 \leq n \leq 6$. Then $A_n \in \mathcal G$, as $\#A_n=1$. But $A=\cup_{n=1}^6 A_n$ has $6$ elements and $A^C$ is infinite. So $\min\{\#A,\#A^C\}=6>5$ and $A \notin \mathcal G$. In particular, $\mathcal G$ is not even an algebra.
+	\end{solthree}
+\end{problem}
+
+\begin{problem}
+	Let $X_1,X_2,\ldots$ be i.i.d.\ random variables, where $X_1$ has the $\operatorname{Bin}(6,\frac13)$ distribution. Show that:
+	\begin{enumerate}[a)]
+		\item $\frac1n(X_1^2+\cdots+X_n^2)$ converges almost surely
+		\item $\frac1n(X_1^3+\cdots+X_n^3)$ converges almost surely
+	\end{enumerate}
+	In both cases, find the limit.
+	\begin{solthree}
+		For $p \in \{2,3\}$, the random variables $X_1^p,X_2^p,\ldots$ are i.i.d.\ and $0 \leq X_i^p \leq 6^p$. So the strong law of large numbers gives $\frac1n \sum_{i=1}^n X_i^p \asto \EE[X_1^p]$.
+
+		As these random variables are bounded, we can also prove this directly, like Borel's normal number theorem (\Cref{thm:normal_numbers}). Let $Z_i=X_i^p-\EE[X_1^p]$ and $C=6^p$. Then the $Z_i$ are i.i.d.\ with $\EE[Z_i]=0$ and $|Z_i| \leq C$. When we expand $(Z_1+\cdots+Z_n)^4$, by independence every term in which some $Z_i$ occurs exactly once has expectation $0$. This leaves $Z_i^4$ and $Z_i^2 Z_j^2$, and so
+		\[ \EE[(Z_1+\cdots+Z_n)^4]=n\EE[Z_1^4]+3n(n-1)(\EE[Z_1^2])^2 \leq 3n^2C^4 \]
+		By Markov's inequality (\Cref{thm:markov}), $P(|Z_1+\cdots+Z_n| \geq n\eps) \leq \frac{3C^4}{n^2\eps^4}$ $\forall \eps>0$. The sum over $n$ is finite, and by the first Borel-Cantelli lemma (\Cref{thm:borel_cantelli_1}), $\frac1n |Z_1+\cdots+Z_n| \geq \eps$ for only finitely many $n$ with probability $1$. Taking $\eps=\frac1m$ for all $m \in \NN$, $\frac1n(Z_1+\cdots+Z_n) \asto 0$.
+
+		\paragraph{The limits.} If $X$ has the $\operatorname{Bin}(N,q)$ distribution, then for $1 \leq k \leq N$
+		\begin{align*}
+			\EE[X(X-1)\cdots(X-k+1)] &= \sum_{j=k}^N \frac{j!}{(j-k)!} \binom Nj q^j(1-q)^{N-j} \\
+			&= \frac{N!}{(N-k)!}\,q^k \sum_{j=k}^N \binom{N-k}{j-k} q^{j-k}(1-q)^{N-j} \\
+			&= N(N-1)\cdots(N-k+1)\,q^k
+		\end{align*}
+		For $N=6$ and $q=\frac13$, this gives
+		\[ \EE[X]=2, \quad \EE[X(X-1)]=\frac{30}{9}=\frac{10}{3}, \quad \EE[X(X-1)(X-2)]=\frac{120}{27}=\frac{40}{9} \]
+		\begin{enumerate}[a)]
+			\item As $X^2=X(X-1)+X$, the limit is $\EE[X_1^2]=\frac{10}{3}+2=\frac{16}{3}$
+			\item As $X^3=X(X-1)(X-2)+3X(X-1)+X$, the limit is $\EE[X_1^3]=\frac{40}{9}+10+2=\frac{148}{9}$
+		\end{enumerate}
+	\end{solthree}
+\end{problem}

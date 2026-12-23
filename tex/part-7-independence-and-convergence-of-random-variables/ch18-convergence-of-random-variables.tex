@@ -1,0 +1,182 @@
+\chapter{The Zero-One Law and Convergence of Random Variables}
+\label{ch:convergence_rv}
+
+\emph{Lectures 31 and 32 were given by Dr.\ Rahul Roy.}
+
+\section{Lecture 31 (March 18): Independent collections}
+
+\begin{definition}[Independent collections]
+	Collections of events $\mathcal A_1,\mathcal A_2,\ldots \subseteq \mathcal F$ are independent if the events $A_1,A_2,\ldots$ are independent for every choice of $A_i \in \mathcal A_i$
+\end{definition}
+
+\begin{theorem}
+	\label{thm:independent_sigma}
+	Let $\mathcal A_1,\mathcal A_2,\ldots$ be independent collections of events, where every $\mathcal A_i$ is a $\pi$-system. Then $\sigma(\mathcal A_1),\sigma(\mathcal A_2),\ldots$ are also independent
+\end{theorem}
+
+\begin{proof}[Proof (not in the lecture notes)]
+	Independence only involves finitely many events at a time. So it is enough to show that if $\mathcal A_1,\ldots,\mathcal A_n$ are independent $\pi$-systems, then $\sigma(\mathcal A_1),\mathcal A_2,\ldots,\mathcal A_n$ are independent, since we can then replace the other collections one by one. Let $B$ be the intersection of some sets $A_i \in \mathcal A_i$ with distinct indices $i \geq 2$, and let
+	\[ \mathcal D=\{A \in \mathcal F \mid P(A \cap B)=P(A)P(B)\} \]
+	By independence, $\mathcal A_1 \subseteq \mathcal D$. We show that $\mathcal D$ is a $\lambda$-system:
+	\begin{enumerate}[i)]
+		\item $P(\Omega \cap B)=P(\Omega)P(B)$, so $\Omega \in \mathcal D$
+		\item If $A,A' \in \mathcal D$ with $A \subseteq A'$, then
+		\[ P((A' \setminus A) \cap B)=P(A' \cap B)-P(A \cap B)=P(A' \setminus A)P(B) \]
+		\item If $A_m \in \mathcal D$, $m \geq 1$, are disjoint, then
+		\[ P\left(\left(\bigcup_{m \geq 1} A_m\right) \cap B\right)=\sum_{m \geq 1} P(A_m)P(B)=P\left(\bigcup_{m \geq 1} A_m\right)P(B) \]
+	\end{enumerate}
+	By the $\pi$-$\lambda$ theorem, $\sigma(\mathcal A_1) \subseteq \mathcal D$, and this holds for every such $B$.
+\end{proof}
+
+\begin{remark}
+	We need the $\mathcal A_i$ to be $\pi$-systems. In the coin tossing example of Lecture 28, $\{A,B\}$ and $\{C\}$ are independent collections, but $\sigma(\{A,B\})$ and $\sigma(\{C\})$ are not independent, as $A \cap B \in \sigma(\{A,B\})$ and $P(A \cap B \cap C) \neq P(A \cap B)P(C)$.
+\end{remark}
+
+\section{Lecture 31 (March 18): Tail events and Kolmogorov's zero-one law}
+
+Recall from Lecture 1 that intersections of $\sigma$-algebras are $\sigma$-algebras. (This was given as homework again.)
+
+\begin{definition}[Tail event]
+	Let $\mathcal A_1,\mathcal A_2,\ldots \subseteq \mathcal F$ be collections of events. The tail $\sigma$-algebra is
+	\[ \mathcal T \coloneqq \bigcap_{n=1}^\infty \sigma\left(\bigcup_{m=n}^\infty \mathcal A_m\right) \]
+	and $A \in \mathcal T$ is called a tail event
+\end{definition}
+
+So a tail event does not depend on what happens in any finite number of the collections. For example, if $A_m \in \mathcal A_m$ $\forall m \geq 1$, then $\limsup_m A_m$ is a tail event, as $\limsup_m A_m=\cap_{k=n}^\infty \cup_{m=k}^\infty A_m$ $\forall n \geq 1$.
+
+\begin{theorem}[Kolmogorov's zero-one law]
+	\label{thm:zero_one}
+	Let $\mathcal A_1,\mathcal A_2,\ldots$ be independent $\sigma$-algebras and let $A$ be a tail event. Then $P(A)=0$ or $P(A)=1$
+\end{theorem}
+
+\begin{proof}
+	For $n \in \NN$, let $\mathcal G_n$ be the collection of finite intersections of sets in $\cup_{m=n}^\infty \mathcal A_m$, and let $\mathcal H_n$ be the collection of finite intersections of sets in $\cup_{m=1}^{n-1} \mathcal A_m$. These are $\pi$-systems, and $\mathcal H_n$ and $\mathcal G_n$ are independent as the $\mathcal A_m$ are independent. By \Cref{thm:independent_sigma}, $\mathcal H_n$ and $\sigma(\mathcal G_n)$ are independent. As $A \in \sigma(\cup_{m=n}^\infty \mathcal A_m)=\sigma(\mathcal G_n)$, $A$ is independent of every set in $\mathcal H_n$.
+
+	This holds $\forall n \in \NN$, and so $A$ is independent of every set in the $\pi$-system $\mathcal H=\cup_{n \geq 1} \mathcal H_n$. Using \Cref{thm:independent_sigma} for $\{A\}$ and $\mathcal H$, $A$ is independent of every set in $\sigma(\mathcal H)=\sigma(\cup_{m=1}^\infty \mathcal A_m)$. But $A$ itself belongs to this $\sigma$-algebra. So $A$ is independent of $A$, and
+	\[ P(A)=P(A \cap A)=P(A)^2 \implies P(A) \in \{0,1\} \qedhere \]
+\end{proof}
+
+\begin{remark}
+	The Borel-Cantelli lemmas tell us which of the two cases holds for $\limsup_m A_m$, if the events $A_m$ are independent.
+\end{remark}
+
+\section{Lecture 31 (March 18): Independent random variables}
+
+Recall that $X : \Omega \to \RR$ is a random variable if $X^{-1}(B) \in \mathcal F$ $\forall B \in \mathcal B(\RR)$. As the open intervals generate $\mathcal B(\RR)$, it is enough to check this for $B=(a,b)$, where $X^{-1}(B)=\{\omega \in \Omega \mid a<X(\omega)<b\}$.
+
+\begin{definition}[Independent random variables]
+	\begin{enumerate}[i)]
+		\item Random variables $X_1,\ldots,X_n$ on $(\Omega,\mathcal F,P)$ are independent if the events $\{X_1 \in B_1\},\ldots,\{X_n \in B_n\}$ are independent for every $B_1,\ldots,B_n \in \mathcal B(\RR)$
+		\item $X_1,X_2,\ldots$ are independent if $X_{i_1},\ldots,X_{i_n}$ are independent for every $i_1<i_2<\cdots<i_n$ and $n \geq 1$
+	\end{enumerate}
+\end{definition}
+
+In other words, $X_1,X_2,\ldots$ are independent iff the $\sigma$-algebras $\sigma(X_1),\sigma(X_2),\ldots$ are independent.
+
+\begin{example}
+	[A die on an interval]
+	Let $\Omega=(0,6)$, $\mathcal F=\mathcal B((0,6))$ and $P=\frac16 \mathcal L$. Then $P((0,1))=\frac16$ and $P([k,k+1))=\frac16$ for $1 \leq k \leq 5$. So $X(\omega)=\floor\omega+1$ is a random variable which behaves like a fair die.
+\end{example}
+
+\section{Lecture 32 (April 1): Modes of convergence}
+
+Recall that real numbers $x_n$ converge to $x \in \RR$ if $\forall \eps>0$, $\exists N=N(\eps)$ such that $|x_n-x|<\eps$ $\forall n \geq N$. Also, $x_n$ diverges to $\infty$ if $\forall M>0$, $\exists N=N(M)$ such that $x_n>M$ $\forall n \geq N$, and similarly for $-\infty$. For random variables, there are several notions of convergence.
+
+\begin{definition}[Modes of convergence]
+	Let $X,X_1,X_2,\ldots$ be real valued random variables on $(\Omega,\mathcal F,P)$.
+	\begin{enumerate}[1)]
+		\item $X_n$ converges to $X$ pointwise if $X_n(\omega) \to X(\omega)$ $\forall \omega \in \Omega$
+		\item $X_n$ converges to $X$ almost surely, or with probability $1$, if $P(\{\omega \mid X_n(\omega) \to X(\omega)\})=1$. We write $X_n \asto X$
+		\item $X_n$ converges to $X$ in probability if $\forall \eps>0$, $P(|X_n-X|>\eps) \to 0$. We write $X_n \xrightarrow{P} X$
+		\item $X_n$ converges to $X$ in the $r$th mean, where $r>0$, if $\EE[|X_n-X|^r] \to 0$. We write $X_n \xrightarrow{L^r} X$
+		\item $X_n$ converges to $X$ in distribution (or in law) if $F_{X_n}(x) \to F_X(x)$ at every point $x$ where $F_X$ is continuous. We write $X_n \xrightarrow{d} X$
+	\end{enumerate}
+\end{definition}
+
+\begin{example}
+	[Why only continuity points?]
+	Let $X_n=\frac1n$ and $X=0$ be constant. Surely, $X_n$ should converge to $X$ in every sense. If $x>0$, then $F_{X_n}(x)=1$ for all large $n$, and if $x<0$, then $F_{X_n}(x)=0$. So $F_{X_n}(x) \to F_X(x)$ $\forall x \neq 0$. But $F_{X_n}(0)=0$ $\forall n \geq 1$, while $F_X(0)=1$.
+	\begin{center}
+	\begin{tikzpicture}[scale=1.3]
+		\draw[->] (-1,0) -- (2.2,0);
+		\draw[->] (0,-0.2) -- (0,1.5);
+		\draw[thick,blue] (-1,0) -- (0,0);
+		\draw[thick,blue] (0,1) -- (2.1,1);
+		\fill[blue] (0,1) circle (1.5pt);
+		\draw[blue,fill=white] (0,0) circle (1.5pt);
+		\node[left] at (-0.05,1) {\footnotesize $1$};
+		\node[below left] at (0,0) {\footnotesize $0$};
+		\node at (1.2,1.3) {\footnotesize $F_X$};
+	\end{tikzpicture}
+	\qquad\qquad
+	\begin{tikzpicture}[scale=1.3]
+		\draw[->] (-1,0) -- (2.2,0);
+		\draw[->] (0,-0.2) -- (0,1.5);
+		\draw[dashed,gray] (0,1) -- (0.6,1) -- (0.6,0);
+		\draw[thick,blue] (-1,0) -- (0.6,0);
+		\draw[thick,blue] (0.6,1) -- (2.1,1);
+		\fill[blue] (0.6,1) circle (1.5pt);
+		\draw[blue,fill=white] (0.6,0) circle (1.5pt);
+		\node[left] at (-0.05,1) {\footnotesize $1$};
+		\node[below left] at (0,0) {\footnotesize $0$};
+		\node[below] at (0.6,-0.03) {\footnotesize $\frac1n$};
+		\node at (1.4,1.3) {\footnotesize $F_{X_n}$};
+	\end{tikzpicture}
+	\end{center}
+\end{example}
+
+\section{Lecture 32 (April 1): Comparing the modes of convergence}
+
+Clearly, pointwise convergence implies almost sure convergence. The other implications are:
+
+\begin{theorem}
+	\label{thm:modes}
+	Let $X,X_1,X_2,\ldots$ be real valued random variables on $(\Omega,\mathcal F,P)$. Then:
+	\begin{enumerate}[i)]
+		\item $X_n \asto X \implies X_n \xrightarrow{P} X$
+		\item $X_n \xrightarrow{L^r} X \implies X_n \xrightarrow{P} X$
+		\item $X_n \xrightarrow{P} X \implies X_n \xrightarrow{d} X$
+	\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+	\begin{enumerate}[i)]
+		\item (Not in the lecture notes.) Fix $\eps>0$ and let $A_n=\{|X_n-X|>\eps\}$. If $\omega \in \limsup_n A_n$, then $X_n(\omega)$ does not converge to $X(\omega)$. So $P(\limsup_n A_n)=0$, and $\limsup_n P(A_n) \leq P(\limsup_n A_n)=0$ by \Cref{lem:limsup_events}
+		\item By Markov's inequality, $P(|X_n-X|>\eps) \leq \frac{\EE[|X_n-X|^r]}{\eps^r} \to 0$ $\forall \eps>0$
+		\item Let $F_X$ be continuous at $x$ and fix $\eps>0$. Then
+		\begin{align*}
+			F_{X_n}(x) &= P(X_n \leq x,\,X \leq x+\eps)+P(X_n \leq x,\,X>x+\eps) \\
+			&\leq F_X(x+\eps)+P(|X_n-X|>\eps) \\
+			F_X(x-\eps) &= P(X \leq x-\eps,\,X_n \leq x)+P(X \leq x-\eps,\,X_n>x) \\
+			&\leq F_{X_n}(x)+P(|X_n-X|>\eps)
+		\end{align*}
+		Together,
+		\[ F_X(x-\eps)-P(|X_n-X|>\eps) \leq F_{X_n}(x) \leq F_X(x+\eps)+P(|X_n-X|>\eps) \]
+		Taking $n \to \infty$,
+		\[ F_X(x-\eps) \leq \liminf_{n \to \infty} F_{X_n}(x) \leq \limsup_{n \to \infty} F_{X_n}(x) \leq F_X(x+\eps) \]
+		As $F_X$ is continuous at $x$, both ends converge to $F_X(x)$ as $\eps \to 0$. So $F_{X_n}(x) \to F_X(x)$
+	\end{enumerate}
+\end{proof}
+
+None of the converses hold. In the first two examples, let $\Omega=[0,1]$, $\mathcal F=\mathcal B([0,1])$ and let $P$ be the Lebesgue measure.
+
+\begin{example}
+	[Almost sure convergence, but not pointwise or in mean]
+	Let $X_n=n\,\mathbf 1_{[0,\frac1n]}$. So $X_n=n$ with probability $\frac1n$ and $X_n=0$ with probability $\frac{n-1}{n}$. If $\omega \neq 0$, then $\exists N$ such that $\frac1N<\omega$, and so $X_n(\omega)=0$ $\forall n \geq N$. But $X_n(0)=n$ diverges to $\infty$. So $X_n \asto 0$, but $X_n$ does not converge to $0$ pointwise.
+
+	By \Cref{thm:modes}, $X_n \xrightarrow{P} 0$ and $X_n \xrightarrow{d} 0$. We can also see this directly, as $P(|X_n|>\eps)=\frac1n \to 0$ for $n>\eps$. But $\EE[X_n]=n \cdot \frac1n=1$ $\forall n \geq 1$, and so $X_n$ does not converge to $0$ in the first mean.
+\end{example}
+
+\begin{example}
+	[Convergence in distribution, but not in probability]
+	Let $X=\mathbf 1_{[0,\frac12]}$ and let $X_n=1-X$ $\forall n \geq 1$. Both are the outcome of a fair coin toss, so $F_{X_n}=F_X$ and $X_n \xrightarrow{d} X$. But $|X_n-X|=1$ everywhere, and so $X_n$ does not converge to $X$ in probability.
+\end{example}
+
+\begin{example}
+	[Convergence in probability, but not almost surely]
+	Let $X_n=1$ with probability $\frac1n$ and $X_n=0$ with probability $\frac{n-1}{n}$. For $0<\eps<1$, $P(|X_n|>\eps)=P(X_n=1)=\frac1n \to 0$, and so $X_n \xrightarrow{P} 0$. Whether $X_n \asto 0$ depends on how the $X_n$ are related:
+	\begin{enumerate}[i)]
+		\item If $X_n=\mathbf 1_{[0,\frac1n]}$ on $\Omega=[0,1]$, then $X_n(\omega) \to 0$ $\forall \omega \neq 0$, and so $X_n \asto 0$
+		\item If $X_1,X_2,\ldots$ are independent, let $A_n=\{X_n=1\}$. Then $\sum_{n=1}^\infty P(A_n)=\sum_{n=1}^\infty \frac1n=\infty$, and by the second Borel-Cantelli lemma, $X_n=1$ for infinitely many $n$ with probability $1$. So $X_n$ does not converge to $0$ almost surely
+	\end{enumerate}
+\end{example}

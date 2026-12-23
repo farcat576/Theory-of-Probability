@@ -1,7 +1,7 @@
 \chapter{Set Systems}
 \label{ch:set systems}
 
-\section{Lecture 1 (August 12)}
+\section{Lecture 1 (August 12): $\sigma$-algebras}
 \begin{definition}[$\sigma$-algebra]
 	Let $\Omega \neq \phi$ be an arbitrary set, then $\mathcal F$ is called a $\sigma$-algebra/$\sigma$-field if the following are true:
 	\begin{enumerate}[i)]
@@ -55,6 +55,8 @@
 \begin{definition}[Generated $\sigma$-algebra]
 	Let $A \subseteq 2^\Omega$, then $\displaystyle \sigma(A) \coloneqq \bigcap_{\substack{\mathcal F \subseteq 2^\Omega \\ \mathcal F \text{ is a }\sigma\text{-algebra} \\ A \subseteq \mathcal F}} \mathcal F$, i.e. the smallest $\sigma$-algebra containing $A$
 \end{definition}
+
+\section{Lecture 1 (August 12): Other set systems}
 
 \begin{definition}[Ring]
 	$\mathcal F \subseteq 2^\Omega$ is a ring if:
@@ -112,7 +114,7 @@
 	Hence, $\mathcal F$ is a $\sigma$-algebra.
 \end{proof}
 
-\section{Lecture 2 (August 14)}
+\section{Lecture 2 (August 14): Measures and the $\pi$-$\lambda$ theorem}
 
 \begin{definition}[Measure and Measurable space]
 	For any non-empty set $\Omega$, $(\Omega,\mathcal F)$ is a measurable space for a $\sigma$-algebra $\mathcal F$ over $\Omega$ and $\mu : \mathcal F \to [0,\infty]$ is called a measure on $(\Omega, \mathcal F)$, if:
@@ -165,6 +167,8 @@
 	\end{align*}
 	Thus $\mathcal L_0$ is both a $\pi$-system and a $\lambda$-system, and hence a $\sigma$-algebra containing $\mathcal P$. Therefore $\sigma(\mathcal P) \subseteq \mathcal L_0 \subseteq \mathcal L$
 \end{proof}
+
+\section{Lecture 2 (August 14): Topological and metric spaces}
 
 \begin{definition}[Topological space]
 	$(\Omega, \tau)$ ($\tau \subseteq 2^\Omega$) is a topological space if:

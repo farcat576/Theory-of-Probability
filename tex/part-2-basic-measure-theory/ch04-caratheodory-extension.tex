@@ -45,9 +45,7 @@ Let $E \in \mathcal E$ satisfy $\mu(E)<\infty$ and define $\mathcal D_E \coloneq
 
 The last property of a $\lambda$-system and the rest of the proof are the first topic of the next lecture.
 
-\section{Lecture 6 (September 2): Outer measures}
-
-\subsection{Uniqueness of extension: the proof}
+\section{Lecture 6 (September 2): Uniqueness of extension, continued}
 
 We continue with the proof of \Cref{thm:uniqueness_extension}, where $\mathcal D_E=\{A \in \mathcal A \mid \mu(A \cap E)=\nu(A \cap E)\}$.
 
@@ -77,7 +75,7 @@ We continue with the proof of \Cref{thm:uniqueness_extension}, where $\mathcal D
 	If $\mu$ and $\nu$ are probability measures, then the last part is not needed. $\tilde{\mathcal E}=\mathcal E \cup \{\Omega\}$ is also a $\pi$-system with $\sigma(\tilde{\mathcal E})=\mathcal A$ and $\mu(\Omega)=\nu(\Omega)=1$, so $\mathcal D_\Omega=\mathcal A$ directly.
 \end{remark}
 
-\subsection{Outer measures}
+\section{Lecture 6 (September 2): Outer measures}
 
 \begin{definition}[Outer measure]
 	$\mu^* : 2^\Omega \to [0,\infty]$ is called an outer measure if:
@@ -153,9 +151,7 @@ We want to show that $\mathcal M(\mu^*)$ is a $\sigma$-algebra and that $\mu^*$ 
 	Note that $E$ may or may not belong to $\mathcal M(\mu^*)$ here.
 \end{proof}
 
-\section{Lecture 7 (September 4): The Carath\'eodory Extension Theorem}
-
-\subsection{Measures from outer measures}
+\section{Lecture 7 (September 4): Measures from outer measures}
 
 \begin{theorem}
 	\label{thm:outer_measure_algebra}
@@ -180,7 +176,7 @@ We want to show that $\mathcal M(\mu^*)$ is a $\sigma$-algebra and that $\mu^*$ 
 	\textbf{$\mu^*$ is a measure on $\mathcal M(\mu^*)$:} Let $A_n \in \mathcal M(\mu^*)$, $n \geq 1$, be disjoint. By $\sigma$-subadditivity, $\mu^*(\cup_{n \geq 1} A_n) \leq \sum_{n \geq 1} \mu^*(A_n)$. As $\mathcal M(\mu^*)$ is also a ring and $\mu^*$ is a content on it, $\mu^*(\cup_{n \geq 1} A_n) \geq \sum_{n \geq 1} \mu^*(A_n)$ by \Cref{thm:content_properties}. So $\mu^*(\cup_{n \geq 1} A_n)=\sum_{n \geq 1} \mu^*(A_n)$
 \end{proof}
 
-\subsection{Constructing an outer measure}
+\section{Lecture 7 (September 4): Constructing an outer measure}
 
 \begin{definition}[Outer measure induced by a set function]
 	Let $\mathcal A \subseteq 2^\Omega$ with $\phi \in \mathcal A$ and let $\mu : \mathcal A \to [0,\infty]$ be such that $\mu(\phi)=0$. For $A \in 2^\Omega$, let
@@ -213,7 +209,7 @@ We want to show that $\mathcal M(\mu^*)$ is a $\sigma$-algebra and that $\mu^*$ 
 	\end{enumerate}
 \end{proof}
 
-\subsection{The extension theorem}
+\section{Lecture 7 (September 4): The Carath\'eodory Extension Theorem}
 
 \begin{theorem}[Carath\'eodory Extension Theorem]
 	\label{thm:caratheodory}

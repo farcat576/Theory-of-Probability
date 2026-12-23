@@ -38,7 +38,7 @@ be the collection of half-open boxes, where $(x,y]=\{\lambda \in \RR \mid x<\lam
 
 It is clear that $\mathcal L(\phi)=0$. Also, for $A_m=\prod_{i=1}^n (-m,m]$ we have $\mathcal L(A_m)=(2m)^n<\infty$ and $\cup_{m \geq 1} A_m=\RR^n$, so $\mathcal L$ is $\sigma$-finite. To use the Carath\'eodory Extension Theorem, we need to show that $\mathcal L$ is additive and $\sigma$-subadditive.
 
-\section{Lecture 9 (September 11): Existence of the Lebesgue measure}
+\section{Lecture 9 (September 11): Additivity of the volume}
 
 The trick for additivity is to count integer points. If $A=\prod_{i=1}^n (a_i,b_i]$ with $a_i,b_i \in \ZZ$, then
 \[ \mathcal L(A)=\prod_{i=1}^n (b_i-a_i)=|A \cap \ZZ^n|=\sum_{z \in \ZZ^n} \mathbf 1\{z \in A\} \]
@@ -81,6 +81,8 @@ If instead $a_i,b_i \in \QQ$, then since $n$ is finite, $\exists q \in \NN$ and 
 
 	Since $\eps>0$ was arbitrary, we get equality.
 \end{proof}
+
+\section{Lecture 9 (September 11): Existence of the Lebesgue measure}
 
 \begin{lemma}
 	$\mathcal L$ is $\sigma$-subadditive on $\mathcal A$

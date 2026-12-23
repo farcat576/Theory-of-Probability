@@ -10,18 +10,20 @@
 \setcounter{diagheight}{60}
 \begin{chart}
 \reqhalfcourse 33,55:{Ch \ref*{ch:sets}-\ref*{ch:set systems}}{\hyperref[part:startout]{Set Systems}}{\qquad Jul 31 -- Aug 21}
-\halfcourse 33,43:{Ch \ref*{ch:measure_space}-\ref*{ch:extension}}{\hyperref[part:measure]{Basic Measure Theory}}{Aug 21 -- Sep 9}
-\halfcourse 15,31:{Ch \ref*{ch:lebesgue}-\ref*{ch:stieltjes}}{\hyperref[part:lebesgue]{Lebesgue Measure and Cantor Set}}{Sep 9 -- Sep 30}
-\halfcourse 50,31:{Ch \ref*{ch:problem_set_1}-\ref*{ch:operations}}{\hyperref[part:probability]{Basic Probability Theory}}{Sep 30 -- Oct 21}
-\halfcourse 50,19:{Ch \ref*{ch:simple_functions}-\ref*{ch:lebesgue_integral}}{\hyperref[part:random_variables]{Random Variables and the Lebesgue Integral}}{Oct 23 -- Nov 11}
-\halfcourse 33,7:{Ch \ref*{ch:integral_properties}-\ref*{ch:convergence}}{\hyperref[part:integration]{Integration and Convergence}}{Nov 13 -- Dec 11}
+\halfcourse 33,46:{Ch \ref*{ch:measure_space}-\ref*{ch:extension}}{\hyperref[part:measure]{Basic Measure Theory}}{Aug 21 -- Sep 9}
+\halfcourse 15,36:{Ch \ref*{ch:lebesgue}-\ref*{ch:stieltjes}}{\hyperref[part:lebesgue]{Lebesgue Measure and Cantor Set}}{Sep 9 -- Sep 30}
+\halfcourse 50,36:{Ch \ref*{ch:problem_set_1}-\ref*{ch:operations}}{\hyperref[part:probability]{Basic Probability Theory}}{Sep 30 -- Oct 21}
+\halfcourse 50,26:{Ch \ref*{ch:simple_functions}-\ref*{ch:lebesgue_integral}}{\hyperref[part:random_variables]{Random Variables and the Lebesgue Integral}}{Oct 23 -- Nov 11}
+\halfcourse 33,16:{Ch \ref*{ch:integral_properties}-\ref*{ch:riemann}}{\hyperref[part:integration]{Integration and Convergence}}{Nov 13 -- Dec 11}
+\halfcourse 33,6:{Ch \ref*{ch:borel_cantelli}-\ref*{ch:problem_set_3}}{\hyperref[part:independence]{Independence and Convergence of Random Variables}}{Feb 7 -- Apr 27}
 
-\prereqc 33,55,33,43;0:    % Sets -> Measures
-\prereqc 33,43,15,31;0:    % Measures -> Lebesgue/Cantor
-\prereqc 33,43,50,31;0:    % Measures -> Probability
-\prereqc 15,31,50,31;0:    % Lebesgue/Cantor -> Probability
-\prereqc 50,31,50,19;0:    % Probability -> Random variables
-\prereqc 50,19,33,7;0:     % Random variables -> Integration
-\coreqc  15,31,33,7;0:     % Lebesgue/Cantor -> Integration
+\prereqc 33,55,33,46;0:    % Sets -> Measures
+\prereqc 33,46,15,36;0:    % Measures -> Lebesgue/Cantor
+\prereqc 33,46,50,36;0:    % Measures -> Probability
+\prereqc 15,36,50,36;0:    % Lebesgue/Cantor -> Probability
+\prereqc 50,36,50,26;0:    % Probability -> Random variables
+\prereqc 50,26,33,16;0:     % Random variables -> Integration
+\coreqc  15,36,33,16;0:     % Lebesgue/Cantor -> Integration
+\prereqc 33,16,33,6;0:     % Integration -> Independence
 \end{chart}
 \egroup

@@ -1,5 +1,5 @@
 \documentclass[11pt,twoside=semi,openright,numbers=noenddot,titlepage=false]{scrbook}
-\newcommand{\napkinversion}{v1.75}
+\newcommand{\napkinversion}{v2.0}
 
 \input{tex/preamble}
 \input{tex/macros}
@@ -7,7 +7,7 @@
 
 \title{Theory of Probability}
 \subtitle{\url{https://farcat576.github.io/}}
-\author{Instructor: Dr. Manuj Mukherjee \\ Scribe: Farhan Ali (2021045)}
+\author{Instructors: Dr. Manuj Mukherjee and Dr. Rahul Roy \\ Scribe: Farhan Ali (2021045)}
 \date{Version: \napkinversion}
 
 \begin{document}
@@ -39,8 +39,10 @@
 
 \tableofcontents
 
-\Opensolutionfile{tex/part-7-appendix/solutions-set-0}
-\Opensolutionfile{tex/part-7-appendix/solutions-set-1}
+\Opensolutionfile{tex/part-8-appendix/solutions-set-0}
+\Opensolutionfile{tex/part-8-appendix/solutions-set-1}
+\Opensolutionfile{tex/part-8-appendix/solutions-set-2}
+\Opensolutionfile{tex/part-8-appendix/solutions-set-3}
 
 \part{Starting Out}
 \label{part:startout}
@@ -77,22 +79,37 @@
 \include{tex/part-5-random-variables-and-lebesgue-integral/ch12-distributions}
 \include{tex/part-5-random-variables-and-lebesgue-integral/ch13-lebesgue-integral}
 
-\addtocontents{toc}{\protect\enlargethispage{8\baselineskip}} % keep the ToC on two pages
+\addtocontents{toc}{\protect\enlargethispage{3\baselineskip}}
 \part{Integration and Convergence}
 \label{part:integration}
 \parttoc
 \include{tex/part-6-integration-and-convergence/ch14-non-measurable-sets-and-integral}
 \include{tex/part-6-integration-and-convergence/ch15-comparison-and-convergence}
+\include{tex/part-6-integration-and-convergence/ch16-riemann-integrals}
 
+\part{Independence and Convergence of Random Variables}
+\label{part:independence}
+\parttoc
+\include{tex/part-7-independence-and-convergence-of-random-variables/ch17-borel-cantelli}
+\include{tex/part-7-independence-and-convergence-of-random-variables/ch18-convergence-of-random-variables}
+\include{tex/part-7-independence-and-convergence-of-random-variables/ch19-problem-set-2}
+\include{tex/part-7-independence-and-convergence-of-random-variables/ch20-sums-of-random-variables}
+\include{tex/part-7-independence-and-convergence-of-random-variables/ch21-problem-set-3}
+
+\addtocontents{toc}{\protect\enlargethispage{4\baselineskip}} % keep the ToC on three pages
 \part{Appendix}
 \parttoc
 \appendix
 % \automark{chapter} % change to chapter in appendix
 
-\Closesolutionfile{tex/part-7-appendix/solutions-set-0}
-\Closesolutionfile{tex/part-7-appendix/solutions-set-1}
-\include{tex/part-7-appendix/appA-solutions-set-0}
-\include{tex/part-7-appendix/appB-solutions-set-1}
+\Closesolutionfile{tex/part-8-appendix/solutions-set-0}
+\Closesolutionfile{tex/part-8-appendix/solutions-set-1}
+\Closesolutionfile{tex/part-8-appendix/solutions-set-2}
+\Closesolutionfile{tex/part-8-appendix/solutions-set-3}
+\include{tex/part-8-appendix/appA-solutions-set-0}
+\include{tex/part-8-appendix/appB-solutions-set-1}
+\include{tex/part-8-appendix/appC-solutions-set-2}
+\include{tex/part-8-appendix/appD-solutions-set-3}
 
 \backmatter
 
