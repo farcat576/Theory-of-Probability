@@ -1,0 +1,227 @@
+\chapter{Comparison and Convergence Theorems}
+\label{ch:convergence}
+
+What do the integrals $\int_A f \, d\mu$ tell us about $f$? And when does $f_n \to f$ imply $\int_\Omega f_n \, d\mu \to \int_\Omega f \, d\mu$? As before, all functions are measurable functions from $(\Omega,\mathcal A)$ to $(\ol\RR,\mathcal B(\ol\RR))$ unless mentioned otherwise.
+
+\section{Lecture 24 (November 25): Comparing functions through integrals}
+
+\begin{theorem}
+	\label{thm:converse_monotonicity}
+	Let $\mu$ be $\sigma$-finite, and let $\int_\Omega f \, d\mu$ and $\int_\Omega g \, d\mu$ exist. If $\int_A f \, d\mu \leq \int_A g \, d\mu$ $\forall A \in \mathcal A$, then $f \leq g$ a.e.
+\end{theorem}
+
+\begin{proof}[Proof for finite measures]
+	Assume that $\mu(\Omega)<\infty$, and let
+	\begin{align*}
+		A &= \{\omega \mid |g(\omega)|<\infty,\; f(\omega)>g(\omega)\} \\
+		B &= \{\omega \mid g(\omega)=-\infty,\; f(\omega)>g(\omega)\}
+	\end{align*}
+	As $f(\omega)>g(\omega)$ is not possible if $g(\omega)=\infty$, $\{\omega \mid f(\omega)>g(\omega)\}=A \cup B$. So it is enough to show that $\mu(A)=\mu(B)=0$.
+
+	\textbf{$\mu(A)=0$:} Let $A_n=\{\omega \mid |g(\omega)| \leq n,\; f(\omega) \geq g(\omega)+\frac1n\}$, so that $\cup_{n \geq 1} A_n=A$. By \Cref{thm:abs_integral}, $\left|\int_{A_n} g \, d\mu\right| \leq \int_{A_n} |g| \, d\mu \leq n\mu(A_n)<\infty$. As $f\,\mathbf 1_{A_n} \geq (g+\frac1n)\mathbf 1_{A_n}$,
+	\[ \int_{A_n} g \, d\mu \geq \int_{A_n} f \, d\mu \geq \int_{A_n} \left(g+\frac1n\right) d\mu=\int_{A_n} g \, d\mu+\frac1n \mu(A_n) \]
+	Subtracting the finite number $\int_{A_n} g \, d\mu$, we get $\mu(A_n)=0$. By $\sigma$-subadditivity, $\mu(A) \leq \sum_{n \geq 1} \mu(A_n)=0$
+
+	\textbf{$\mu(B)=0$:} Let $B_n=\{\omega \mid g(\omega)=-\infty,\; f(\omega) \geq -n\}$, so that $\cup_{n \geq 1} B_n=B$. If $\mu(B_n)>0$, then $\int_{B_n} (-g) \, d\mu \geq m\mu(B_n)$ $\forall m \in \NN$, and so $\int_{B_n} g \, d\mu=-\infty$. But
+	\[ \int_{B_n} g \, d\mu \geq \int_{B_n} f \, d\mu \geq -n\mu(B_n)>-\infty \]
+	which is a contradiction. So $\mu(B_n)=0$ $\forall n \geq 1$ and $\mu(B)=0$ by $\sigma$-subadditivity.
+\end{proof}
+
+To pass to $\sigma$-finite measures, we restrict everything to sets of finite measure. For $A \in \mathcal A$, let $\mu|_A$ be the restriction of $\mu$ to the trace $\mathcal A|_A=\{B \cap A \mid B \in \mathcal A\} \subseteq \mathcal A$, and let $h|_A : A \to \ol\RR$ be the restriction of $h : \Omega \to \ol\RR$.
+
+\begin{lemma}
+	\label{lem:restriction}
+	Let $A \in \mathcal A$ and let $\int_\Omega h \, d\mu$ exist. Then $h|_A$ is $\mathcal A|_A$-$\mathcal B(\ol\RR)$ measurable and $\int_A h|_A \, d\mu|_A=\int_A h \, d\mu$
+\end{lemma}
+
+\begin{proof}[Proof for non-negative functions]
+	For $B \in \mathcal B(\ol\RR)$, $(h|_A)^{-1}(B)=h^{-1}(B) \cap A \in \mathcal A|_A$. So $h|_A$ is measurable.
+
+	If $h=\sum_{i=1}^m \alpha_i \mathbf 1_{B_i} \in E^+$, then $h|_A=\sum_{i=1}^m \alpha_i \mathbf 1_{B_i \cap A}$ and
+	\[ \int_A h|_A \, d\mu|_A=\sum_{i=1}^m \alpha_i \mu|_A(B_i \cap A)=\sum_{i=1}^m \alpha_i \mu(B_i \cap A)=\int_A h \, d\mu \]
+
+	Now let $h \geq 0$. By definition, $\int_A h \, d\mu$ is the supremum of $\int_\Omega s \, d\mu$ over $s \in E^+$ with $s \leq h\,\mathbf 1_A$. Such an $s$ vanishes outside $A$, so $\int_\Omega s \, d\mu=\int_A s \, d\mu=\int_A s|_A \, d\mu|_A$, and $s|_A$ is a simple function on $A$ with $0 \leq s|_A \leq h|_A$. Conversely, every simple function on $A$ between $0$ and $h|_A$ is of this form, since we can extend it by $0$. So both integrals are suprema of the same set.
+\end{proof}
+
+\section{Lecture 25 (November 27): Monotone convergence and Fatou's lemma}
+
+\subsection{Comparing functions, continued}
+
+\begin{proof}[Proof of \Cref{lem:restriction}, continued]
+	Let $h$ be such that $\int_\Omega h \, d\mu$ exists. Then $\int_A h \, d\mu$ exists by \Cref{lem:restricted_exists}. As $(h|_A)^+=h^+|_A$ and $(h|_A)^-=h^-|_A$, by the non-negative case
+	\[ \int_A h \, d\mu=\int_A h^+ \, d\mu-\int_A h^- \, d\mu=\int_A (h|_A)^+ \, d\mu|_A-\int_A (h|_A)^- \, d\mu|_A=\int_A h|_A \, d\mu|_A \qedhere \]
+\end{proof}
+
+\begin{proof}[Proof of \Cref{thm:converse_monotonicity} for $\sigma$-finite measures]
+	There are $A_n \in \mathcal A$, $n \geq 1$, such that $\mu(A_n)<\infty$ and $\cup_{n \geq 1} A_n=\Omega$. Let $N=\{\omega \mid f(\omega)>g(\omega)\}$. Then $N=\cup_{n \geq 1} (N \cap A_n)$, and by $\sigma$-subadditivity it is enough to show that $\mu(N \cap A_n)=0$ $\forall n \geq 1$.
+
+	Let $f_n=f|_{A_n}$, $g_n=g|_{A_n}$ and $\mu_n=\mu|_{A_n}$. For $B \in \mathcal A|_{A_n}$, by \Cref{lem:restriction} applied to $f\,\mathbf 1_B$ and $g\,\mathbf 1_B$,
+	\[ \int_B f_n \, d\mu_n=\int_B f \, d\mu \leq \int_B g \, d\mu=\int_B g_n \, d\mu_n \]
+	As $\mu_n$ is a finite measure on $(A_n,\mathcal A|_{A_n})$, $f_n \leq g_n$ $\mu_n$-a.e. by the first part of the proof. Hence $\mu(N \cap A_n)=\mu_n(\{\omega \in A_n \mid f_n(\omega)>g_n(\omega)\})=0$
+\end{proof}
+
+\subsection{Monotone convergence and Fatou's lemma}
+
+\begin{theorem}[Monotone Convergence Theorem]
+	\label{thm:mct}
+	Let $f_n \uparrow f$ a.e. and let $\int_\Omega f_1 \, d\mu$ exist with $\int_\Omega f_1 \, d\mu>-\infty$. Then $\lim_{n \to \infty} \int_\Omega f_n \, d\mu=\int_\Omega f \, d\mu$
+\end{theorem}
+
+\begin{proof}
+	As $f_n \geq f_1$ a.e. and $f \geq f_1$ a.e., all the integrals exist and are at least $\int_\Omega f_1 \, d\mu$ by \Cref{rem:monotonicity_existence}. In particular, if $\int_\Omega f_1 \, d\mu=\infty$, then $\int_\Omega f_n \, d\mu=\int_\Omega f \, d\mu=\infty$ $\forall n \geq 1$ and the theorem holds.
+
+	So assume that $\int_\Omega f_1 \, d\mu \in \RR$. Let $N \in \mathcal A$ be a null set outside which $f_n(\omega) \uparrow f(\omega)$, and let $N'=\{\omega \mid f_1(\omega) \notin \RR\}$. By \Cref{lem:ae_zero}, $\mu(N')=0$ and so $\mu(N \cup N')=0$. Let $M=(N \cup N')^C$ and define
+	\[ f_n'=(f_n-f_1)\mathbf 1_M, \qquad f'=(f-f_1)\mathbf 1_M \]
+	Then $f_n',f' \geq 0$ and $f_n' \uparrow f'$. By monotone convergence for non-negative functions, $\int_\Omega f_n' \, d\mu \to \int_\Omega f' \, d\mu$. Moreover, $f_n=f_n\mathbf 1_M$ a.e. and $f_1=f_1\mathbf 1_M$ a.e., so by linearity
+	\[ \int_\Omega f_n' \, d\mu=\int_\Omega f_n\mathbf 1_M \, d\mu-\int_\Omega f_1\mathbf 1_M \, d\mu=\int_\Omega f_n \, d\mu-\int_\Omega f_1 \, d\mu \]
+	Similarly, $\int_\Omega f' \, d\mu=\int_\Omega f \, d\mu-\int_\Omega f_1 \, d\mu$. So
+	\[ \lim_{n \to \infty} \int_\Omega f_n \, d\mu-\int_\Omega f_1 \, d\mu=\int_\Omega f \, d\mu-\int_\Omega f_1 \, d\mu \]
+	and since $\int_\Omega f_1 \, d\mu \in \RR$, we are done.
+\end{proof}
+
+\begin{corollary}
+	Let $h_n \geq 0$ a.e. $\forall n \in \NN$. Then $\int_\Omega \sum_{n \geq 1} h_n \, d\mu=\sum_{n \geq 1} \int_\Omega h_n \, d\mu$
+\end{corollary}
+
+\begin{proof}
+	Let $N=\{\omega \mid \exists n \text{ such that } h_n(\omega)<0\}$, so that $\mu(N)=0$ by $\sigma$-subadditivity. Outside $N$, the series $\sum_{n \geq 1} h_n$ is well-defined in $[0,\infty]$ and $\sum_{m=1}^n h_m \uparrow \sum_{n \geq 1} h_n$. So this holds a.e. As $h_1 \geq 0$ a.e., $\int_\Omega h_1 \, d\mu \geq 0>-\infty$ by monotonicity. By the Monotone Convergence Theorem and linearity,
+	\[ \int_\Omega \sum_{n \geq 1} h_n \, d\mu=\lim_{n \to \infty} \int_\Omega \sum_{m=1}^n h_m \, d\mu=\lim_{n \to \infty} \sum_{m=1}^n \int_\Omega h_m \, d\mu=\sum_{n \geq 1} \int_\Omega h_n \, d\mu \qedhere \]
+\end{proof}
+
+\begin{theorem}[Fatou's lemma]
+	\label{thm:fatou}
+	Let $\int_\Omega f \, d\mu$ exist.
+	\begin{enumerate}[i)]
+		\item If $f_n \geq f$ a.e. $\forall n \geq 1$ and $\int_\Omega f \, d\mu>-\infty$, then
+		\[ \liminf_{n \to \infty} \int_\Omega f_n \, d\mu \geq \int_\Omega \liminf_{n \to \infty} f_n \, d\mu \]
+		\item If $f_n \leq f$ a.e. $\forall n \geq 1$ and $\int_\Omega f \, d\mu<\infty$, then
+		\[ \limsup_{n \to \infty} \int_\Omega f_n \, d\mu \leq \int_\Omega \limsup_{n \to \infty} f_n \, d\mu \]
+	\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+	\begin{enumerate}[i)]
+		\item Let $g_n=\inf_{k \geq n} f_k$, so that $g_n \uparrow \sup_{n \geq 1} \inf_{k \geq n} f_k=\liminf_{n \to \infty} f_n$. Also, $g_1=\inf_{k \geq 1} f_k \geq f$ a.e. As $\int_\Omega f \, d\mu>-\infty$, by monotonicity $\int_\Omega g_1 \, d\mu$ exists and $\int_\Omega g_1 \, d\mu>-\infty$. So by the Monotone Convergence Theorem,
+		\[ \lim_{n \to \infty} \int_\Omega g_n \, d\mu=\int_\Omega \liminf_{n \to \infty} f_n \, d\mu \]
+		As $f_n \geq g_n \geq g_1$, we also have $\int_\Omega f_n \, d\mu \geq \int_\Omega g_n \, d\mu$ by monotonicity. Hence
+		\[ \liminf_{n \to \infty} \int_\Omega f_n \, d\mu \geq \lim_{n \to \infty} \int_\Omega g_n \, d\mu=\int_\Omega \liminf_{n \to \infty} f_n \, d\mu \]
+		\item Multiply by $-1$ and use i), as $\liminf_{n \to \infty} (-f_n)=-\limsup_{n \to \infty} f_n$
+	\end{enumerate}
+\end{proof}
+
+\section{Lecture 26 (November 29): Dominated convergence and inequalities}
+
+\subsection{Dominated convergence}
+
+\begin{remark}
+	In Fatou's lemma, ``$f_n \geq f$ a.e.'' could mean two things: that for almost every $\omega$ we have $f_n(\omega) \geq f(\omega)$ $\forall n$, or that for every $n$ we have $f_n \geq f$ a.e. These are the same, because
+	\[ \{\omega : \exists n \text{ such that } f_n(\omega)<f(\omega)\}=\bigcup_{n \geq 1} \{\omega : f_n(\omega)<f(\omega)\} \]
+	is a countable union. So it has measure zero iff every set in the union has measure zero.
+\end{remark}
+
+\begin{theorem}[Dominated Convergence Theorem]
+	\label{thm:dct}
+	Suppose that:
+	\begin{enumerate}[i)]
+		\item $|f_n| \leq g$ a.e. $\forall n \geq 1$
+		\item $\int_\Omega g \, d\mu<\infty$
+		\item $f_n \to f$ a.e.
+	\end{enumerate}
+	Then $\int_\Omega f_n \, d\mu \to \int_\Omega f \, d\mu$ and $\int_\Omega f \, d\mu \in \RR$
+\end{theorem}
+
+\begin{proof}
+	Let $N_1$ be the set where $|f_n(\omega)|>g(\omega)$ for some $n$, and let $N_2$ be the set where $f_n(\omega)$ does not converge to $f(\omega)$. Then $N_1$ and $N_2$ have measure zero, and so does $N_1 \cup N_2$. If $\omega \in (N_1 \cup N_2)^C$, then $|f_n(\omega)| \leq g(\omega)$ $\forall n$ and $f_n(\omega) \to f(\omega)$, and so $|f(\omega)| \leq g(\omega)$. Hence $|f| \leq g$ a.e. By \Cref{lem:dominated}, $\int_\Omega f \, d\mu$ and $\int_\Omega f_n \, d\mu$ exist and are real valued.
+
+	We have $f_n \leq g$ a.e. with $\int_\Omega g \, d\mu<\infty$, and $f_n \geq -g$ a.e. with $\int_\Omega (-g) \, d\mu=-\int_\Omega g \, d\mu>-\infty$. So we can use both parts of Fatou's lemma:
+	\begin{align*}
+		\int_\Omega \limsup_{n \to \infty} f_n \, d\mu \geq \limsup_{n \to \infty} \int_\Omega f_n \, d\mu &\geq \liminf_{n \to \infty} \int_\Omega f_n \, d\mu \\
+		&\geq \int_\Omega \liminf_{n \to \infty} f_n \, d\mu
+	\end{align*}
+	As $f_n \to f$ a.e., $\limsup_{n \to \infty} f_n=\liminf_{n \to \infty} f_n=f$ a.e. So both ends are equal to $\int_\Omega f \, d\mu$, and hence $\lim_{n \to \infty} \int_\Omega f_n \, d\mu=\int_\Omega f \, d\mu$
+\end{proof}
+
+\begin{corollary}[Bounded Convergence Theorem]
+	Let $\mu$ be a finite measure, and let $B \in \RR$ be such that $|f_n| \leq B$ a.e. $\forall n \geq 1$. If $f_n \to f$ a.e., then $\int_\Omega f_n \, d\mu \to \int_\Omega f \, d\mu \in \RR$
+\end{corollary}
+
+\begin{proof}
+	Take $g=B\,\mathbf 1_\Omega$ in the Dominated Convergence Theorem, and note that $\int_\Omega g \, d\mu=B\mu(\Omega)<\infty$ as $\mu$ is finite.
+\end{proof}
+
+\begin{example}
+	[$f_n \to f$ is not enough]
+	Let $\Omega=[0,1]$, $\mathcal A=\mathcal B(\RR)|_{[0,1]}$ and $\mu=\mathcal L|_{\mathcal A}$. Let $f_n=n\,\mathbf 1_{(0,\frac1n)}$ and $f=0$. If $\omega \in (0,1]$, then by the Archimedean property $\exists N$ such that $\omega>\frac1N$. So $f_n(\omega)=0$ $\forall n \geq N$. Also, $f_n(0)=0$ $\forall n \geq 1$. Hence $f_n \to f$ pointwise. But
+	\[ \int_\Omega f_n \, d\mu=n\mathcal L\left(\left(0,\frac1n\right)\right)=1 \;\forall n \geq 1 \quad\text{and}\quad \int_\Omega f \, d\mu=0 \]
+\end{example}
+
+\subsection{Markov's and Chebyshev's inequalities}
+
+\begin{theorem}[Markov's inequality]
+	\label{thm:markov}
+	Let $f \geq 0$ a.e., $a>0$ and $0<p<\infty$. Then
+	\[ \mu(\{\omega \mid f(\omega) \geq a\}) \leq \frac{1}{a^p} \int_\Omega f^p \, d\mu \]
+\end{theorem}
+
+\begin{proof}
+	WLOG assume that $f \geq 0$, since changing $f$ on a null set does not change either side. Let $A=\{\omega \mid f(\omega) \geq a\}$. By monotonicity,
+	\[ \int_\Omega f^p \, d\mu \geq \int_A f^p \, d\mu \geq \int_A a^p \, d\mu=a^p \mu(A) \qedhere \]
+\end{proof}
+
+\begin{theorem}[Chebyshev's inequality]
+	Let $\mu$ be a finite measure and let $m=\int_\Omega f \, d\mu \in \RR$. Let $\sigma^2=\int_\Omega (f-m)^2 \, d\mu$ and suppose that $0<\sigma<\infty$. Then $\forall k>0$,
+	\[ \mu(\{\omega \mid |f(\omega)-m| \geq k\sigma\}) \leq \frac{1}{k^2} \]
+\end{theorem}
+
+\begin{proof}
+	Apply Markov's inequality to $|f-m| \geq 0$ with $a=k\sigma$ and $p=2$:
+	\[ \mu(\{\omega \mid |f(\omega)-m| \geq k\sigma\}) \leq \frac{1}{k^2\sigma^2} \int_\Omega (f-m)^2 \, d\mu=\frac{1}{k^2} \qedhere \]
+\end{proof}
+
+If $\mu=P$ is a probability measure and $f=X$ is a random variable, then $m=\EE[X]$ is the mean and $\sigma^2=\Var(X) \coloneqq \EE[(X-\EE[X])^2]$ is the variance of $X$. The two inequalities become
+\[ P(X \geq a) \leq \frac{\EE[X^p]}{a^p} \text{ (for $X \geq 0$)} \quad\text{and}\quad P(|X-\EE[X]| \geq k\sigma) \leq \frac{1}{k^2} \]
+
+\subsection{Expectation through the density}
+
+We can finally recover the formula for the expectation which one sees in a first course.
+
+\begin{theorem}
+	Let $X$ be a random variable with pdf $f_X$. If $\EE[X]$ exists, then
+	\[ \EE[X]=\int_{-\infty}^\infty x f_X(x) \, dx \]
+	where the right hand side is the integral of $x \mapsto x f_X(x)$ with respect to $\mathcal L$
+\end{theorem}
+
+\begin{proof}[Proof (not in the lecture notes)]
+	By \Cref{thm:integral_measure}, $\nu(A)=\int_A f_X \, d\mathcal L$ is a measure on $(\RR,\mathcal B(\RR))$, and $\nu((-\infty,x])=F_X(x)=P_X((-\infty,x])$. So $\nu$ and $P_X$ are probability measures which agree on the $\pi$-system $\{(-\infty,x] \mid x \in \RR\}$, which generates $\mathcal B(\RR)$. By \Cref{thm:uniqueness_extension}, $P_X=\nu$.
+
+	Next, we claim that $\int_\RR g \, dP_X=\int_\RR g f_X \, d\mathcal L$ for every measurable $g \geq 0$. For $g=\mathbf 1_A$, this says $P_X(A)=\nu(A)$. By linearity it holds for simple functions, and by monotone convergence for all $g \geq 0$. Applying this to $x^+$ and $x^-$, and using the Image Measure Theorem,
+	\[ \EE[X]=\int_\Omega X \, dP=\int_\RR x \, dP_X=\int_\RR x^+ f_X \, d\mathcal L-\int_\RR x^- f_X \, d\mathcal L=\int_\RR x f_X(x) \, d\mathcal L \qedhere \]
+\end{proof}
+
+\subsection{Recap}
+
+Here is what we have covered so far:
+\begin{itemize}
+	\ii What a measure is, and the properties of measures (\Cref{ch:measure_space})
+	\ii Extension of measures and its uniqueness (\Cref{ch:extension})
+	\ii Approximation of measures and properties of the Lebesgue measure (\Cref{ch:lebesgue,ch:stieltjes})
+	\ii Measurable functions and their properties (\Cref{ch:measurable_functions,ch:operations,ch:simple_functions})
+	\ii Non-measurable sets (\Cref{ch:integral_properties})
+	\ii The Lebesgue integral and expectation: definition, linearity, monotonicity and the convergence theorems (\Cref{ch:lebesgue_integral,ch:integral_properties,ch:convergence})
+\end{itemize}
+
+\section{Lecture 27 (December 11): Functions which agree almost everywhere}
+
+Changing a measurable function on a null set may destroy its measurability with respect to $\mathcal A$. The next result says that this does not happen if we use $\mathcal M(\mu^*)$ instead, where $\mu^*$ is the outer measure induced by $\mu$.
+
+\begin{theorem}
+	Let $f : (\Omega,\mathcal A) \to (\Omega',\mathcal A')$ be measurable and let $g : \Omega \to \Omega'$ be such that $f=g$ $\mu$-a.e. Then $g$ is $\mathcal M(\mu^*)$-$\mathcal A'$ measurable
+\end{theorem}
+
+\begin{proof}
+	As $f=g$ a.e., there is some $B \in \mathcal A$ with $\mu(B)=0$ and $\{\omega \mid f(\omega) \neq g(\omega)\} \subseteq B$. Fix any $A \in \mathcal A'$. Then
+	\[ g^{-1}(A)=\left(g^{-1}(A) \cap B\right) \cup \left(g^{-1}(A) \cap B^C\right) \]
+	Now $g^{-1}(A) \cap B^C=f^{-1}(A) \cap B^C \in \mathcal A \subseteq \mathcal M(\mu^*)$, as $f$ is $\mathcal A$-$\mathcal A'$ measurable and $B \in \mathcal A$.
+
+	For the other part (this last step is not in the lecture notes), as $\mu^*(B)=\mu(B)=0$ and $g^{-1}(A) \cap B \subseteq B$, we have $g^{-1}(A) \cap B \in \mathcal M(\mu^*)$ by \Cref{lem:null_sets}. So $g^{-1}(A) \in \mathcal M(\mu^*)$, which is a $\sigma$-algebra.
+\end{proof}

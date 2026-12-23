@@ -1,4 +1,4 @@
-# Theory of Probability v1.5
+# Theory of Probability v1.75
 
 These are the scribed notes for Dr. Manuj Mukherjee's _Theory of Probability_.
 
@@ -19,9 +19,11 @@ You can email corrections directly to me as well.
 - `tex/frontmatter`: title page extras and preface
 - `tex/part-1-starting-out`: Chapters 0 to 2
 - `tex/part-2-basic-measure-theory`: Chapters 3 and 4
-- `tex/part-3-lebesgue-measure-and-cantor-set`: Chapters 5 to 8
-- `tex/part-4-basic-probability-theory`: Chapters 9 and 10
-- `tex/part-5-appendix`: solutions to the problem sets
+- `tex/part-3-lebesgue-measure-and-cantor-set`: Chapters 5 to 7
+- `tex/part-4-basic-probability-theory`: Chapters 8 to 10
+- `tex/part-5-random-variables-and-lebesgue-integral`: Chapters 11 to 13
+- `tex/part-6-integration-and-convergence`: Chapters 14 and 15
+- `tex/part-7-appendix`: solutions to the problem sets
 
 The shared setup is in `tex/preamble.tex`, `tex/macros.tex` and `tex/Qcircuit.tex`.
 

@@ -1,5 +1,5 @@
 \documentclass[11pt,twoside=semi,openright,numbers=noenddot,titlepage=false]{scrbook}
-\newcommand{\napkinversion}{v1.5}
+\newcommand{\napkinversion}{v1.75}
 
 \input{tex/preamble}
 \input{tex/macros}
@@ -39,8 +39,8 @@
 
 \tableofcontents
 
-\Opensolutionfile{tex/part-5-appendix/solutions-set-0}
-\Opensolutionfile{tex/part-5-appendix/solutions-set-1}
+\Opensolutionfile{tex/part-7-appendix/solutions-set-0}
+\Opensolutionfile{tex/part-7-appendix/solutions-set-1}
 
 \part{Starting Out}
 \label{part:startout}
@@ -61,24 +61,38 @@
 \parttoc
 \include{tex/part-3-lebesgue-measure-and-cantor-set/ch05-lebesgue-measure}
 \include{tex/part-3-lebesgue-measure-and-cantor-set/ch06-cantor-set}
-\include{tex/part-3-lebesgue-measure-and-cantor-set/ch07-lebesgue-stieltjes}
-\include{tex/part-3-lebesgue-measure-and-cantor-set/ch08-approximation-and-regularity}
+\include{tex/part-3-lebesgue-measure-and-cantor-set/ch07-lebesgue-stieltjes-and-regularity}
 
 \part{Basic Probability Theory}
 \label{part:probability}
 \parttoc
-\include{tex/part-4-basic-probability-theory/ch09-random-variables}
-\include{tex/part-4-basic-probability-theory/ch10-problem-set-1}
+\include{tex/part-4-basic-probability-theory/ch08-problem-set-1}
+\include{tex/part-4-basic-probability-theory/ch09-measurable-functions}
+\include{tex/part-4-basic-probability-theory/ch10-operations-on-measurable-functions}
+
+\part{Random Variables and the Lebesgue Integral}
+\label{part:random_variables}
+\parttoc
+\include{tex/part-5-random-variables-and-lebesgue-integral/ch11-simple-functions}
+\include{tex/part-5-random-variables-and-lebesgue-integral/ch12-distributions}
+\include{tex/part-5-random-variables-and-lebesgue-integral/ch13-lebesgue-integral}
+
+\addtocontents{toc}{\protect\enlargethispage{8\baselineskip}} % keep the ToC on two pages
+\part{Integration and Convergence}
+\label{part:integration}
+\parttoc
+\include{tex/part-6-integration-and-convergence/ch14-non-measurable-sets-and-integral}
+\include{tex/part-6-integration-and-convergence/ch15-comparison-and-convergence}
 
 \part{Appendix}
 \parttoc
 \appendix
 % \automark{chapter} % change to chapter in appendix
 
-\Closesolutionfile{tex/part-5-appendix/solutions-set-0}
-\Closesolutionfile{tex/part-5-appendix/solutions-set-1}
-\include{tex/part-5-appendix/appA-solutions-set-0}
-\include{tex/part-5-appendix/appB-solutions-set-1}
+\Closesolutionfile{tex/part-7-appendix/solutions-set-0}
+\Closesolutionfile{tex/part-7-appendix/solutions-set-1}
+\include{tex/part-7-appendix/appA-solutions-set-0}
+\include{tex/part-7-appendix/appB-solutions-set-1}
 
 \backmatter
 

@@ -1,0 +1,153 @@
+\chapter{The Lebesgue Integral}
+\label{ch:lebesgue_integral}
+
+From now on, $(\Omega,\mathcal A,\mu)$ is a measure space. The goal is to define $\int_\Omega f \, d\mu$ for a measurable $f : (\Omega,\mathcal A) \to (\ol\RR,\mathcal B(\ol\RR))$. We go step by step: first for simple functions, then for non-negative functions and finally for general ones. We use the convention $0 \cdot \infty=0$.
+
+\section{Lecture 19 (November 8): Integrating non-negative functions}
+
+\subsection{Simple functions}
+
+Let $E^+ \coloneqq \{f : (\Omega,\mathcal A) \to (\RR,\mathcal B(\RR)) \mid f \text{ is simple and } f \geq 0\}$. A simple function can be written as $\sum_{i=1}^n \alpha_i \mathbf 1_{A_i}$ in many ways, so we first check that this does not matter.
+
+\begin{lemma}
+	\label{lem:integral_well_defined}
+	Let $f=\sum_{i=1}^n \alpha_i \mathbf 1_{A_i}=\sum_{j=1}^m \beta_j \mathbf 1_{B_j}$ be two representations of $f \in E^+$. Then $\sum_{i=1}^n \alpha_i \mu(A_i)=\sum_{j=1}^m \beta_j \mu(B_j)$
+\end{lemma}
+
+\begin{proof}
+	WLOG assume that $\cup_{i=1}^n A_i=\cup_{j=1}^m B_j=\Omega$, as we can add the complement with the coefficient $0$. As the $B_j$ are disjoint, $\mu(A_i)=\sum_{j=1}^m \mu(A_i \cap B_j)$ and so
+	\[ \sum_{i=1}^n \alpha_i \mu(A_i)=\sum_{i=1}^n \sum_{j=1}^m \alpha_i \mu(A_i \cap B_j) \]
+	If $A_i \cap B_j \neq \phi$, then $\alpha_i=\beta_j$, since both are the value of $f$ at any $\omega \in A_i \cap B_j$. If $A_i \cap B_j=\phi$, then $\mu(A_i \cap B_j)=0$. In both cases, $\alpha_i \mu(A_i \cap B_j)=\beta_j \mu(A_i \cap B_j)$. Hence
+	\[ \sum_{i=1}^n \sum_{j=1}^m \alpha_i \mu(A_i \cap B_j)=\sum_{j=1}^m \beta_j \sum_{i=1}^n \mu(A_i \cap B_j)=\sum_{j=1}^m \beta_j \mu(B_j) \]
+	as the $A_i$ are disjoint.
+\end{proof}
+
+\begin{definition}[Integral of a simple function]
+	Let $f=\sum_{i=1}^n \alpha_i \mathbf 1_{A_i} \in E^+$. The Lebesgue integral of $f$ with respect to $\mu$ is
+	\[ \int_\Omega f \, d\mu \coloneqq \sum_{i=1}^n \alpha_i \mu(A_i) \]
+	which is well-defined by the previous lemma
+\end{definition}
+
+\begin{lemma}
+	\label{lem:sum_simple}
+	If $f$ and $g$ are simple, then $f+g$ is simple
+\end{lemma}
+
+\begin{proof}
+	Let $f=\sum_{i=1}^n \alpha_i \mathbf 1_{A_i}$ and $g=\sum_{j=1}^m \beta_j \mathbf 1_{B_j}$, where WLOG $\cup_{i=1}^n A_i=\cup_{j=1}^m B_j=\Omega$. Then
+	\[ f+g=\sum_{i=1}^n \alpha_i \sum_{j=1}^m \mathbf 1_{A_i \cap B_j}+\sum_{j=1}^m \beta_j \sum_{i=1}^n \mathbf 1_{A_i \cap B_j}=\sum_{i=1}^n \sum_{j=1}^m (\alpha_i+\beta_j) \mathbf 1_{A_i \cap B_j} \]
+	This is simple, since $A_i \cap B_j \in \mathcal A$ and $\{A_i \cap B_j\}$ is a disjoint collection.
+\end{proof}
+
+\begin{lemma}
+	\label{lem:integral_simple}
+	Let $f,g \in E^+$. Then:
+	\begin{enumerate}[i)]
+		\item $\int_\Omega \alpha f \, d\mu=\alpha \int_\Omega f \, d\mu$ $\forall \alpha \in [0,\infty)$
+		\item If $f \leq g$, then $\int_\Omega f \, d\mu \leq \int_\Omega g \, d\mu$
+		\item $\int_\Omega (f+g) \, d\mu=\int_\Omega f \, d\mu+\int_\Omega g \, d\mu$
+	\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+	Let $f$ and $g$ be as in the previous proof.
+	\begin{enumerate}[i)]
+		\item $\alpha f=\sum_{i=1}^n \alpha\alpha_i \mathbf 1_{A_i} \in E^+$ as $\alpha \geq 0$. So $\int_\Omega \alpha f \, d\mu=\sum_{i=1}^n \alpha\alpha_i \mu(A_i)=\alpha \int_\Omega f \, d\mu$
+		\item If $A_i \cap B_j \neq \phi$, then $\alpha_i \leq \beta_j$. So $\alpha_i \mu(A_i \cap B_j) \leq \beta_j \mu(A_i \cap B_j)$ for all $i$ and $j$, and
+		\[ \int_\Omega f \, d\mu=\sum_{i=1}^n \sum_{j=1}^m \alpha_i \mu(A_i \cap B_j) \leq \sum_{i=1}^n \sum_{j=1}^m \beta_j \mu(A_i \cap B_j)=\sum_{j=1}^m \beta_j \mu(B_j)=\int_\Omega g \, d\mu \]
+		\item By the previous proof,
+		\begin{align*}
+			\int_\Omega (f+g) \, d\mu &= \sum_{i=1}^n \sum_{j=1}^m (\alpha_i+\beta_j) \mu(A_i \cap B_j) \\
+			&= \sum_{i=1}^n \alpha_i \mu(A_i)+\sum_{j=1}^m \beta_j \mu(B_j)=\int_\Omega f \, d\mu+\int_\Omega g \, d\mu
+		\end{align*}
+	\end{enumerate}
+\end{proof}
+
+\subsection{Non-negative functions}
+
+\begin{definition}[Integral of a non-negative function]
+	Let $f : (\Omega,\mathcal A) \to (\ol\RR,\mathcal B(\ol\RR))$ be measurable and $f \geq 0$. Define
+	\[ \int_\Omega f \, d\mu \coloneqq \sup\left\{\int_\Omega g \, d\mu \;\middle|\; g \in E^+,\; g \leq f\right\} \]
+\end{definition}
+
+\begin{remark}
+	\begin{enumerate}[1)]
+		\item The supremum is taken over a non-empty set, since $0 \in E^+$ and $0 \leq f$
+		\item This agrees with the earlier definition if $f=\sum_{i=1}^n \alpha_i \mathbf 1_{A_i} \in E^+$. By monotonicity on $E^+$, $\int_\Omega g \, d\mu \leq \sum_{i=1}^n \alpha_i \mu(A_i)$ for every $g \in E^+$ with $g \leq f$, so the supremum is at most $\sum_{i=1}^n \alpha_i \mu(A_i)$. It is attained as $f \leq f$
+	\end{enumerate}
+\end{remark}
+
+\needspace{16\baselineskip}
+\section{Lecture 20 (November 11): From non-negative to general functions}
+
+\subsection{Properties for non-negative functions}
+
+\begin{theorem}
+	\label{thm:integral_nonnegative}
+	Let $f,g,f_n : (\Omega,\mathcal A) \to (\ol\RR,\mathcal B(\ol\RR))$, $n \geq 1$, be measurable and non-negative. Then:
+	\begin{enumerate}[i)]
+		\item If $f \leq g$, then $\int_\Omega f \, d\mu \leq \int_\Omega g \, d\mu$
+		\item If $f_n \uparrow f$, then $\int_\Omega f_n \, d\mu \to \int_\Omega f \, d\mu$
+		\item $\int_\Omega (\alpha f+\beta g) \, d\mu=\alpha \int_\Omega f \, d\mu+\beta \int_\Omega g \, d\mu$ $\forall \alpha,\beta \in [0,\infty)$
+	\end{enumerate}
+\end{theorem}
+
+We will refer to these as monotonicity, monotone convergence and linearity for non-negative functions.
+
+\begin{proof}
+	\begin{enumerate}[i)]
+		\item If $h \in E^+$ and $h \leq f$, then $h \leq g$. So the supremum for $g$ is taken over a larger set.
+		\item By i), $\int_\Omega f_n \, d\mu$ is a non-decreasing sequence, so its limit exists in $[0,\infty]$ and is equal to $\sup_{n \in \NN} \int_\Omega f_n \, d\mu$. Also, $\int_\Omega f_n \, d\mu \leq \int_\Omega f \, d\mu$ $\forall n \in \NN$, and so $\lim_{n \to \infty} \int_\Omega f_n \, d\mu \leq \int_\Omega f \, d\mu$.
+
+		For the other inequality, it is enough to show that $\lim_{n \to \infty} \int_\Omega f_n \, d\mu \geq \int_\Omega h \, d\mu$ for every $h \in E^+$ with $h \leq f$. Let $h=\sum_{j=1}^m \beta_j \mathbf 1_{B_j}$ and fix $\eps \in (0,1)$. Define
+		\[ B_n^\eps=\{\omega \mid f_n(\omega) \geq (1-\eps)h(\omega)\} \in \mathcal A \]
+		Then $f_n \geq (1-\eps)h\,\mathbf 1_{B_n^\eps}=\sum_{j=1}^m (1-\eps)\beta_j \mathbf 1_{B_j \cap B_n^\eps} \in E^+$, and by i),
+		\[ \int_\Omega f_n \, d\mu \geq (1-\eps) \sum_{j=1}^m \beta_j \mu(B_j \cap B_n^\eps) \]
+		Observe that $B_n^\eps \uparrow \Omega$. Indeed, if $h(\omega)=0$ then $\omega \in B_n^\eps$ $\forall n \geq 1$, and if $h(\omega)>0$ then $(1-\eps)h(\omega)<h(\omega) \leq f(\omega)=\lim_{n \to \infty} f_n(\omega)$. Hence $B_j \cap B_n^\eps \uparrow B_j$, and by lower semicontinuity of $\mu$,
+		\[ \lim_{n \to \infty} \int_\Omega f_n \, d\mu \geq (1-\eps) \sum_{j=1}^m \beta_j \mu(B_j)=(1-\eps) \int_\Omega h \, d\mu \]
+		Let $\eps \to 0$.
+		\item By \Cref{thm:simple_approximation}, there are $f_n,g_n \in E^+$ such that $f_n \uparrow f$ and $g_n \uparrow g$. As $\alpha,\beta \geq 0$, $\alpha f_n+\beta g_n \uparrow \alpha f+\beta g$. So
+		\begin{align*}
+			\int_\Omega (\alpha f+\beta g) \, d\mu &= \lim_{n \to \infty} \int_\Omega (\alpha f_n+\beta g_n) \, d\mu && [\text{By ii)}] \\
+			&= \lim_{n \to \infty} \left(\alpha \int_\Omega f_n \, d\mu+\beta \int_\Omega g_n \, d\mu\right) && [\text{Linearity in } E^+] \\
+			&= \alpha \int_\Omega f \, d\mu+\beta \int_\Omega g \, d\mu && [\text{By ii)}]
+		\end{align*}
+	\end{enumerate}
+\end{proof}
+
+\subsection{General functions}
+
+Recall that $f=f^+-f^-$, where $f^+$ and $f^-$ are measurable and non-negative.
+
+\begin{definition}[Lebesgue integral]
+	Let $f : (\Omega,\mathcal A) \to (\ol\RR,\mathcal B(\ol\RR))$ be measurable.
+	\begin{enumerate}[a)]
+		\item If at least one of $\int_\Omega f^+ \, d\mu$ and $\int_\Omega f^- \, d\mu$ is finite, then we say that the integral of $f$ exists, and define
+		\[ \int_\Omega f \, d\mu \coloneqq \int_\Omega f^+ \, d\mu-\int_\Omega f^- \, d\mu \in \ol\RR \]
+		\item If $\int_\Omega f^+ \, d\mu=\int_\Omega f^- \, d\mu=\infty$, then we say that the integral of $f$ does not exist
+	\end{enumerate}
+\end{definition}
+
+\begin{remark}
+	\begin{enumerate}[1)]
+		\item This extends the earlier definitions. If $f \geq 0$, then $f^-=0$ and $f^+=f$
+		\item Let $f=\sum_{n \geq 1} \alpha_n \mathbf 1_{A_n}$, where $A_n \in \mathcal A$ are disjoint and $\alpha_n \in \RR$. Then $f^+=\sum_{n : \alpha_n \geq 0} \alpha_n \mathbf 1_{A_n}$ and $f^-=\sum_{n : \alpha_n<0} (-\alpha_n) \mathbf 1_{A_n}$. The partial sums are in $E^+$ and increase to $f^+$ and $f^-$. By monotone convergence for non-negative functions, if the integral of $f$ exists, then
+		\[ \int_\Omega f \, d\mu=\sum_{n : \alpha_n \geq 0} \alpha_n \mu(A_n)+\sum_{n : \alpha_n<0} \alpha_n \mu(A_n) \]
+	\end{enumerate}
+\end{remark}
+
+\begin{example}
+	[An integral which does not exist]
+	Let $\Omega=\ZZ$ and $\mathcal A=2^\ZZ$, and let $P$ be the probability measure with $P(\{z\})=2^{-(|z|+1)}$ if $z \neq 0$ and $P(\{0\})=0$. Define $X : \Omega \to \RR$ by $X(z)=\opname{sgn}(z) 2^{|z|}$, which is measurable as $\mathcal A=2^\ZZ$. Then
+	\[ \int_\Omega X^+ \, dP=\sum_{z=1}^\infty 2^z \cdot \frac{1}{2 \cdot 2^z}=\infty \quad\text{and similarly}\quad \int_\Omega X^- \, dP=\infty \]
+	So $\int_\Omega X \, dP$ does not exist.
+\end{example}
+
+\begin{definition}[Integral over a set]
+	For $A \in \mathcal A$, define $\int_A f \, d\mu \coloneqq \int_\Omega f\,\mathbf 1_A \, d\mu$, whenever the right hand side exists
+\end{definition}
+
+\begin{definition}[Almost everywhere]
+	\label{def:almost_everywhere}
+	A property is said to hold $\mu$-almost everywhere ($\mu$-a.e.) if the set where it does not hold has measure $0$ according to $\mu$, or more generally if this set is contained in some $N \in \mathcal A$ with $\mu(N)=0$. We write a.e. if $\mu$ is clear from the context
+\end{definition}

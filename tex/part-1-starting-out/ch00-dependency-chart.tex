@@ -7,16 +7,21 @@
 \renewcommand{\solidwidth}{0.7pt}
 \renewcommand{\boldwidth}{1.5pt}
 
-\setcounter{diagheight}{50}
+\setcounter{diagheight}{60}
 \begin{chart}
-\reqhalfcourse 33,45:{Ch \ref*{ch:sets}-\ref*{ch:set systems}}{\hyperref[part:startout]{Set Systems}}{\qquad Jul 31 -- Aug 21}
-\halfcourse 33,31:{Ch \ref*{ch:measure_space}-\ref*{ch:extension}}{\hyperref[part:measure]{Basic Measure Theory}}{Aug 21 -- Sep 9}
-\halfcourse 15,15:{Ch \ref*{ch:lebesgue}-\ref*{ch:regularity}}{\hyperref[part:lebesgue]{Lebesgue Measure and Cantor Set}}{Sep 9 -- Sep 30}
-\halfcourse 53,15:{Ch \ref*{ch:random_variables}-\ref*{ch:problem_set_1}}{\hyperref[part:probability]{Basic Probability Theory}}{Sep 30 -- Oct 4}
+\reqhalfcourse 33,55:{Ch \ref*{ch:sets}-\ref*{ch:set systems}}{\hyperref[part:startout]{Set Systems}}{\qquad Jul 31 -- Aug 21}
+\halfcourse 33,43:{Ch \ref*{ch:measure_space}-\ref*{ch:extension}}{\hyperref[part:measure]{Basic Measure Theory}}{Aug 21 -- Sep 9}
+\halfcourse 15,31:{Ch \ref*{ch:lebesgue}-\ref*{ch:stieltjes}}{\hyperref[part:lebesgue]{Lebesgue Measure and Cantor Set}}{Sep 9 -- Sep 30}
+\halfcourse 50,31:{Ch \ref*{ch:problem_set_1}-\ref*{ch:operations}}{\hyperref[part:probability]{Basic Probability Theory}}{Sep 30 -- Oct 21}
+\halfcourse 50,19:{Ch \ref*{ch:simple_functions}-\ref*{ch:lebesgue_integral}}{\hyperref[part:random_variables]{Random Variables and the Lebesgue Integral}}{Oct 23 -- Nov 11}
+\halfcourse 33,7:{Ch \ref*{ch:integral_properties}-\ref*{ch:convergence}}{\hyperref[part:integration]{Integration and Convergence}}{Nov 13 -- Dec 11}
 
-\prereqc 33,45,33,31;0:    % Sets -> Measures
-\prereqc 33,31,15,15;0:    % Measures -> Lebesgue/Cantor
-\prereqc 33,31,53,15;0:    % Measures -> Probability
-\coreqc  15,15,53,15;0:    % Lebesgue/Cantor -> Probability
+\prereqc 33,55,33,43;0:    % Sets -> Measures
+\prereqc 33,43,15,31;0:    % Measures -> Lebesgue/Cantor
+\prereqc 33,43,50,31;0:    % Measures -> Probability
+\prereqc 15,31,50,31;0:    % Lebesgue/Cantor -> Probability
+\prereqc 50,31,50,19;0:    % Probability -> Random variables
+\prereqc 50,19,33,7;0:     % Random variables -> Integration
+\coreqc  15,31,33,7;0:     % Lebesgue/Cantor -> Integration
 \end{chart}
 \egroup

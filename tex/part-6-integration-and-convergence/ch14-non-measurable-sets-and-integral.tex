@@ -1,0 +1,273 @@
+\chapter{Non-measurable Sets and Properties of the Integral}
+\label{ch:integral_properties}
+
+\section{Tutorial: Non-measurable sets}
+
+\subsection{Null sets and non-invertible maps}
+
+\begin{lemma}
+	\label{lem:null_sets}
+	Let $\mu^*$ be an outer measure on $\Omega$ and let $C \subseteq \Omega$ be such that $\mu^*(C)=0$. Then every subset of $C$ belongs to $\mathcal M(\mu^*)$ and has outer measure zero
+\end{lemma}
+
+\begin{proof}
+	Let $D \subseteq C$. By monotonicity, $\mu^*(D) \leq \mu^*(C)=0$. For any $E \in 2^\Omega$, $\mu^*(D \cap E) \leq \mu^*(D)=0$ and $\mu^*(D^C \cap E) \leq \mu^*(E)$. So $\mu^*(D \cap E)+\mu^*(D^C \cap E) \leq \mu^*(E)$, and hence $D \in \mathcal M(\mu^*)$
+\end{proof}
+
+We can now remove the word ``invertible'' from \Cref{thm:lebesgue_linear}, at the cost of leaving the Borel sets.
+
+\begin{theorem}
+	Let $T : \RR^n \to \RR^n$ be a non-invertible linear transformation. Then for every $A \subseteq \RR^n$, $TA \in \mathcal L(\RR^n)$ and $\mathcal L(TA)=0$. In particular, $\mathcal L(TA)=|\det T|\,\mathcal L(A)$ if $A \in \mathcal B(\RR^n)$
+\end{theorem}
+
+\begin{proof}
+	Let $\eta(T) \geq 1$ be the nullity of $T$. By the rank-nullity theorem, $T\RR^n$ is a subspace of dimension $n-\eta(T)$, so its orthogonal complement has a basis $\{a_1,\ldots,a_{\eta(T)}\}$ and
+	\[ T\RR^n=\{x \in \RR^n \mid a_i^\top x=0 \;\forall 1 \leq i \leq \eta(T)\} \]
+	By \Cref{lem:hyperplanes}, $\mathcal L^*(T\RR^n)=\mathcal L(T\RR^n)=0$. As $TA \subseteq T\RR^n$, we are done by \Cref{lem:null_sets}.
+\end{proof}
+
+\subsection{The Vitali set}
+
+The rest of this tutorial shows that
+\[ \mathcal B(\RR) \subsetneq \mathcal L(\RR) \subsetneq 2^\RR \]
+We start with the second one. Define a relation $\sim$ on $\RR$ by $x \sim y$ iff $x-y \in \QQ$, which is an equivalence relation. By the Axiom of Choice, there is a set $S$, called a Vitali set, consisting of one and only one element from each of the equivalence classes of $\sim$. For $q \in \QQ$, define $S_q \coloneqq S+q$.
+
+\begin{lemma}
+	\label{lem:vitali}
+	The sets $S_q$, $q \in \QQ$, are disjoint and $\cup_{q \in \QQ} S_q=\RR$
+\end{lemma}
+
+\begin{proof}
+	Suppose that $x \in S_{q_1} \cap S_{q_2}$, where $q_1 \neq q_2$. Then $\exists y,z \in S$ such that $x=y+q_1=z+q_2$. So $y-z=q_2-q_1 \in \QQ \setminus \{0\}$, i.e. $y \sim z$ and $y \neq z$. This is a contradiction, as $S$ has only one element from each class.
+
+	Now let $x \in \RR$. As $S$ has an element from each class, $\exists y \in S$ such that $y \sim x$. Hence $q=x-y \in \QQ$ and $x=y+q \in S_q$
+\end{proof}
+
+\begin{theorem}
+	\label{thm:non_measurable_subset}
+	Let $A \in \mathcal L(\RR)$ be such that $\mathcal L(A)>0$. Then $\exists N \subseteq A$ such that $N \notin \mathcal L(\RR)$. In particular, $\mathcal L(\RR) \subsetneq 2^\RR$
+\end{theorem}
+
+\begin{proof}
+	Suppose that $A \cap S_q \in \mathcal L(\RR)$ $\forall q \in \QQ$. As $\QQ$ is countable and the $S_q$ are disjoint with union $\RR$,
+	\[ \mathcal L(A)=\mathcal L\left(\bigcup_{q \in \QQ} (A \cap S_q)\right)=\sum_{q \in \QQ} \mathcal L(A \cap S_q) \]
+	Since $\mathcal L(A)>0$, $\exists q \in \QQ$ such that $\mathcal L(A \cap S_q)>0$. By Steinhaus' lemma (\Cref{thm:steinhaus}), $\exists \delta>0$ such that
+	\[ (-\delta,\delta) \subseteq (A \cap S_q)-(A \cap S_q) \subseteq S_q-S_q \]
+	Pick a rational $q_1 \in (-\delta,\delta)$ with $q_1 \neq 0$. Then $\exists x_1,y_1 \in S_q$ such that $x_1-y_1=q_1$. So $x_1-q$ and $y_1-q$ are two different elements of $S$ which are equivalent, which is a contradiction. Therefore, $N=A \cap S_q \notin \mathcal L(\RR)$ for some $q \in \QQ$
+\end{proof}
+
+\subsection{A Lebesgue set which is not Borel}
+
+Let $C$ be the Cantor set and $f_C$ the Cantor function from \Cref{ch:cantor}. Define $g : [0,1] \to \RR$ by $g(x)=f_C(x)+x$. As $f_C$ is continuous and non-decreasing, $g$ is continuous and strictly increasing. Also, $g(0)=0$ and $g(1)=2$. So $g$ is a bijection from $[0,1]$ to $[0,2]$.
+
+\begin{sproblem}[Homework from the tutorial]
+	\label{prob:image_borel}
+	Show that if $A \subseteq [0,1]$ and $A \in \mathcal B(\RR)$, then $g(A) \in \mathcal B(\RR)$.
+\end{sproblem}
+
+\begin{soln}
+	Let $h : [0,2] \to [0,1]$ be the inverse of $g$. If $F \subseteq [0,1]$ is closed, then it is compact, and so $h^{-1}(F)=g(F)$ is compact and hence closed. So $h$ is continuous, and by \Cref{lem:continuous_measurable} it is measurable with respect to the Borel $\sigma$-algebras of $[0,2]$ and $[0,1]$, which are $\mathcal B(\RR)|_{[0,2]}$ and $\mathcal B(\RR)|_{[0,1]}$. Hence $g(A)=h^{-1}(A) \in \mathcal B(\RR)|_{[0,2]} \subseteq \mathcal B(\RR)$, as $[0,2] \in \mathcal B(\RR)$
+\end{soln}
+
+\begin{lemma}
+	\label{lem:image_cantor}
+	$\mathcal L([0,2] \setminus g(C))=1$, and hence $\mathcal L(g(C))=1$
+\end{lemma}
+
+\begin{proof}
+	All sets here are Borel sets by \Cref{prob:image_borel}. By \Cref{thm:cantor_gaps}, $[0,1] \setminus C_n=\cup_{k=1}^{2^n-1} I_{n,k}$, where $I_{n,k}=(a_{n,k},b_{n,k})$ are disjoint open intervals. As $I_{n,k} \subseteq [0,1] \setminus C$, we have $f_C(a_{n,k})=f_C(b_{n,k})$ by \Cref{thm:cantor_flat}, and so
+	\[ g(b_{n,k})-g(a_{n,k})=b_{n,k}-a_{n,k} \]
+	As $g$ is continuous and strictly increasing, $g(I_{n,k})=(g(a_{n,k}),g(b_{n,k}))$. Hence $\mathcal L(g(I_{n,k}))=\mathcal L(I_{n,k})$. Since $g$ is a bijection from $[0,1]$ to $[0,2]$,
+	\begin{align*}
+		\mathcal L([0,2] \setminus g(C_n))=\mathcal L(g([0,1] \setminus C_n)) &= \sum_{k=1}^{2^n-1} \mathcal L(g(I_{n,k})) \\
+		&= \sum_{k=1}^{2^n-1} \mathcal L(I_{n,k})=\mathcal L([0,1] \setminus C_n)
+	\end{align*}
+	Now $C_n \downarrow C$, so $[0,1] \setminus C_n \uparrow [0,1] \setminus C$ and $[0,2] \setminus g(C_n) \uparrow [0,2] \setminus g(C)$. By lower semicontinuity, $\mathcal L([0,2] \setminus g(C))=\mathcal L([0,1] \setminus C)=1-\mathcal L(C)=1$. So $\mathcal L(g(C))=2-1=1$
+\end{proof}
+
+\begin{theorem}
+	$\mathcal B(\RR) \subsetneq \mathcal L(\RR)$
+\end{theorem}
+
+\begin{proof}
+	As $\mathcal L(g(C))=1>0$, by \Cref{thm:non_measurable_subset} $\exists N \subseteq g(C)$ such that $N \notin \mathcal L(\RR)$. Consider $g^{-1}(N) \subseteq C$. As $\mathcal L^*(C)=\mathcal L(C)=0$, we have $g^{-1}(N) \in \mathcal L(\RR)$ by \Cref{lem:null_sets}.
+
+	On the other hand, if $g^{-1}(N) \in \mathcal B(\RR)$, then $N=g(g^{-1}(N)) \in \mathcal B(\RR) \subseteq \mathcal L(\RR)$ by \Cref{prob:image_borel}, which is a contradiction. So $g^{-1}(N) \in \mathcal L(\RR) \setminus \mathcal B(\RR)$
+\end{proof}
+
+\section{Lecture 21 (November 13): Expectation and null sets}
+
+In the rest of this chapter, we return to the integral. All functions are measurable functions from $(\Omega,\mathcal A)$ to $(\ol\RR,\mathcal B(\ol\RR))$ unless mentioned otherwise.
+
+\begin{definition}[Expectation]
+	Let $(\Omega,\mathcal A,P)$ be a probability space and let $X : \Omega \to \ol\RR$ be a random variable. The expectation of $X$ is $\EE[X] \coloneqq \int_\Omega X \, dP$, if the integral exists
+\end{definition}
+
+\begin{remark}
+	\label{rem:integrable}
+	If $\int_\Omega |f| \, d\mu<\infty$, then $\int_\Omega f \, d\mu$ exists and is real valued. Indeed, $|f|=f^++f^-$ and so $|f| \geq f^+$ and $|f| \geq f^-$. By monotonicity for non-negative functions, $\int_\Omega f^+ \, d\mu$ and $\int_\Omega f^- \, d\mu$ are finite.
+\end{remark}
+
+\begin{lemma}
+	\label{lem:ae_zero}
+	The integral satisfies:
+	\begin{enumerate}[a)]
+		\item If $f=0$ a.e., then $\int_\Omega f \, d\mu=0$. Conversely, if $f \geq 0$ and $\int_\Omega f \, d\mu=0$, then $f=0$ a.e.
+		\item If $\int_\Omega f \, d\mu \in \RR$, then $|f|<\infty$ a.e.
+	\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+	\begin{enumerate}[a)]
+		\item Assume that $f=0$ a.e. and let $N^+=\{\omega \mid f(\omega)>0\}=\{\omega \mid f^+(\omega) \neq 0\} \in \mathcal A$, so that $\mu(N^+)=0$. Observe that $n\mathbf 1_{N^+} \uparrow \infty \cdot \mathbf 1_{N^+}$. By monotone convergence for non-negative functions,
+		\[ \int_\Omega \infty \cdot \mathbf 1_{N^+} \, d\mu=\lim_{n \to \infty} \int_\Omega n\mathbf 1_{N^+} \, d\mu=\lim_{n \to \infty} n\mu(N^+)=0 \]
+		As $0 \leq f^+=f^+\mathbf 1_{N^+} \leq \infty \cdot \mathbf 1_{N^+}$, $\int_\Omega f^+ \, d\mu=0$ by monotonicity. Similarly, $\int_\Omega f^- \, d\mu=0$ and hence $\int_\Omega f \, d\mu=0-0=0$.
+
+		Now assume that $f \geq 0$ and $\int_\Omega f \, d\mu=0$. Let $N=\{\omega \mid f(\omega) \neq 0\}=\{\omega \mid f(\omega)>0\}$ and $N_n=\{\omega \mid f(\omega) \geq \frac1n\}$. Then $N_n \in \mathcal A$ and $N_n \uparrow N$. As $f \geq \frac1n \mathbf 1_{N_n}$, by monotonicity
+		\[ 0=\int_\Omega f \, d\mu \geq \int_\Omega \frac1n \mathbf 1_{N_n} \, d\mu=\frac1n \mu(N_n) \geq 0 \]
+		So $\mu(N_n)=0$ $\forall n \geq 1$, and $\mu(N)=\lim_{n \to \infty} \mu(N_n)=0$ by lower semicontinuity of $\mu$.
+		\item Let $A^+=\{\omega \mid f^+(\omega)=\infty\}$ and $A^-=\{\omega \mid f^-(\omega)=\infty\}$, which are in $\mathcal A$. As $A^+ \cup A^-=\{\omega \mid |f(\omega)|=\infty\}$, it is enough to show that $\mu(A^+)=\mu(A^-)=0$. For every $n \in \NN$, $f^+ \geq n\mathbf 1_{A^+}$ and so
+		\[ \mu(A^+)=\frac1n \int_\Omega n\mathbf 1_{A^+} \, d\mu \leq \frac1n \int_\Omega f^+ \, d\mu \]
+		Since $\int_\Omega f \, d\mu \in \RR$, $\int_\Omega f^+ \, d\mu=c \in \RR$. Taking $n \to \infty$, $\mu(A^+)=0$. The proof for $A^-$ is the same.
+	\end{enumerate}
+\end{proof}
+
+The next result says that the integral preserves order, and that it does not see null sets. We prove it in the next lecture.
+
+\begin{theorem}[Monotonicity]
+	\label{thm:monotonicity}
+	If $f \leq g$ a.e. and both $\int_\Omega f \, d\mu$ and $\int_\Omega g \, d\mu$ exist, then $\int_\Omega f \, d\mu \leq \int_\Omega g \, d\mu$. In particular, if $f=g$ a.e. and both integrals exist, then they are equal
+\end{theorem}
+
+\section{Lecture 22 (November 18): Monotonicity and its consequences}
+
+\begin{proof}[Proof of \Cref{thm:monotonicity}]
+	We show that $\int_\Omega f^+ \, d\mu \leq \int_\Omega g^+ \, d\mu$ and $\int_\Omega f^- \, d\mu \geq \int_\Omega g^- \, d\mu$, and then subtract. We only prove the first one, as the other is similar.
+
+	Let $N=\{\omega \mid f^+(\omega)>g^+(\omega)\}=\cup_{q \in \QQ} \left(\{\omega \mid f^+(\omega)>q\} \cap \{\omega \mid g^+(\omega)<q\}\right) \in \mathcal A$. As $f \leq g$ a.e., $\mu(N)=0$. So $f^+\mathbf 1_N=0$ a.e. and $\int_\Omega f^+\mathbf 1_N \, d\mu=0$ by \Cref{lem:ae_zero}. Moreover, $f^+\mathbf 1_{N^C} \leq g^+\mathbf 1_{N^C} \leq g^+$. By linearity and monotonicity for non-negative functions,
+	\[ \int_\Omega f^+ \, d\mu=\int_\Omega f^+\mathbf 1_{N^C} \, d\mu+\int_\Omega f^+\mathbf 1_N \, d\mu \leq \int_\Omega g^+ \, d\mu+0 \]
+
+	If $f=g$ a.e., then $f \leq g$ and $g \leq f$ a.e., and so the integrals are equal.
+\end{proof}
+
+\begin{remark}
+	\label{rem:monotonicity_existence}
+	We do not need to assume that both integrals exist. Let $f \leq g$ a.e. By the proof,
+	\begin{enumerate}[i)]
+		\item If $\int_\Omega f \, d\mu$ exists and $\int_\Omega f \, d\mu>-\infty$, then $\int_\Omega g^- \, d\mu \leq \int_\Omega f^- \, d\mu<\infty$ and so $\int_\Omega g \, d\mu$ exists
+		\item If $\int_\Omega g \, d\mu$ exists and $\int_\Omega g \, d\mu<\infty$, then $\int_\Omega f^+ \, d\mu \leq \int_\Omega g^+ \, d\mu<\infty$ and so $\int_\Omega f \, d\mu$ exists
+	\end{enumerate}
+	In both cases, $\int_\Omega f \, d\mu \leq \int_\Omega g \, d\mu$.
+\end{remark}
+
+\begin{theorem}
+	\label{thm:abs_integral}
+	If $\int_\Omega f \, d\mu$ exists, then $\left|\int_\Omega f \, d\mu\right| \leq \int_\Omega |f| \, d\mu$
+\end{theorem}
+
+\begin{proof}
+	By linearity for non-negative functions,
+	\[ \left|\int_\Omega f \, d\mu\right|=\left|\int_\Omega f^+ \, d\mu-\int_\Omega f^- \, d\mu\right| \leq \int_\Omega f^+ \, d\mu+\int_\Omega f^- \, d\mu=\int_\Omega (f^++f^-) \, d\mu=\int_\Omega |f| \, d\mu \qedhere \]
+\end{proof}
+
+\begin{lemma}
+	\label{lem:restricted_exists}
+	If $\int_\Omega f \, d\mu$ exists, then $\int_A f \, d\mu$ also exists for every $A \in \mathcal A$
+\end{lemma}
+
+\begin{proof}
+	Recall that $\int_A f \, d\mu=\int_\Omega f\,\mathbf 1_A \, d\mu$, and note that $(f\,\mathbf 1_A)^+=f^+\mathbf 1_A \leq f^+$ and $(f\,\mathbf 1_A)^-=f^-\mathbf 1_A \leq f^-$. As $\int_\Omega f \, d\mu$ exists, we have
+	\[ \min\left\{\int_A f^+ \, d\mu,\int_A f^- \, d\mu\right\} \leq \min\left\{\int_\Omega f^+ \, d\mu,\int_\Omega f^- \, d\mu\right\}<\infty \qedhere \]
+\end{proof}
+
+\begin{lemma}
+	\label{lem:dominated}
+	If $|g| \leq h$ a.e. and $\int_\Omega h \, d\mu<\infty$, then $\int_\Omega g \, d\mu$ exists and is real valued
+\end{lemma}
+
+\begin{proof}
+	By \Cref{rem:monotonicity_existence}, $\int_\Omega |g| \, d\mu \leq \int_\Omega h \, d\mu<\infty$. So we are done by \Cref{rem:integrable}.
+\end{proof}
+
+\begin{theorem}
+	\label{thm:integral_measure}
+	Let $f \geq 0$ and define $\nu(A)=\int_A f \, d\mu$ for $A \in \mathcal A$. Then $\nu$ is a measure on $(\Omega,\mathcal A)$
+\end{theorem}
+
+\begin{proof}
+	As $f \geq 0$, $\nu(A) \geq 0$. Also, $\nu(\phi)=0$ as $f\,\mathbf 1_\phi=0$. If $A_1,\ldots,A_n \in \mathcal A$ are disjoint, then by linearity for non-negative functions
+	\[ \nu\left(\bigcup_{i=1}^n A_i\right)=\int_\Omega f\,\mathbf 1_{\cup_{i=1}^n A_i} \, d\mu=\int_\Omega \sum_{i=1}^n f\,\mathbf 1_{A_i} \, d\mu=\sum_{i=1}^n \int_\Omega f\,\mathbf 1_{A_i} \, d\mu=\sum_{i=1}^n \nu(A_i) \]
+	Now let $A_n \in \mathcal A$, $n \geq 1$, be disjoint. Let $B_n=\cup_{i=1}^n A_i$ and $B=\cup_{i \geq 1} A_i$, so that $f\,\mathbf 1_{B_n} \uparrow f\,\mathbf 1_B$. By monotone convergence for non-negative functions,
+	\[ \nu(B)=\int_\Omega f\,\mathbf 1_B \, d\mu=\lim_{n \to \infty} \int_\Omega f\,\mathbf 1_{B_n} \, d\mu=\lim_{n \to \infty} \nu(B_n)=\lim_{n \to \infty} \sum_{i=1}^n \nu(A_i)=\sum_{i \geq 1} \nu(A_i) \qedhere \]
+\end{proof}
+
+\section{Lecture 23 (November 20): Linearity and the image measure theorem}
+
+\subsection{Linearity}
+
+We say that a sum in $\ol\RR$ is well-defined if it is not of the form $\infty-\infty$, and that $f+g$ is well-defined if $f(\omega)+g(\omega)$ is well-defined $\forall \omega \in \Omega$.
+
+\begin{theorem}[Linearity]
+	\label{thm:linearity}
+	Let $\int_\Omega f \, d\mu$ and $\int_\Omega g \, d\mu$ exist and let $\alpha,\beta \in \RR$. If $\alpha f+\beta g$ and $\alpha \int_\Omega f \, d\mu+\beta \int_\Omega g \, d\mu$ are well-defined, then $\int_\Omega (\alpha f+\beta g) \, d\mu$ exists and
+	\[ \int_\Omega (\alpha f+\beta g) \, d\mu=\alpha \int_\Omega f \, d\mu+\beta \int_\Omega g \, d\mu \]
+\end{theorem}
+
+\begin{proof}
+	\textbf{Scaling:} If $\alpha \geq 0$, then $(\alpha f)^\pm=\alpha f^\pm$ and so $\int_\Omega \alpha f \, d\mu=\alpha \int_\Omega f \, d\mu$. Also, $(-f)^+=f^-$ and $(-f)^-=f^+$, and so $\int_\Omega (-f) \, d\mu=-\int_\Omega f \, d\mu$. Together, this gives $\int_\Omega \alpha f \, d\mu=\alpha \int_\Omega f \, d\mu$ $\forall \alpha \in \RR$. So it is enough to prove the theorem for $\alpha=\beta=1$.
+
+	\textbf{Sums over subsets are well-defined:} As $\int_\Omega f \, d\mu+\int_\Omega g \, d\mu$ is well-defined, one of the following holds:
+	\begin{enumerate}[a)]
+		\item Both integrals are less than $\infty$. Then $\int_\Omega f^+ \, d\mu,\int_\Omega g^+ \, d\mu<\infty$, and by monotonicity $\int_A f^+ \, d\mu,\int_A g^+ \, d\mu<\infty$ $\forall A \in \mathcal A$
+		\item Both integrals are greater than $-\infty$. Then $\int_\Omega f^- \, d\mu,\int_\Omega g^- \, d\mu<\infty$, and by monotonicity $\int_A f^- \, d\mu,\int_A g^- \, d\mu<\infty$ $\forall A \in \mathcal A$
+	\end{enumerate}
+	In both cases, $\int_A f \, d\mu+\int_A g \, d\mu$ is well-defined $\forall A \in \mathcal A$. Moreover, let $h=f+g$. As $h^+ \leq f^++g^+$ and $h^- \leq f^-+g^-$, $\int_\Omega h \, d\mu$ exists.
+
+	\textbf{Splitting $\Omega$:} Define the disjoint sets
+	\begin{align*}
+		E_1 &= \{f \geq 0,\; g \geq 0\} & E_2 &= \{f<0,\; g<0\} \\
+		E_3 &= \{f \geq 0,\; g<0,\; h \geq 0\} & E_4 &= \{f<0,\; g \geq 0,\; h \geq 0\} \\
+		E_5 &= \{f \geq 0,\; g<0,\; h<0\} & E_6 &= \{f<0,\; g \geq 0,\; h<0\}
+	\end{align*}
+	whose union is $\Omega$. We claim that $\int_{E_i} f \, d\mu+\int_{E_i} g \, d\mu=\int_{E_i} h \, d\mu$ for every $i$.
+	\begin{itemize}
+		\item For $E_1$, this is linearity for non-negative functions. For $E_2$, apply the same to $-f$ and $-g$
+		\item On $E_3$, $g>-\infty$, since $h \geq 0$. So $f\,\mathbf 1_{E_3}=h\,\mathbf 1_{E_3}+(-g)\mathbf 1_{E_3}$, where all functions are non-negative. Hence $\int_{E_3} f \, d\mu=\int_{E_3} h \, d\mu-\int_{E_3} g \, d\mu$. If $\int_{E_3} g \, d\mu=-\infty$, then $\int_{E_3} f \, d\mu=\infty$, and $\int_{E_3} f \, d\mu+\int_{E_3} g \, d\mu$ is not well-defined, which is a contradiction. So $\int_{E_3} g \, d\mu \in \RR$ and we can add it to both sides. $E_4$ is similar, with $f$ and $g$ exchanged
+		\item On $E_5$ and $E_6$, the functions $-f$, $-g$ and $-h$ satisfy $(-f)+(-g)=-h$ with $-h>0$. So these cases follow from the argument for $E_4$ and $E_3$, applied to $-f$ and $-g$
+	\end{itemize}
+	Finally, by \Cref{thm:integral_measure} applied to $f^+$ and $f^-$, $\int_\Omega f \, d\mu=\sum_{i=1}^6 \int_{E_i} f \, d\mu$, and similarly for $g$ and $h$. Therefore
+	\[ \int_\Omega f \, d\mu+\int_\Omega g \, d\mu=\sum_{i=1}^6 \left(\int_{E_i} f \, d\mu+\int_{E_i} g \, d\mu\right)=\sum_{i=1}^6 \int_{E_i} h \, d\mu=\int_\Omega (f+g) \, d\mu \qedhere \]
+\end{proof}
+
+\needspace{12\baselineskip}
+\subsection{The image measure theorem}
+
+\begin{theorem}[Image Measure Theorem]
+	\label{thm:image_measure}
+	Let $X : (\Omega,\mathcal A) \to (\Omega',\mathcal A')$ be measurable and let $\mu'=\mu \circ X^{-1}$ be the image measure. Let $f : (\Omega',\mathcal A') \to (\ol\RR,\mathcal B(\ol\RR))$ be measurable. Then for every $A \in \mathcal A'$,
+	\[ \int_A f \, d\mu'=\int_{X^{-1}(A)} f \circ X \, d\mu \]
+	provided that at least one of the integrals exists
+\end{theorem}
+
+\begin{proof}[Proof for simple functions]
+	Let $f \geq 0$ be simple, so $f=\sum_{i=1}^n \alpha_i \mathbf 1_{A_i}$ where $A_i \in \mathcal A'$ are disjoint. Then $f\,\mathbf 1_A=\sum_{i=1}^n \alpha_i \mathbf 1_{A_i \cap A}$. For any $\omega \in \Omega$,
+	\[ (f \circ X)(\omega)\,\mathbf 1_{X^{-1}(A)}(\omega)=(f\,\mathbf 1_A)(X(\omega))=\sum_{i=1}^n \alpha_i \mathbf 1_{X^{-1}(A_i \cap A)}(\omega) \]
+	The sets $X^{-1}(A_i \cap A)$ are disjoint as the $A_i$ are disjoint. Hence
+	\[ \int_{X^{-1}(A)} f \circ X \, d\mu=\sum_{i=1}^n \alpha_i \mu(X^{-1}(A_i \cap A))=\sum_{i=1}^n \alpha_i \mu'(A_i \cap A)=\int_A f \, d\mu' \qedhere \]
+\end{proof}
+
+The general case is the first topic of the next lecture.
+
+\section{Lecture 24 (November 25): The image measure theorem, continued}
+
+\begin{proof}[Proof of \Cref{thm:image_measure}, continued]
+	\textbf{Non-negative functions:} Let $f \geq 0$. There are simple functions $f_n \geq 0$ such that $f_n \uparrow f$. Then $f_n \circ X$ are also simple and non-negative, and $f_n \circ X \uparrow f \circ X$. By monotone convergence for non-negative functions,
+	\[ \int_A f \, d\mu'=\lim_{n \to \infty} \int_A f_n \, d\mu'=\lim_{n \to \infty} \int_{X^{-1}(A)} f_n \circ X \, d\mu=\int_{X^{-1}(A)} f \circ X \, d\mu \]
+
+	\textbf{General functions:} Observe that $(f \circ X)^+=\max\{f \circ X,0\}=f^+ \circ X$ and similarly $(f \circ X)^-=f^- \circ X$. By the previous case,
+	\begin{align*}
+		\int_A f \, d\mu'=\int_A f^+ \, d\mu'-\int_A f^- \, d\mu' &= \int_{X^{-1}(A)} f^+ \circ X \, d\mu-\int_{X^{-1}(A)} f^- \circ X \, d\mu \\
+		&= \int_{X^{-1}(A)} f \circ X \, d\mu
+	\end{align*}
+	and one side exists iff the other one does.
+\end{proof}

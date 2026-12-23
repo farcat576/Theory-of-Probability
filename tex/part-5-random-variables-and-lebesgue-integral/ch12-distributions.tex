@@ -1,0 +1,73 @@
+\chapter{Distributions of Random Variables}
+\label{ch:distributions}
+
+\section{Lecture 18 (November 6): Push-forward measures}
+
+\subsection{Push-forward measures}
+
+\begin{theorem}[Push-forward measure]
+	Let $(\Omega,\mathcal A,\mu)$ be a measure space, i.e. $\mu$ is a measure on $(\Omega,\mathcal A)$, and let $f : (\Omega,\mathcal A) \to (\Omega',\mathcal A')$ be measurable. Then $\mu'=\mu \circ f^{-1}$ is a measure on $(\Omega',\mathcal A')$, which is called the push-forward measure or image measure
+\end{theorem}
+
+\begin{proof}
+	If $A \in \mathcal A'$, then $f^{-1}(A) \in \mathcal A$ as $f$ is measurable. Hence $\mu'$ is well-defined, and $\mu'(\phi)=\mu(\phi)=0$. Let $A_n \in \mathcal A'$, $n \geq 1$, be disjoint and let $B_n=f^{-1}(A_n)$. Then $B_n \in \mathcal A$ are also disjoint, and
+	\[ \mu'\left(\bigcup_{n \geq 1} A_n\right)=\mu\left(\bigcup_{n \geq 1} B_n\right)=\sum_{n \geq 1} \mu(B_n)=\sum_{n \geq 1} \mu'(A_n) \qedhere \]
+\end{proof}
+
+\subsection{Probability spaces}
+
+\begin{definition}[Random variables and distributions]
+	Let $(\Omega,\mathcal A,P)$ be a probability space, i.e. $P$ is a probability measure on $(\Omega,\mathcal A)$.
+	\begin{enumerate}[a)]
+		\item A measurable $X : (\Omega,\mathcal A) \to (\ol\RR,\mathcal B(\ol\RR))$ is called a random variable
+		\item The push-forward measure $P_X \coloneqq P \circ X^{-1}$ is called the distribution of $X$
+		\item If $X$ is real valued, its cumulative distribution function (cdf) is $F_X : \RR \to [0,1]$,
+		\[ F_X(x) \coloneqq P_X((-\infty,x])=P(\{\omega : X(\omega) \leq x\}) \]
+	\end{enumerate}
+\end{definition}
+
+$P_X$ is a probability measure, since $P_X(\ol\RR)=P(X^{-1}(\ol\RR))=P(\Omega)=1$. We usually write $P(X \leq x)$ for $P(\{\omega : X(\omega) \leq x\})$, and similarly for other events.
+
+\begin{remark}
+	Recall from \Cref{ch:stieltjes} that every probability measure on $(\RR,\mathcal B(\RR))$ is a Lebesgue-Stieltjes measure, and that $F \mapsto \mu_F$ is a bijection between cdfs and probability measures, with $F(x)=\mu_F((-\infty,x])$. Thus for $X : \Omega \to \RR$, $F_X$ is the cdf corresponding to $P_X$. Hence $F_X$ is non-decreasing and right continuous with $\lim_{x \to \infty} F_X(x)=1$ and $\lim_{x \to -\infty} F_X(x)=0$. We can use $F_X$ and $P_X$ interchangeably while referring to the ``distribution'' of $X$.
+\end{remark}
+
+\begin{theorem}[Sampling lemma]
+	Let $F : \RR \to [0,1]$ be a cdf, i.e. $F$ is non-decreasing and right continuous with $\lim_{x \to \infty} F(x)=1$ and $\lim_{x \to -\infty} F(x)=0$. Then there exists a probability space $(\Omega,\mathcal A,P)$ and a random variable $X : \Omega \to \RR$ such that $F_X=F$
+\end{theorem}
+
+\begin{proof}
+	Let $\Omega=(0,1)$, $\mathcal A=\mathcal B(\RR)|_{(0,1)}$ and $P=\mathcal L|_{\mathcal A}$. This is a probability space as $\mathcal L((0,1))=1$. Define
+	\[ X(\omega)=\inf\{x \in \RR \mid F(x) \geq \omega\} \]
+	For $\omega \in (0,1)$, this set is non-empty and bounded below because of the limits of $F$, so $X(\omega) \in \RR$. As $F$ is non-decreasing and right continuous, the set is $[X(\omega),\infty)$. So $X(\omega) \leq x \iff F(x) \geq \omega$, and
+	\[ X^{-1}((-\infty,x])=\{\omega \in (0,1) : \omega \leq F(x)\}=(0,F(x)] \cap (0,1) \in \mathcal A \]
+	Since $\{(-\infty,x] \mid x \in \RR\}$ is a generator of $\mathcal B(\RR)$, $X$ is measurable. Finally,
+	\[ F_X(x)=P(X^{-1}((-\infty,x]))=\mathcal L((0,F(x)] \cap (0,1))=F(x) \qedhere \]
+\end{proof}
+
+\begin{remark}
+	If $F$ is a bijection from $\RR$ to $(0,1)$, then $X=F^{-1}$. This is how one samples from an arbitrary distribution, given a uniformly random number in $(0,1)$.
+\end{remark}
+
+\section{Lecture 19 (November 8): Mass and density functions}
+
+\begin{definition}[Probability mass function]
+	Let $X$ be a random variable of the form $X=\sum_{n \geq 1} \alpha_n \mathbf 1_{A_n}$, where $A_n \in \mathcal A$ are disjoint with $\cup_{n \geq 1} A_n=\Omega$ and $\alpha_n \in \RR$ are distinct. The probability mass function (pmf) of $X$ is
+	\[ p_X(\alpha_n) \coloneqq P(X=\alpha_n)=P(\{\omega \mid X(\omega)=\alpha_n\})=P(A_n) \]
+\end{definition}
+
+The series converges, since at most one of its terms is non-zero at every point. So $X$ is measurable, being a pointwise limit of simple functions. Moreover,
+\[ \sum_{n \geq 1} p_X(\alpha_n)=\sum_{n \geq 1} P(A_n)=P(\Omega)=1 \]
+
+\begin{definition}[Probability density function]
+	Let $X : (\Omega,\mathcal A) \to (\RR,\mathcal B(\RR))$ be a random variable. If there is a measurable $f_X : \RR \to [0,\infty)$ such that $F_X(x)=\int_{-\infty}^x f_X(t) \, dt$ $\forall x \in \RR$, then $f_X$ is said to be the probability density function (pdf) of $X$
+\end{definition}
+
+Here one can think of a Riemann integral for now. The integral which works for every measurable $f_X$ is the topic of the next chapter. Taking $x \to \infty$,
+\[ \int_{-\infty}^\infty f_X(t) \, dt=\lim_{x \to \infty} F_X(x)=1 \]
+Also, if $f_X$ is continuous at $x_0$, then $F_X$ is differentiable at $x_0$ and $F_X'(x_0)=f_X(x_0)$ by the fundamental theorem of calculus.
+
+\begin{example}
+	[No pmf or pdf]
+	Not every random variable has a pmf or a pdf. By the sampling lemma, there is a random variable whose cdf is the Cantor function, extended by $0$ to the left and by $1$ to the right of $[0,1]$ (\Cref{thm:cantor_no_density}). It takes every value with probability zero as its cdf is continuous, but it also has no pdf.
+\end{example}

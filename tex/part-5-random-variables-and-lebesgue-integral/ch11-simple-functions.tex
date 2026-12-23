@@ -1,0 +1,85 @@
+\chapter{Simple Functions}
+\label{ch:simple_functions}
+
+\section{Lecture 17 (October 23): Simple functions}
+
+\begin{lemma}
+	\label{lem:ceiling}
+	If $X : (\Omega,\mathcal A) \to (\RR,\mathcal B(\RR))$ is measurable, then so are $\ceiling{X}$ and $\floor{X}$
+\end{lemma}
+
+\begin{proof}
+	Let $f : \RR \to \RR$ be given by $f(x)=\ceiling{x}$. For $z \in \ZZ$, $f^{-1}(\{z\})=(z-1,z] \in \mathcal B(\RR)$. As the range of $f$ is $\ZZ$, for any $A \in \mathcal B(\RR)$ we have
+	\[ f^{-1}(A)=f^{-1}(A \cap \ZZ)=\bigcup_{z \in A \cap \ZZ} (z-1,z] \in \mathcal B(\RR) \]
+	since this is a countable union. So $f$ is measurable, and by the Composition Theorem, $\ceiling{X}=f \circ X$ is measurable. Hence $\floor{X}=-\ceiling{-X}$ is also measurable.
+\end{proof}
+
+We write $\mathbf 1_A(\omega)=\mathbf 1\{\omega \in A\}$ for the indicator function of a set $A$, which is measurable iff $A \in \mathcal A$.
+
+\begin{definition}[Simple function]
+	$f : (\Omega,\mathcal A) \to (\RR,\mathcal B(\RR))$ is simple if $\exists n \in \NN$, disjoint $A_1,\ldots,A_n \in \mathcal A$ and $\alpha_1,\ldots,\alpha_n \in \RR$ such that $f=\sum_{i=1}^n \alpha_i \mathbf 1_{A_i}$
+\end{definition}
+
+\begin{remark}
+	\begin{enumerate}[i)]
+		\item Simple functions are measurable, since the $\mathbf 1_{A_i}$ are measurable and sums and products preserve measurability
+		\item We do not need $\cup_{i=1}^n A_i=\Omega$. If $\omega \in \Omega \setminus \cup_{i=1}^n A_i$, then $f(\omega)=0$
+		\item If $f : (\Omega,\mathcal A) \to (\RR,\mathcal B(\RR))$ is measurable and has a finite range $I$, then $f$ is simple. Indeed, $A_i=f^{-1}(\{i\}) \in \mathcal A$, $i \in I$, are disjoint and $f=\sum_{i \in I} i\,\mathbf 1_{A_i}$
+	\end{enumerate}
+\end{remark}
+
+\begin{definition}[Monotone limits of functions]
+	Let $f_n,f : \Omega \to \ol\RR$. We write $f_n \uparrow f$ if $\forall \omega \in \Omega$, $f_1(\omega) \leq f_2(\omega) \leq \cdots$ and $\lim_{n \to \infty} f_n(\omega)=f(\omega)$. Similarly, we can define $f_n \downarrow f$
+\end{definition}
+
+\begin{theorem}[Approximation by simple functions]
+	\label{thm:simple_approximation}
+	Let $f : (\Omega,\mathcal A) \to (\ol\RR,\mathcal B(\ol\RR))$ be measurable and $f \geq 0$. Then:
+	\begin{enumerate}[i)]
+		\item There are simple functions $f_n \geq 0$, $n \geq 1$, such that $f_n \uparrow f$
+		\item $\exists A_n \in \mathcal A$ and $\alpha_n \in [0,\infty)$, $n \geq 1$, such that $f=\sum_{n \geq 1} \alpha_n \mathbf 1_{A_n}$
+	\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+	\begin{enumerate}[i)]
+		\item Define $f_n(\omega)=\min\{n,g_n(\omega)\}$, where $g_n(\omega)=2^{-n} \floor{2^n f(\omega)}$ (and $\floor\infty=\infty$). As $n$ is an integer, $f_n=2^{-n} \floor{2^n \min\{f,n\}}$, which is measurable by \Cref{lem:ceiling}. If $f(\omega)>n$, then $f_n(\omega)=n$. Otherwise $0 \leq f(\omega) \leq n$, and $\floor{2^n f(\omega)}$ can take at most $n2^n+1$ values. Hence $f_n$ has a finite range, and so it is simple.
+
+		As $\floor{2x} \geq 2\floor{x}$,
+		\[ g_{n+1}(\omega)=2^{-(n+1)} \floor{2^{n+1} f(\omega)} \geq 2^{-(n+1)} \cdot 2\floor{2^n f(\omega)}=g_n(\omega) \]
+		So $f_{n+1}=\min\{n+1,g_{n+1}\} \geq \min\{n,g_n\}=f_n$, i.e. $f_n$ is an increasing sequence.
+
+		\textbf{Case I:} If $f(\omega)=\infty$, then $f_n(\omega)=n$ $\forall n \in \NN$ and $\lim_{n \to \infty} f_n(\omega)=\infty$.
+
+		\textbf{Case II:} If $f(\omega) \in \RR$, then $\exists n_0$ such that $f(\omega) \leq n_0$. So $\forall n \geq n_0$, $f_n(\omega)=2^{-n} \floor{2^n f(\omega)}$ and
+		\[ f(\omega)-2^{-n}<f_n(\omega) \leq f(\omega) \]
+		As $n \to \infty$, $f_n(\omega) \to f(\omega)$
+		\item Let $f_n$ be as in i) and $f_0=0$. As $\sum_{n=1}^m (f_n-f_{n-1})=f_m$, we have $f=\sum_{n \geq 1} (f_n-f_{n-1})$. Fix $n \in \NN$.
+		\begin{itemize}
+			\item If $f(\omega)>n$, then $f_n(\omega)-f_{n-1}(\omega)=n-(n-1)=1$
+			\item If $n-1<f(\omega) \leq n$, then $f_{n-1}(\omega)=n-1$ and $f_n(\omega) \in \{n-1,n-1+2^{-n},\ldots,n\}$. So $f_n(\omega)-f_{n-1}(\omega) \in \{0,2^{-n},2 \cdot 2^{-n},\ldots,1\}$
+			\item If $f(\omega) \leq n-1$, then $f_n(\omega)-f_{n-1}(\omega)=2^{-n}\left(\floor{2^n f(\omega)}-2\floor{2^{n-1} f(\omega)}\right) \in \{0,2^{-n}\}$
+		\end{itemize}
+		So let $\beta_{n,i}=i2^{-n}$ and $B_{n,i}=\{\omega \mid f_n(\omega)-f_{n-1}(\omega)=\beta_{n,i}\} \in \mathcal A$ for $0 \leq i \leq 2^n$. Then
+		\[ f=\sum_{n \geq 1} (f_n-f_{n-1})=\sum_{n \geq 1} \sum_{i=0}^{2^n} \beta_{n,i} \mathbf 1_{B_{n,i}} \]
+		All terms are non-negative, so we can re-index this as $f=\sum_{m \geq 1} \alpha_m \mathbf 1_{A_m}$
+	\end{enumerate}
+\end{proof}
+
+\section{Lecture 18 (November 6): The factorization lemma}
+
+\begin{theorem}[Factorization lemma]
+	Let $(\Omega',\mathcal A')$ be a measurable space, $\Omega \neq \phi$ and $f : \Omega \to \Omega'$. Then $g : \Omega \to \ol\RR$ is $\sigma(f)$-$\mathcal B(\ol\RR)$ measurable iff there is an $\mathcal A'$-$\mathcal B(\ol\RR)$ measurable $\varphi : \Omega' \to \ol\RR$ such that $g=\varphi \circ f$
+\end{theorem}
+
+\begin{proof}
+	``$\impliedby$'' follows from the Composition Theorem, as $f$ is $\sigma(f)$-$\mathcal A'$ measurable. So let $g$ be $\sigma(f)$-$\mathcal B(\ol\RR)$ measurable.
+
+	\textbf{Case I, $g \geq 0$:} By \Cref{thm:simple_approximation}, $\exists A_n \in \sigma(f)$ and $\alpha_n \in [0,\infty)$ such that $g=\sum_{n \geq 1} \alpha_n \mathbf 1_{A_n}$. As $A_n \in \sigma(f)$, $\exists B_n \in \mathcal A'$ such that $A_n=f^{-1}(B_n)$, and so $\mathbf 1_{A_n}=\mathbf 1_{B_n} \circ f$. Define $\varphi=\sum_{n \geq 1} \alpha_n \mathbf 1_{B_n}$, which converges pointwise in $[0,\infty]$. The partial sums $\sum_{n=1}^m \alpha_n \mathbf 1_{B_n}$ are $\mathcal A'$-$\mathcal B(\ol\RR)$ measurable, and hence so is their limit $\varphi$. Also,
+	\[ \varphi \circ f=\sum_{n \geq 1} \alpha_n (\mathbf 1_{B_n} \circ f)=\sum_{n \geq 1} \alpha_n \mathbf 1_{A_n}=g \]
+
+	\textbf{Case II, general $g$:} $g^+$ and $g^-$ are also $\sigma(f)$-$\mathcal B(\ol\RR)$ measurable and non-negative. By Case I, there are measurable $\varphi_1,\varphi_2 : \Omega' \to [0,\infty]$ such that $g^+=\varphi_1 \circ f$ and $g^-=\varphi_2 \circ f$. Define $\varphi : \Omega' \to \ol\RR$ by
+	\[ \varphi(\omega')=\begin{cases} \varphi_1(\omega')-\varphi_2(\omega') & \varphi_1(\omega') \in \RR \text{ or } \varphi_2(\omega') \in \RR \\ 0 & \varphi_1(\omega')=\varphi_2(\omega')=\infty \end{cases} \]
+	This is measurable by \Cref{thm:sum_extended}. For any $\omega \in \Omega$, at least one of $g^+(\omega)$ and $g^-(\omega)$ is $0$, so
+	\[ g(\omega)=g^+(\omega)-g^-(\omega)=\varphi_1(f(\omega))-\varphi_2(f(\omega))=\varphi(f(\omega)) \qedhere \]
+\end{proof}

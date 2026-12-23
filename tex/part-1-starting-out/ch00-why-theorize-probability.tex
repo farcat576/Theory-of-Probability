@@ -38,6 +38,7 @@ dotted lines are optional dependencies.
 Within a part, the chapters follow the order of the lectures,
 so they are best read in order.
 The dates show when the material was covered, and a lecture which spans two parts counts towards both.
+The only exception to the order is Problem Set 1, which opens \Cref{part:probability}.
 
 (The text in the following diagram should be clickable
 and links to the relevant part.)
@@ -62,10 +63,21 @@ Here is a short overview of what you might expect to see in each part.
 	We then describe every probability measure on $\RR$ through its \buzzword{cumulative distribution function},
 	and finish with the approximation theorem and the \buzzword{regularity} of the Lebesgue measure.
 
-	\pitch{part:probability}{September 30 to October 4}{Lecture 13 and Problem Set 1}
-	We introduce \buzzword{measurable functions}, also known as \buzzword{random variables}.
-	This mostly needs \Cref{part:measure}, but the Lebesgue $\sigma$-algebra appears in one of the definitions.
-	The part ends with a problem set on everything so far, which also uses \Cref{part:lebesgue}.
+	\pitch{part:probability}{September 30 to October 21}{Problem Set 1 and Lectures 13 to 16}
+	The part starts with a problem set on everything so far.
+	We then introduce \buzzword{measurable functions}, also known as \buzzword{random variables},
+	learn how to check measurability on a generator,
+	and see which operations preserve measurability.
+
+	\pitch{part:random_variables}{October 23 to November 11}{Lectures 17 to 20}
+	We approximate measurable functions by \buzzword{simple functions}.
+	We study the \buzzword{distribution} of a random variable, and its \buzzword{mass and density functions}.
+	The part ends with the definition of the \buzzword{Lebesgue integral}.
+
+	\pitch{part:integration}{November 13 to December 11}{Lectures 21 to 27}
+	We construct sets which are not \buzzword{measurable}, and then return to the integral.
+	We define the \buzzword{expectation} of a random variable, prove that the integral is linear and monotone,
+	and finish with the \buzzword{convergence theorems} which tell us when limits and integrals can be exchanged.
 \end{itemize}
 
 \needspace{8\baselineskip}
@@ -157,12 +169,24 @@ Similarly, $A_n \downarrow A$ means that $A_1 \supseteq A_2 \supseteq \cdots$ an
 	which is why we check that a measure is finite before we subtract it.
 	\ii $\mu^*$ is an outer measure and $\mathcal M(\mu^*)$ is the collection of $\mu^*$-measurable sets.
 	\ii $\mathcal L$ is the Lebesgue measure.
-	\ii $\mathbf 1\{\cdots\}$ is $1$ if the statement in the brackets is true and $0$ otherwise.
+	\ii $\mathbf 1\{\cdots\}$ is $1$ if the statement in the brackets is true and $0$ otherwise,
+	and $\mathbf 1_A$ is the function with $\mathbf 1_A(\omega)=\mathbf 1\{\omega \in A\}$.
+	\ii $\ol\RR=\RR \cup \{-\infty,\infty\}$ is the extended real line, and $0 \cdot \infty=0$ inside integrals.
+	\ii ``$\mu$-a.e.'' or ``a.e.'' means ``almost everywhere'', i.e.\ outside a set of measure zero.
 \end{itemize}
 
 \subsection{Functions}
 Let $f \colon X \to Y$ be a function, $S \subseteq X$ and $T \subseteq Y$.
 We write $f(S)$ for the image of $S$ and $f^{-1}(T)$ for the pre-image of $T$, even if $f$ has no inverse function.
+
+If $f$ takes values in $\ol\RR$, then $f^+=\max\{f,0\}$ and $f^-=-\min\{f,0\}$, so that $f=f^+-f^-$.
+For functions, $f \leq g$ means that $f(\omega) \leq g(\omega)$ for every $\omega$,
+and $f_n \uparrow f$ means that $f_1 \leq f_2 \leq \cdots$ and $f_n \to f$ pointwise.
+We also write $\{f>g\}$ for $\{\omega \mid f(\omega)>g(\omega)\}$.
+
+\subsection{Probability}
+$P$ is a probability measure, $P_X$ is the distribution of a random variable $X$ and $F_X$ is its cdf.
+$\EE[X]$ is the expectation of $X$ and $\Var(X)$ is its variance.
 
 \subsection{Shorthand}
 \begin{itemize}

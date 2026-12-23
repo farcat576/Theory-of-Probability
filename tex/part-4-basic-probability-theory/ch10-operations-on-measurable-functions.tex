@@ -1,0 +1,204 @@
+\chapter{Operations on Measurable Functions}
+\label{ch:operations}
+
+\section{Lecture 15 (October 16): The extended real line}
+
+\subsection{The Borel $\sigma$-algebra on $\ol\RR$}
+
+Limits and suprema of real valued functions may be infinite, so it is convenient to allow the values $\pm\infty$.
+
+\begin{definition}[Extended real line]
+	Let $\ol\RR \coloneqq \RR \cup \{-\infty,\infty\}$ and let $\varphi : [-1,1] \to \ol\RR$, $\varphi(x)=\tan\left(\frac{\pi x}{2}\right)$ (with $\varphi(\pm 1)=\pm\infty$). We make $\ol\RR$ a metric space with $d(x,y)=|\varphi^{-1}(x)-\varphi^{-1}(y)|$. Let $\mathcal O$ be the collection of open subsets of $\ol\RR$ and define $\mathcal B(\ol\RR) \coloneqq \sigma(\mathcal O)$
+\end{definition}
+
+The trace $\mathcal O|_\RR=\{O \cap \RR \mid O \in \mathcal O\}$ is the collection of open subsets of $\RR$ with respect to the usual topology, so $\mathcal B(\RR)=\sigma(\mathcal O|_\RR)$. Is it also true that $\mathcal B(\RR)=\mathcal B(\ol\RR)|_\RR$? The following lemma says yes.
+
+\begin{lemma}
+	Let $\mathcal E \subseteq 2^\Omega$ and $\phi \neq A \subseteq \Omega$. Then $\sigma(\mathcal E|_A)=\sigma(\mathcal E)|_A$, where $\mathcal E|_A \coloneqq \{E \cap A \mid E \in \mathcal E\}$
+\end{lemma}
+
+\begin{proof}
+	Let $X : A \to \Omega$ be defined by $X(\omega)=\omega$, so that $X^{-1}(E)=E \cap A$. By \Cref{thm:generator},
+	\[ \sigma(\mathcal E|_A)=\sigma(X^{-1}(\mathcal E))=X^{-1}(\sigma(\mathcal E))=\sigma(\mathcal E)|_A \qedhere \]
+\end{proof}
+
+\begin{theorem}[Generators of $\mathcal B(\ol\RR)$]
+	\label{thm:generators_extended}
+	Each of the following collections generates $\mathcal B(\ol\RR)$:
+	\begin{enumerate}[1)]
+		\item The open subsets of $\ol\RR$
+		\item The closed subsets of $\ol\RR$
+		\item $\{[a,\infty] \mid a \in \RR\}$, $\{(a,\infty] \mid a \in \RR\}$, $\{[-\infty,a] \mid a \in \RR\}$ and $\{[-\infty,a) \mid a \in \RR\}$
+	\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+	1) is the definition and 2) follows by taking complements. For 3), let $\mathcal E=\{[a,\infty] \mid a \in \RR\}$.
+
+	\textbf{$\sigma(\mathcal E) \subseteq \mathcal B(\ol\RR)$:} For $a \in \RR$, let $A_k=(a-\frac1k,\infty] \in \mathcal O$. Then $A_k \downarrow [a,\infty]$ and hence $[a,\infty] \in \sigma(\mathcal O)=\mathcal B(\ol\RR)$
+
+	\textbf{$\mathcal B(\ol\RR) \subseteq \sigma(\mathcal E)$:} For $c,d \in \RR$,
+	\[ [-\infty,d)=[d,\infty]^C \in \sigma(\mathcal E) \quad\text{and}\quad (c,\infty]=\bigcup_{k \geq 1} \left[c+\frac1k,\infty\right] \in \sigma(\mathcal E) \]
+	and so $(c,d)=[-\infty,d) \cap (c,\infty] \in \sigma(\mathcal E)$. Every open subset of $\RR$ is a countable union of such intervals, so $\mathcal O|_\RR \subseteq \sigma(\mathcal E)$. Sets in $\mathcal O$ are of the form $B$, $B \cup \{\infty\}$, $B \cup \{-\infty\}$ or $B \cup \{-\infty,\infty\}$, where $B \in \mathcal O|_\RR$. So it is enough to note that
+	\[ \{\infty\}=\bigcap_{k \geq 1} [k,\infty] \in \sigma(\mathcal E) \quad\text{and}\quad \{-\infty\}=\left(\bigcup_{k \geq 1} [-k,\infty]\right)^C \in \sigma(\mathcal E) \]
+
+	The other three collections generate the same $\sigma$-algebra, since $[-\infty,a)=[a,\infty]^C$, $[-\infty,a]=(a,\infty]^C$, $(a,\infty]=\cup_{k \geq 1} [a+\frac1k,\infty]$ and $[a,\infty]=\cap_{k \geq 1} (a-\frac1k,\infty]$
+\end{proof}
+
+\begin{example}
+	[Lebesgue measure on $\ol\RR$]
+	Define $\ol{\mathcal L} : \mathcal B(\ol\RR) \to [0,\infty]$ by $\ol{\mathcal L}(A)=\mathcal L(A \cap \RR)$. This is a measure, since if $A_n \in \mathcal B(\ol\RR)$, $n \geq 1$, are disjoint, then so are $A_n \cap \RR$ and
+	\[ \ol{\mathcal L}\left(\bigcup_{n \geq 1} A_n\right)=\mathcal L\left(\bigcup_{n \geq 1} (A_n \cap \RR)\right)=\sum_{n \geq 1} \mathcal L(A_n \cap \RR)=\sum_{n \geq 1} \ol{\mathcal L}(A_n) \]
+\end{example}
+
+\subsection{Examples of measurable functions}
+
+From now on, $f : (\Omega,\mathcal A) \to (\Omega',\mathcal A')$ is measurable means that $f : \Omega \to \Omega'$ is $\mathcal A$-$\mathcal A'$ measurable.
+
+\begin{lemma}
+	\label{lem:continuous_measurable}
+	Let $(\Omega_1,\tau_1)$ and $(\Omega_2,\tau_2)$ be topological spaces. Then any continuous $f : \Omega_1 \to \Omega_2$ is $\mathcal B(\Omega_1)$-$\mathcal B(\Omega_2)$ measurable
+\end{lemma}
+
+\begin{proof}
+	Let $O \in \tau_2$. Then $f^{-1}(O) \in \tau_1 \subseteq \mathcal B(\Omega_1)$ as $f$ is continuous. Since $\tau_2$ is a generator of $\mathcal B(\Omega_2)$, we are done by \Cref{thm:generator}.
+\end{proof}
+
+\begin{lemma}
+	\label{lem:positive_part}
+	Let $X : (\Omega,\mathcal A) \to (\ol\RR,\mathcal B(\ol\RR))$ be measurable. Then $X^+$, $X^-$, $|X|$ and $\opname{sgn}(X)$ are also measurable, where $X^+=\max\{X,0\}$, $X^-=-\min\{X,0\}$ and
+	\[ \opname{sgn}(X)=\begin{cases} 1 & X>0 \\ 0 & X=0 \\ -1 & X<0 \end{cases} \]
+\end{lemma}
+
+\begin{proof}
+	The maps $x \mapsto x^+$, $x \mapsto x^-$ and $x \mapsto |x|$ are continuous on $\ol\RR$ and hence measurable. By the Composition Theorem, $X^+$, $X^-$ and $|X|$ are measurable. For any $A \in \mathcal B(\ol\RR)$, $\opname{sgn}^{-1}(A)$ is a union of some of the sets $(0,\infty]$, $\{0\}$ and $[-\infty,0)$. So $\opname{sgn}$ is measurable, and hence $\opname{sgn}(X)$ is also measurable.
+\end{proof}
+
+Note that $X^+,X^- \geq 0$, $X=X^+-X^-$ and $|X|=X^++X^-$.
+
+\begin{lemma}
+	\label{lem:components}
+	Let $f : \Omega \to \RR^n$, $f(\omega)=(f_1(\omega),\ldots,f_n(\omega))$. Then $f$ is $\mathcal A$-$\mathcal B(\RR^n)$ measurable iff $f_i$ is $\mathcal A$-$\mathcal B(\RR)$ measurable $\forall i \in [n]$
+\end{lemma}
+
+\begin{proof}
+	Let $\pi_i : \RR^n \to \RR$, $\pi_i(x)=x_i$, so that $f_i=\pi_i \circ f$. By ii) of the Composition Theorem, it is enough to show that $\mathcal B(\RR^n)=\sigma(\{\pi_i \mid i \in [n]\})$, i.e. $\mathcal B(\RR^n)=\sigma(\cup_{i=1}^n \pi_i^{-1}(\mathcal B(\RR)))$.
+
+	``$\supseteq$'': The $\pi_i$ are continuous and hence measurable, so $\pi_i^{-1}(\mathcal B(\RR)) \subseteq \mathcal B(\RR^n)$ $\forall i \in [n]$.
+
+	``$\subseteq$'': The half-open boxes generate $\mathcal B(\RR^n)$, so it is enough to show that they belong to the right hand side. Observe that $\pi_i^{-1}((a_i,b_i])=\RR \times \cdots \times (a_i,b_i] \times \cdots \times \RR$, and so
+	\[ \prod_{i=1}^n (a_i,b_i]=\bigcap_{i=1}^n \pi_i^{-1}((a_i,b_i]) \in \sigma\left(\bigcup_{i=1}^n \pi_i^{-1}(\mathcal B(\RR))\right) \qedhere \]
+\end{proof}
+
+\section{Lecture 16 (October 21): Operations on measurable functions}
+
+\begin{theorem}
+	\label{thm:arithmetic}
+	Let $f,g : (\Omega,\mathcal A) \to (\RR^n,\mathcal B(\RR^n))$ and $h : (\Omega,\mathcal A) \to (\RR,\mathcal B(\RR))$ be measurable. Then $f+g$, $f-g$ and $hf$ are measurable. Also, $\frac fh$ is measurable, where
+	\[ \frac fh(\omega)=\begin{cases} \frac{f(\omega)}{h(\omega)} & h(\omega) \neq 0 \\ 0 & \text{otherwise} \end{cases} \]
+\end{theorem}
+
+\begin{proof}
+	The maps $(x,y) \mapsto x+y$, $(x,y) \mapsto x-y$ and $(\alpha,x) \mapsto \alpha x$, where $x,y \in \RR^n$ and $\alpha \in \RR$, are continuous and hence measurable. By \Cref{lem:components}, $(f_1,\ldots,f_n,g_1,\ldots,g_n)$ is $\mathcal A$-$\mathcal B(\RR^{2n})$ measurable and $(h,f_1,\ldots,f_n)$ is $\mathcal A$-$\mathcal B(\RR^{n+1})$ measurable. Compositions of measurable functions are measurable, and hence so are $f+g$, $f-g$ and $hf$.
+
+	Now define $H : \RR \to \RR$ by $H(x)=\frac1x$ if $x \neq 0$ and $H(0)=0$, so that $\frac fh=(H \circ h) f$. If $H$ is measurable, then so is $H \circ h$, and we are done by the previous part. As open sets generate $\mathcal B(\RR)$, it is enough to show that $H^{-1}(U) \in \mathcal B(\RR)$ for every open $U \subseteq \RR$. Since $H(x)=0 \iff x=0$,
+	\[ H^{-1}(U)=H^{-1}(U \setminus \{0\}) \cup (U \cap \{0\}) \]
+	Clearly $U \cap \{0\} \in \mathcal B(\RR)$. Moreover, $H$ is a continuous map from $\RR \setminus \{0\}$ to itself and $U \setminus \{0\}$ is open, so $H^{-1}(U \setminus \{0\})$ is open in $\RR \setminus \{0\}$ and hence in $\RR$. So $H^{-1}(U) \in \mathcal B(\RR)$
+\end{proof}
+
+For functions with values in $\ol\RR$, the sum $f+g$ may run into $\infty-\infty$. We use the convention $(f+g)(\omega)=0$ at such points.
+
+\begin{theorem}
+	\label{thm:sum_extended}
+	Let $f,g : (\Omega,\mathcal A) \to (\ol\RR,\mathcal B(\ol\RR))$ be measurable. Then $f+g$ and $f-g$ (with the convention above) are also measurable
+\end{theorem}
+
+\begin{proof}
+	As $-g$ is measurable, it is enough to consider $f+g$. Define
+	\begin{align*}
+		A &= \{\omega \mid f(\omega),g(\omega) \in \RR\} \\
+		B &= \{\omega \mid f(\omega)=\infty,g(\omega)=-\infty\} \cup \{\omega \mid f(\omega)=-\infty,g(\omega)=\infty\} \\
+		C &= \Omega \setminus (A \cup B)
+	\end{align*}
+	Observe that $A,B,C \in \mathcal A$ are disjoint and $A \cup B \cup C=\Omega$. By \Cref{thm:generators_extended}, it is enough to show that $D \coloneqq (f+g)^{-1}([c,\infty]) \in \mathcal A$ $\forall c \in \RR$.
+	\begin{itemize}
+		\item The restrictions $f,g : (A,\mathcal A|_A) \to (\RR,\mathcal B(\RR))$ are measurable. By the previous theorem, $D \cap A \in \mathcal A|_A \subseteq \mathcal A$, where the inclusion holds as $A \in \mathcal A$
+		\item $f+g=0$ on $B$. So $D \cap B=B$ if $c \leq 0$ and $D \cap B=\phi$ if $c>0$
+		\item On $C$, at least one of $f$ and $g$ is infinite and $f+g \in \{-\infty,\infty\}$. So $D \cap C=C \cap (\{\omega \mid f(\omega)=\infty\} \cup \{\omega \mid g(\omega)=\infty\}) \in \mathcal A$
+	\end{itemize}
+	Therefore $D=(D \cap A) \cup (D \cap B) \cup (D \cap C) \in \mathcal A$
+\end{proof}
+
+\begin{theorem}
+	\label{thm:limsup_measurable}
+	Let $X_n : (\Omega,\mathcal A) \to (\ol\RR,\mathcal B(\ol\RR))$, $n \geq 1$, be measurable. Then $\inf_{n \geq 1} X_n$, $\sup_{n \geq 1} X_n$, $\liminf_{n \to \infty} X_n$ and $\limsup_{n \to \infty} X_n$ are all measurable
+\end{theorem}
+
+\begin{proof}
+	Consider the generator $\{[-\infty,a) \mid a \in \RR\}$ of $\mathcal B(\ol\RR)$. For every $a \in \RR$,
+	\[ \left(\inf_{n \geq 1} X_n\right)^{-1}([-\infty,a))=\bigcup_{n \geq 1} X_n^{-1}([-\infty,a)) \in \mathcal A \]
+	So $\inf_{n \geq 1} X_n$ is measurable, and hence so is $\sup_{n \geq 1} X_n=-\inf_{n \geq 1} (-X_n)$. The same proof works for $\inf_{n \geq m} X_n$ and $\sup_{n \geq m} X_n$ for any $m \in \NN$. As
+	\[ \limsup_{n \to \infty} X_n=\inf_{n \geq 1} \sup_{m \geq n} X_m \quad\text{and}\quad \liminf_{n \to \infty} X_n=\sup_{n \geq 1} \inf_{m \geq n} X_m \]
+	both of them are measurable.
+\end{proof}
+
+In particular, if $X_n \to X$ pointwise, then $X=\limsup_{n \to \infty} X_n$ is measurable.
+
+\section{Tutorial: Linear transformations, continued}
+
+We continue the direct proof of \Cref{thm:lebesgue_linear} from the last tutorial. It remains to compute the measure of the image of a box under $T_3(x_1,\ldots,x_n)=(x_1,\ldots,x_i+cx_j,\ldots,x_n)$, where $i \neq j$ and $c \in \RR$.
+
+\begin{lemma}
+	\label{lem:images_of_boxes}
+	If $F \in \mathcal A$, then $\mathcal L(T_3F)=|\det T_3|\,\mathcal L(F)=\mathcal L(F)$
+\end{lemma}
+
+\begin{proof}
+	Let $F=\prod_{m=1}^n (a_m,b_m]$, where WLOG $F \neq \phi$. We assume that $c>0$. The case $c<0$ is similar and $c=0$ is trivial. Note that
+	\[ T_3F=\{x : x_m \in (a_m,b_m] \;\forall m \neq i,\; x_i \in (a_i+cx_j,b_i+cx_j]\} \]
+	We cover this slanted set by thin boxes. For $k \geq 1$ and $1 \leq l \leq 2^k$, let $\delta_k=\frac{b_j-a_j}{2^k}$ and
+	\[ I_{k,l}=\left\{x : \begin{aligned} & x_m \in (a_m,b_m] \;\forall m \neq i,j \\ & x_j \in (a_j+(l-1)\delta_k,\,a_j+l\delta_k] \\ & x_i \in (a_i+ca_j+c(l-1)\delta_k,\,b_i+ca_j+cl\delta_k] \end{aligned}\right\} \]
+	Let $I_k=\cup_{l=1}^{2^k} I_{k,l}$, which is a disjoint union, and $I=\cap_{k \geq 1} I_k$.
+
+	\begin{claim}
+		$I_1 \supseteq I_2 \supseteq \cdots$ and $\mathcal L(I)=\mathcal L(F)$
+	\end{claim}
+	\begin{subproof}
+		As $\delta_k=2\delta_{k+1}$, the ranges of $x_j$ and $x_i$ in $I_{k+1,2l-1}$ and $I_{k+1,2l}$ are contained in those of $I_{k,l}$. So $I_{k+1,2l-1} \cup I_{k+1,2l} \subseteq I_{k,l}$, and hence $I_{k+1} \subseteq I_k$. Moreover,
+		\begin{align*}
+			\mathcal L(I_k)=\sum_{l=1}^{2^k} \mathcal L(I_{k,l}) &= \sum_{l=1}^{2^k} \left(\prod_{m \neq i,j} (b_m-a_m)\right) \delta_k (b_i-a_i+c\delta_k) \\
+			&= \left(\prod_{m \neq i} (b_m-a_m)\right) (b_i-a_i+c\delta_k)
+		\end{align*}
+		By upper semicontinuity, $\mathcal L(I)=\lim_{k \to \infty} \mathcal L(I_k)=\mathcal L(F)$
+	\end{subproof}
+
+	Now let $I^+=\{x : x_m \in (a_m,b_m] \;\forall m \neq i,\; x_i \in [a_i+cx_j,b_i+cx_j]\}$.
+
+	\begin{claim}
+		$T_3F \subseteq I \subseteq I^+$
+	\end{claim}
+	\begin{subproof}
+		Let $x \in T_3F$ and $k \geq 1$. There is some $l$ such that $x_j \in (a_j+(l-1)\delta_k,a_j+l\delta_k]$. So $a_i+cx_j>a_i+ca_j+c(l-1)\delta_k$ and $b_i+cx_j \leq b_i+ca_j+cl\delta_k$, which means $x \in I_{k,l} \subseteq I_k$. As this holds for every $k$, $x \in I$.
+
+		Now let $x \in I$. For every $k \geq 1$, $x \in I_{k,l}$ for some $l$, and so $|x_j-(a_j+l\delta_k)| \leq \delta_k$. Hence
+		\[ x_i>a_i+ca_j+c(l-1)\delta_k \geq a_i+cx_j-c\delta_k \quad\text{and}\quad x_i \leq b_i+ca_j+cl\delta_k \leq b_i+cx_j+c\delta_k \]
+		Taking $k \to \infty$, $x_i \in [a_i+cx_j,b_i+cx_j]$ and so $x \in I^+$
+	\end{subproof}
+
+	\begin{claim}
+		$\mathcal L(I^+ \setminus T_3F)=0$
+	\end{claim}
+	\begin{subproof}
+		If $x \in I^+ \setminus T_3F$, then $x_i=a_i+cx_j$. So for every $k \geq 1$, $I^+ \setminus T_3F$ is contained in the union over $1 \leq l \leq 2^k$ of the boxes
+		\[ J_{k,l}=\left\{x : \begin{aligned} & x_m \in (a_m,b_m] \;\forall m \neq i,j \\ & x_j \in (a_j+(l-1)\delta_k,\,a_j+l\delta_k] \\ & x_i \in (a_i+ca_j+c(l-1)\delta_k,\,a_i+ca_j+cl\delta_k] \end{aligned}\right\} \]
+		and $\sum_{l=1}^{2^k} \mathcal L(J_{k,l})=\left(\prod_{m \neq i} (b_m-a_m)\right) c\delta_k \to 0$ as $k \to \infty$
+	\end{subproof}
+
+	So $\mathcal L(I \setminus T_3F) \leq \mathcal L(I^+ \setminus T_3F)=0$, and $\mathcal L(T_3F)=\mathcal L(I)=\mathcal L(F)=|\det T_3|\,\mathcal L(F)$
+\end{proof}
+
+\begin{proof}[Another proof of \Cref{thm:lebesgue_linear}]
+	Let $A \in \mathcal B(\RR^n)$. As before, we may assume that $T$ is elementary, since every invertible linear transformation is a composition of elementary ones. Let $\mathcal F \in \mathcal U(A)$ be a cover of $A$ by countably many boxes. Then $TA \subseteq \cup_{F \in \mathcal F} TF$, and by $\sigma$-subadditivity and \Cref{lem:images_swap_scale,lem:images_of_boxes},
+	\[ \mathcal L(TA) \leq \sum_{F \in \mathcal F} \mathcal L(TF)=|\det T| \sum_{F \in \mathcal F} \mathcal L(F) \]
+	Taking the infimum over $\mathcal F \in \mathcal U(A)$, $\mathcal L(TA) \leq |\det T|\,\mathcal L(A)$. But $T^{-1}$ is also elementary, so $\mathcal L(A)=\mathcal L(T^{-1}(TA)) \leq |\det T|^{-1} \mathcal L(TA)$. Together, $\mathcal L(TA)=|\det T|\,\mathcal L(A)$
+\end{proof}
