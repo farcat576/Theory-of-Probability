@@ -1,0 +1,92 @@
+\chapter{Problem Set 0 (July 31)}
+\label{ch:sets}
+
+\begin{problem}
+	 Define the symmetric difference between two sets as $A \Delta B \triangleq(A \backslash B) \cup(B \backslash A)$. Show that:
+	 \begin{enumerate}[a)]
+		\item $A \Delta B=(A \cup B) \backslash(A \cap B)$.
+		\item $A \backslash(A \Delta B)=A \cap B$.
+	\end{enumerate}
+	\begin{hint}
+		Rewrite every difference as $X \backslash Y=X \cap Y^C$ and use De Morgan's laws.
+	\end{hint}
+	\begin{solzero}
+		For a), $(A \cup B) \cap (A \cap B)^C=(A \cup B) \cap (A^C \cup B^C)=(A \cap B^C) \cup (B \cap A^C)=A \Delta B$.
+		For b), $x \in A \backslash (A \Delta B)$ iff $x \in A$ and $x \notin A \backslash B$ (as $x \in A$ already rules out $x \in B \backslash A$), i.e. iff $x \in A$ and $x \in B$.
+	\end{solzero}
+\end{problem}
+
+\begin{problem}
+	If $A \subseteq B$ and $C \subseteq D$, then prove that $(A \cap C) \cup(B \cap D)=B \cap D$.
+	\begin{solzero}
+		If $x \in A \cap C$, then $x \in B$ and $x \in D$. So $A \cap C \subseteq B \cap D$, and hence $(A \cap C) \cup (B \cap D)=B \cap D$.
+	\end{solzero}
+\end{problem}
+
+\begin{problem}
+	Let $I$ be any set, and consider the collection of sets $\left\{A_{i}: i \in I\right\}$. Show that for any other set $B, B \cap\left(\cap_{i \in I} A_{i}\right)=\cap_{i \in I}\left(B \cap A_{i}\right)$. Hence prove $B \backslash \cup_{i \in I} A_{i}=\cap_{i \in I}\left(B \backslash A_{i}\right)$.
+	\begin{solzero}
+		We assume $I \neq \phi$. For the first part, $x \in B \cap (\cap_{i \in I} A_i)$ iff $x \in B$ and $x \in A_i$ $\forall i \in I$, iff $x \in B \cap A_i$ $\forall i \in I$, iff $x \in \cap_{i \in I} (B \cap A_i)$.
+
+		Hence, using De Morgan's laws and applying the first part to the sets $A_i^C$,
+		\[ B \backslash \cup_{i \in I} A_i=B \cap \left(\cap_{i \in I} A_i^C\right)=\cap_{i \in I} \left(B \cap A_i^C\right)=\cap_{i \in I} (B \backslash A_i) \]
+	\end{solzero}
+\end{problem}
+
+\begin{problem}
+	Prove the following:
+	\begin{enumerate}[a)]
+	\item $\cap_{n=1}^{\infty}\left(-\frac{1}{n}, \frac{1}{n}\right)=\{0\}$.
+	\item $\cap_{n=1}^{\infty}\left[1-\frac{1}{n}, \infty\right)=[1, \infty)$.
+	\end{enumerate}
+	\begin{solzero}
+		\begin{enumerate}[a)]
+			\item $0 \in (-\frac1n,\frac1n)$ $\forall n \in \NN$. If $x \neq 0$, choose $n \geq \frac{1}{|x|}$. Then $|x| \geq \frac1n$ and so $x \notin (-\frac1n,\frac1n)$.
+			\item If $x \geq 1$, then $x \geq 1-\frac1n$ $\forall n \in \NN$. If $x<1$, choose $n>\frac{1}{1-x}$. Then $x<1-\frac1n$ and so $x \notin [1-\frac1n,\infty)$.
+		\end{enumerate}
+	\end{solzero}
+\end{problem}
+
+\begin{problem}
+	Consider the function $f: X \rightarrow Y$, and let $A \subseteq X$ and $B \subseteq Y$. Define the generalised inverse of $f$ by $f^{-1}(B)=\{x \in$ $X: f(x) \in B\}$. Also, define $f(A)=\{y \in Y: \exists x \in A$ such that $f(x)=y\}$.
+	\begin{enumerate}[a)]
+	\item Show that $f^{-1}\left(B_{1} \cup B_{2}\right)=f^{-1}\left(B_{1}\right) \cup f^{-1}\left(B_{2}\right), \forall B_{1}, B_{2} \subseteq Y$.
+	\item Show that $f^{-1}\left(B_{1} \cap B_{2}\right)=f^{-1}\left(B_{1}\right) \cap f^{-1}\left(B_{2}\right), \forall B_{1}, B_{2} \subseteq Y$.
+	\item Show that $A \subseteq f^{-1}(f(A))$. Give an example to show that the inclusion can be strict.
+	\item Show that $f\left(f^{-1}(B)\right) \subseteq B$. Show that equality holds if $f$ is surjective.
+	\end{enumerate}
+	\begin{solzero}
+		\begin{enumerate}[a)]
+			\item $x \in f^{-1}(B_1 \cup B_2)$ iff $f(x) \in B_1$ or $f(x) \in B_2$, iff $x \in f^{-1}(B_1) \cup f^{-1}(B_2)$.
+			\item The same argument works with ``and'' instead of ``or''.
+			\item If $x \in A$, then $f(x) \in f(A)$, which means $x \in f^{-1}(f(A))$. The inclusion is strict for $f : \RR \to \RR$, $f(x)=x^2$ and $A=[0,1]$, as $f^{-1}(f(A))=f^{-1}([0,1])=[-1,1]$.
+			\item If $y \in f(f^{-1}(B))$, then $y=f(x)$ for some $x \in f^{-1}(B)$, and so $y=f(x) \in B$. If $f$ is surjective and $y \in B$, then $y=f(x)$ for some $x \in X$. As $f(x) \in B$, we have $x \in f^{-1}(B)$ and so $y \in f(f^{-1}(B))$.
+		\end{enumerate}
+	\end{solzero}
+\end{problem}
+
+\begin{problem}
+	Consider a function $f: \mathbb{R}^{n} \rightarrow \mathbb{R}^{n}$. Let $A_{i} \subseteq \mathbb{R}, 1 \leq i \leq n$.
+	\begin{enumerate}[a)]
+	\item Show that
+	\[ f\left(\times_{i=1}^{n} A_{i}\right) \subseteq f\left(A_{1} \times \mathbb{R} \times \ldots \times \mathbb{R}\right) \cap f\left(\mathbb{R} \times A_{2} \times \ldots \times \mathbb{R}\right) \cap \ldots \cap f\left(\mathbb{R} \times \mathbb{R} \times \ldots \times A_{n}\right). \]
+	\item Provide an example to show that the inclusion can be strict.
+	\end{enumerate}
+	\begin{solzero}
+		\begin{enumerate}[a)]
+			\item The set $\times_{i=1}^n A_i$ is contained in each of $A_1 \times \RR \times \ldots \times \RR$, $\ldots$, $\RR \times \RR \times \ldots \times A_n$. If $A \subseteq B$, then $f(A) \subseteq f(B)$. So $f(\times_{i=1}^n A_i)$ is contained in the image of each of them, and hence in the intersection of the images.
+			\item Let $n=2$, $f(x,y)=(x+y,0)$ and $A_1=A_2=\{0\}$. Then $f(A_1 \times \RR)=f(\RR \times A_2)=\RR \times \{0\}$, but $f(A_1 \times A_2)=\{(0,0)\}$.
+		\end{enumerate}
+	\end{solzero}
+\end{problem}
+
+\begin{problem}[Final boss: Bradley, if you happen to be a Fullmetal Alchemist fan]
+	Define the set $T_{n} \triangleq \cup_{i=0}^{n-1}\left[\frac{i}{n}, \frac{i+1}{n}\right] \times\left[0,1-\frac{i}{n}\right]$. Show that \[ \cap_{n \in \mathbb{N}} T_{n}=\left\{(x, y) \in \mathbb{R}^{2}: x+y \leq 1, x \geq 0, y \geq 0\right\}. \]
+	\begin{solzero}
+		Let $T$ be the set on the right hand side.
+
+		Let $(x,y) \in T$ and $n \in \NN$. As $x \in [0,1]$, there is $0 \leq i \leq n-1$ such that $x \in [\frac in,\frac{i+1}{n}]$. Then $0 \leq y \leq 1-x \leq 1-\frac in$, and so $(x,y) \in T_n$. Hence $T \subseteq \cap_{n \in \NN} T_n$.
+
+		Conversely, let $(x,y) \in \cap_{n \in \NN} T_n$. Then $x,y \geq 0$. For every $n \in \NN$ there is some $i$ such that $x \leq \frac{i+1}{n}$ and $y \leq 1-\frac in$, and so $x+y \leq 1+\frac1n$. Taking $n \to \infty$, $x+y \leq 1$ and so $(x,y) \in T$.
+	\end{solzero}
+\end{problem}

@@ -1,5 +1,5 @@
 \documentclass[11pt,twoside=semi,openright,numbers=noenddot,titlepage=false]{scrbook}
-\newcommand{\napkinversion}{v1.0.\hbox{\the\year\twodigits\month\twodigits\day}}
+\newcommand{\napkinversion}{v1.5}
 
 \input{tex/preamble}
 \input{tex/macros}
@@ -29,9 +29,6 @@
 \include{tex/frontmatter/title-embellishments}
 \include{tex/frontmatter/preface}
 
-\setcounter{chapter}{-1} % avoid sales pitch collision
-\include{tex/frontmatter/advice}
-
 % I DON'T want to reset the page number for mainmatter,
 % so save it to restore later
 \cleardoublepage
@@ -42,33 +39,46 @@
 
 \tableofcontents
 
-\Opensolutionfile{tex/backmatter/all-hints}
-\Opensolutionfile{tex/backmatter/all-solns}
+\Opensolutionfile{tex/part-5-appendix/solutions-set-0}
+\Opensolutionfile{tex/part-5-appendix/solutions-set-1}
 
 \part{Starting Out}
 \label{part:startout}
 \parttoc
-\setcounter{chapter}{-1} % sales pitch should be chapter 0
-\include{tex/frontmatter/salespitch}
-\include{tex/set systems/sets}
-\include{tex/set systems/set systems}
+\setcounter{chapter}{-1} % the introduction should be chapter 0
+\include{tex/part-1-starting-out/ch00-why-theorize-probability}
+\include{tex/part-1-starting-out/ch01-problem-set-0}
+\include{tex/part-1-starting-out/ch02-set-systems}
 
-\part{Measure Theory}
+\part{Basic Measure Theory}
 \label{part:measure}
 \parttoc
+\include{tex/part-2-basic-measure-theory/ch03-contents-and-measures}
+\include{tex/part-2-basic-measure-theory/ch04-caratheodory-extension}
+
+\part{Lebesgue Measure and Cantor Set}
+\label{part:lebesgue}
+\parttoc
+\include{tex/part-3-lebesgue-measure-and-cantor-set/ch05-lebesgue-measure}
+\include{tex/part-3-lebesgue-measure-and-cantor-set/ch06-cantor-set}
+\include{tex/part-3-lebesgue-measure-and-cantor-set/ch07-lebesgue-stieltjes}
+\include{tex/part-3-lebesgue-measure-and-cantor-set/ch08-approximation-and-regularity}
+
+\part{Basic Probability Theory}
+\label{part:probability}
+\parttoc
+\include{tex/part-4-basic-probability-theory/ch09-random-variables}
+\include{tex/part-4-basic-probability-theory/ch10-problem-set-1}
 
 \part{Appendix}
 \parttoc
 \appendix
 % \automark{chapter} % change to chapter in appendix
 
-\Closesolutionfile{tex/backmatter/all-hints}
-\Closesolutionfile{tex/backmatter/all-solns}
-\include{tex/backmatter/references}
-\include{tex/backmatter/hintsol}
-
-\include{tex/backmatter/notation}
-\include{tex/backmatter/sets-functions}
+\Closesolutionfile{tex/part-5-appendix/solutions-set-0}
+\Closesolutionfile{tex/part-5-appendix/solutions-set-1}
+\include{tex/part-5-appendix/appA-solutions-set-0}
+\include{tex/part-5-appendix/appB-solutions-set-1}
 
 \backmatter
 

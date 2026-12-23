@@ -1,0 +1,22 @@
+%\chapter*{Graph of Chapter Dependencies}
+%\addcontentsline{toc}{chapter}{Graph of Chapter Dependencies}
+
+\bgroup
+\renewcommand{\href}[1]{} % temp disable links
+\hypersetup{linkcolor=black} % temporarily make internal refs black, so part labels are not all maroon
+\renewcommand{\solidwidth}{0.7pt}
+\renewcommand{\boldwidth}{1.5pt}
+
+\setcounter{diagheight}{50}
+\begin{chart}
+\reqhalfcourse 33,45:{Ch \ref*{ch:sets}-\ref*{ch:set systems}}{\hyperref[part:startout]{Set Systems}}{\qquad Jul 31 -- Aug 21}
+\halfcourse 33,31:{Ch \ref*{ch:measure_space}-\ref*{ch:extension}}{\hyperref[part:measure]{Basic Measure Theory}}{Aug 21 -- Sep 9}
+\halfcourse 15,15:{Ch \ref*{ch:lebesgue}-\ref*{ch:regularity}}{\hyperref[part:lebesgue]{Lebesgue Measure and Cantor Set}}{Sep 9 -- Sep 30}
+\halfcourse 53,15:{Ch \ref*{ch:random_variables}-\ref*{ch:problem_set_1}}{\hyperref[part:probability]{Basic Probability Theory}}{Sep 30 -- Oct 4}
+
+\prereqc 33,45,33,31;0:    % Sets -> Measures
+\prereqc 33,31,15,15;0:    % Measures -> Lebesgue/Cantor
+\prereqc 33,31,53,15;0:    % Measures -> Probability
+\coreqc  15,15,53,15;0:    % Lebesgue/Cantor -> Probability
+\end{chart}
+\egroup

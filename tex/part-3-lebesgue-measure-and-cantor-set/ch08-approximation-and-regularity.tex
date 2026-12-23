@@ -1,0 +1,258 @@
+\chapter{Approximation and Regularity}
+\label{ch:regularity}
+
+\section{Lecture 11 (September 20): The approximation theorem}
+
+We return to the setting of the Carath\'eodory Extension Theorem (\Cref{thm:caratheodory}), and see how well sets in $\sigma(\mathcal A)$ can be approximated by sets in $\mathcal A$. We also write $\mu$ for the extension, so $\mu=\mu^*$ on $\sigma(\mathcal A)$.
+
+\begin{theorem}[Approximation Theorem]
+	\label{thm:approximation}
+	Let $\mathcal A \subseteq 2^\Omega$ be a semiring and let $\mu : \sigma(\mathcal A) \to [0,\infty]$ be a measure which is $\sigma$-finite on $\mathcal A$.
+	\begin{enumerate}[i)]
+		\item Given any $\eps>0$ and any $A \in \sigma(\mathcal A)$, $\exists A_n \in \mathcal A$, $n \geq 1$, such that the $A_n$ are disjoint, $A \subseteq \cup_{n \geq 1} A_n$ and $\mu\left(\left(\cup_{n \geq 1} A_n\right) \setminus A\right) \leq \eps$
+		\item Let $\eps>0$ and $A \in \sigma(\mathcal A)$ be such that $\mu(A)<\infty$. Then $\exists n \in \NN$ and mutually disjoint $A_1,\ldots,A_n \in \mathcal A$ such that $\mu\left(A \Delta \left(\cup_{k=1}^n A_k\right)\right) \leq \eps$
+		\item Let $A \in \mathcal M(\mu^*)$. Then $\exists A^+,A^- \in \sigma(\mathcal A)$ such that $A^- \subseteq A \subseteq A^+$ and $\mu(A^+ \setminus A^-)=0$
+	\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+	\begin{enumerate}[i)]
+		\item Since $\mu$ is $\sigma$-finite, $\exists E_n \in \mathcal A$ such that $\cup_{n \geq 1} E_n=\Omega$ and $\mu(E_n)<\infty$. Now $A \cap E_n \in \sigma(\mathcal A)$ and so $\mu(A \cap E_n)=\mu^*(A \cap E_n)$. Hence $\exists B_{n,m} \in \mathcal A$, $m \geq 1$, such that $\cup_{m \geq 1} B_{n,m} \supseteq A \cap E_n$ and $\mu(A \cap E_n) \geq \sum_{m \geq 1} \mu(B_{n,m})-\eps 2^{-n}$. \\
+		Taking the union over $n$, $A=\cup_{n \geq 1} (A \cap E_n) \subseteq \cup_{n \geq 1} \cup_{m \geq 1} B_{n,m}$, and
+		\begin{align*}
+			\mu\left(\left(\bigcup_{n \geq 1} \bigcup_{m \geq 1} B_{n,m}\right) \setminus A\right) &\leq \mu\left(\bigcup_{n \geq 1} \left(\left(\bigcup_{m \geq 1} B_{n,m}\right) \setminus (A \cap E_n)\right)\right) \\
+			&\leq \sum_{n \geq 1} \mu\left(\left(\bigcup_{m \geq 1} B_{n,m}\right) \setminus (A \cap E_n)\right) \\
+			&= \sum_{n \geq 1} \left[\mu\left(\bigcup_{m \geq 1} B_{n,m}\right)-\mu(A \cap E_n)\right] \\
+			&\leq \sum_{n \geq 1} \left[\sum_{m \geq 1} \mu(B_{n,m})-\mu(A \cap E_n)\right] \leq \sum_{n \geq 1} \eps 2^{-n}=\eps
+		\end{align*}
+		It remains to make the sets disjoint. Re-indexing using a bijection between $\NN \times \NN$ and $\NN$, we have $\cup_{n \geq 1} \cup_{m \geq 1} B_{n,m}=\cup_{n \geq 1} C_n$ with $C_n \in \mathcal A$. Let $D_n=C_n \setminus \cup_{k=1}^{n-1} C_k$, so that $\cup_{n \geq 1} D_n=\cup_{n \geq 1} C_n$ and the $D_n$ are disjoint. By \Cref{lem:semiring_difference}, there are disjoint $D_{n,i} \in \mathcal A$, $1 \leq i \leq m_n$, such that $D_n=\cup_{i=1}^{m_n} D_{n,i}$. So $\cup_{n \geq 1} D_n=\cup_{n \geq 1} \cup_{i=1}^{m_n} D_{n,i}$, where the union is disjoint. Re-indexing once more, we get disjoint $A_n \in \mathcal A$, $n \geq 1$, with the same union.
+		\item As $\mu(A)=\mu^*(A)<\infty$, $\exists B_n \in \mathcal A$, $n \geq 1$, such that $\cup_{n \geq 1} B_n \supseteq A$ and $\mu(A) \geq \sum_{n \geq 1} \mu(B_n)-\frac\eps2$. By the disjointification in i), which does not increase $\sum_{n \geq 1} \mu(B_n)$, we may assume that the $B_n$ are disjoint. Moreover $\sum_{n \geq 1} \mu(B_n)<\infty$, and so $\exists n_0$ such that $\sum_{n=n_0+1}^\infty \mu(B_n)<\frac\eps2$.
+
+		For arbitrary sets $C,D,E$, we have
+		\begin{align*}
+			C \Delta D &= (C \setminus D) \cup (D \setminus C) \\
+			&\subseteq (C \setminus D) \cup (D \setminus (C \cup E)) \cup E \\
+			&\subseteq ((C \cup E) \setminus D) \cup (D \setminus (C \cup E)) \cup E=((C \cup E) \Delta D) \cup E
+		\end{align*}
+		Put $C=\cup_{n=1}^{n_0} B_n$, $D=A$ and $E=\cup_{n=n_0+1}^\infty B_n$. Then
+		\begin{align*}
+			\mu\left(\left(\bigcup_{n=1}^{n_0} B_n\right) \Delta A\right) &\leq \mu\left(\left(\bigcup_{n \geq 1} B_n\right) \Delta A\right)+\mu\left(\bigcup_{n=n_0+1}^\infty B_n\right) \\
+			&\leq \mu\left(\bigcup_{n \geq 1} B_n\right)-\mu(A)+\sum_{n=n_0+1}^\infty \mu(B_n)<\frac\eps2+\frac\eps2=\eps
+		\end{align*}
+		where the second inequality uses $\cup_{n \geq 1} B_n \supseteq A$.
+		\item Again let $E_n \in \mathcal A$ be such that $\cup_{n \geq 1} E_n=\Omega$ and $\mu(E_n)<\infty$. For $n,m \geq 1$, $\exists B_{n,m,l} \in \mathcal A$, $l \geq 1$, such that $\cup_{l \geq 1} B_{n,m,l} \supseteq A \cap E_n$ and $\mu^*(A \cap E_n) \geq \sum_{l \geq 1} \mu(B_{n,m,l})-\frac{2^{-n}}{m}$. \\
+		Define $A_{n,m}=\cup_{l \geq 1} B_{n,m,l} \in \sigma(\mathcal A)$. By $\sigma$-subadditivity, $\mu(A_{n,m}) \leq \sum_{l \geq 1} \mu(B_{n,m,l})$ and so $\mu^*(A \cap E_n) \geq \mu(A_{n,m})-\frac{2^{-n}}{m}$. \\
+		Define $A_m=\cup_{n \geq 1} A_{n,m} \in \sigma(\mathcal A)$. Then $A \subseteq A_m$ and
+		\begin{align*}
+			\mu^*(A_m \setminus A) &\leq \mu^*\left(\bigcup_{n \geq 1} (A_{n,m} \setminus (A \cap E_n))\right) \leq \sum_{n \geq 1} \mu^*(A_{n,m} \setminus (A \cap E_n)) \\
+			&= \sum_{n \geq 1} \left[\mu^*(A_{n,m})-\mu^*(A \cap E_n)\right] \leq \sum_{n \geq 1} \frac{2^{-n}}{m}=\frac1m
+		\end{align*}
+		where the equality uses that $\mu^*$ is a measure on $\mathcal M(\mu^*)$ and $A \cap E_n \subseteq A_{n,m}$. \\
+		Define $A^+=\cap_{m \geq 1} A_m \in \sigma(\mathcal A)$. Then $A \subseteq A^+$, and $\mu^*(A^+ \setminus A) \leq \mu^*(A_m \setminus A) \leq \frac1m$ $\forall m \geq 1$, so $\mu^*(A^+ \setminus A)=0$.
+
+		Repeat the argument for $A^C$ to get $A^-$: let $A^-=((A^C)^+)^C \in \sigma(\mathcal A)$. Then $A^- \subseteq A$ and $A \setminus A^-=(A^C)^+ \setminus A^C$, so $\mu^*(A \setminus A^-)=0$. Finally, $\mu(A^+ \setminus A^-)=\mu^*(A^+ \setminus A)+\mu^*(A \setminus A^-)=0$
+	\end{enumerate}
+\end{proof}
+
+\section{Tutorial: Properties of the Lebesgue measure}
+
+In this section, $\mathcal A$ is again the collection of half-open boxes in $\RR^n$ and $\mathcal A_\QQ$ is the collection of those with rational endpoints, as in \Cref{ch:lebesgue}.
+
+\begin{lemma}
+	\label{lem:lebesgue_intervals}
+	Let $\mathcal L$ be the Lebesgue measure on $(\RR,\mathcal B(\RR))$ and let $a<b$. Then:
+	\begin{enumerate}[i)]
+		\item $\mathcal L(\{a\})=0$
+		\item $\mathcal L((a,b])=\mathcal L((a,b))=\mathcal L([a,b])=\mathcal L([a,b))=b-a$
+		\item $\mathcal L(\QQ)=0$
+	\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+	\begin{enumerate}[i)]
+		\item $\forall n \in \NN$, $\{a\} \subseteq (a-\frac1n,a+\frac1n]$ and so $\mathcal L(\{a\}) \leq \frac2n$
+		\item By i),
+		\begin{align*}
+			\mathcal L((a,b]) &= \mathcal L((a,b))+\mathcal L(\{b\})=\mathcal L((a,b)) \\
+			\mathcal L([a,b]) &= \mathcal L((a,b])+\mathcal L(\{a\})=\mathcal L((a,b]) \\
+			\mathcal L([a,b)) &= \mathcal L((a,b))+\mathcal L(\{a\})=\mathcal L((a,b))
+		\end{align*}
+		\item $\QQ$ is countable and so $\mathcal L(\QQ)=\sum_{q \in \QQ} \mathcal L(\{q\})=0$
+	\end{enumerate}
+\end{proof}
+
+\begin{theorem}
+	\label{thm:borel_bijection}
+	Let $f : \RR^n \to \RR^n$ be a continuous bijective map. Then $A \in \mathcal B(\RR^n) \implies f(A) \in \mathcal B(\RR^n)$
+\end{theorem}
+
+\begin{proof}
+	Let $\mathcal C_f=\{A \in \mathcal B(\RR^n) \mid f(A) \in \mathcal B(\RR^n)\} \subseteq \mathcal B(\RR^n)$. Let $\mathcal K$ be the set of all compact subsets of $\RR^n$. As $f$ is continuous, it maps compact sets to compact sets, so $\mathcal K \subseteq \mathcal C_f$. By \Cref{lem:borel_closed_compact},
+	\[ \mathcal B(\RR^n)=\sigma(\mathcal K) \subseteq \sigma(\mathcal C_f) \subseteq \mathcal B(\RR^n) \implies \sigma(\mathcal C_f)=\mathcal B(\RR^n) \]
+	So we are done if $\mathcal C_f$ is a $\sigma$-algebra, since then $\mathcal C_f=\sigma(\mathcal C_f)=\mathcal B(\RR^n)$.
+	\begin{enumerate}[i)]
+		\item $f(\RR^n)=\RR^n$, so $\RR^n \in \mathcal C_f$
+		\item Let $A \in \mathcal C_f$. As $f$ is bijective, $f(A) \cap f(A^C)=\phi$ and $f(A) \cup f(A^C)=\RR^n$. So $f(A^C)=(f(A))^C \in \mathcal B(\RR^n) \implies A^C \in \mathcal C_f$
+		\item Let $A_n \in \mathcal C_f$, $n \geq 1$. Then $\cup_{n \geq 1} A_n \in \mathcal B(\RR^n)$ and $f(\cup_{n \geq 1} A_n)=\cup_{n \geq 1} f(A_n) \in \mathcal B(\RR^n)$. The equality holds as
+		\begin{align*}
+			y \in f\left(\bigcup_{n \geq 1} A_n\right) &\iff \exists n_0 \text{ and } x \in A_{n_0} \text{ such that } y=f(x) \\
+			&\iff \exists n_0 \text{ such that } y \in f(A_{n_0}) \iff y \in \bigcup_{n \geq 1} f(A_n) \qedhere
+		\end{align*}
+	\end{enumerate}
+\end{proof}
+
+\begin{theorem}[Translation invariance]
+	\label{thm:translation_invariance}
+	Let $A \in \mathcal B(\RR^n)$ and $x \in \RR^n$. Then $A+x \in \mathcal B(\RR^n)$ and $\mathcal L(A+x)=\mathcal L(A)$
+\end{theorem}
+
+\begin{proof}
+	The map $f : \RR^n \to \RR^n$, $f(y)=y+x$, is continuous and bijective. So $A+x=f(A) \in \mathcal B(\RR^n)$.
+
+	Since $\mathcal L(A)=\mathcal L^*(A)$ and $\mathcal L(A+x)=\mathcal L^*(A+x)$, it is enough to show that $\mathcal L^*(A+x)=\mathcal L^*(A)$. For $\mathcal F \in \mathcal U(A)$, define $\mathcal F+x=\{F+x \mid F \in \mathcal F\}$. Then $\mathcal F \in \mathcal U(A) \iff \mathcal F+x \in \mathcal U(A+x)$, and $\mathcal L(F+x)=\mathcal L(F)$ if $F \in \mathcal A$ is a box. So
+	\begin{align*}
+		\mathcal L^*(A)=\inf_{\mathcal F \in \mathcal U(A)} \sum_{F \in \mathcal F} \mathcal L(F) &= \inf_{\mathcal F \in \mathcal U(A)} \sum_{F \in \mathcal F} \mathcal L(F+x) \\
+		&= \inf_{\mathcal F \in \mathcal U(A+x)} \sum_{F \in \mathcal F} \mathcal L(F)=\mathcal L^*(A+x) \qedhere
+	\end{align*}
+\end{proof}
+
+In fact, up to scaling, $\mathcal L$ is the only measure with this property. We will use this to see how $\mathcal L$ changes under linear maps.
+
+\begin{lemma}
+	\label{lem:translation_invariant_unique}
+	Let $\nu$ be a measure on $(\RR^n,\mathcal B(\RR^n))$ such that $\nu(A+x)=\nu(A)$ $\forall A \in \mathcal B(\RR^n),x \in \RR^n$ and $c \coloneqq \nu((0,1]^n)<\infty$. Then $\nu=c\,\mathcal L$
+\end{lemma}
+
+\begin{proof}[Proof (not in the lecture notes)]
+	Let $q \in \NN$. $(0,1]^n$ is a disjoint union of $q^n$ translates of $(0,\frac1q]^n$, and so $\nu((0,\frac1q]^n)=\frac{c}{q^n}$. Any box in $\mathcal A_\QQ$ with common denominator $q$ is a finite disjoint union of translates of $(0,\frac1q]^n$, so counting them gives $\nu=c\,\mathcal L$ on $\mathcal A_\QQ$. Now $\mathcal A_\QQ$ is a $\pi$-system with $\sigma(\mathcal A_\QQ)=\mathcal B(\RR^n)$, and $(-m,m]^n \in \mathcal A_\QQ$ have finite measure and cover $\RR^n$. We are done by \Cref{thm:uniqueness_extension}.
+\end{proof}
+
+\begin{theorem}[Linear transformations]
+	\label{thm:lebesgue_linear}
+	Let $T : \RR^n \to \RR^n$ be an invertible linear transformation. Then for every $A \in \mathcal B(\RR^n)$:
+	\begin{enumerate}[i)]
+		\item $TA \in \mathcal B(\RR^n)$
+		\item $\mathcal L(TA)=|\det T|\,\mathcal L(A)$
+	\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+	\begin{enumerate}[i)]
+		\item $T$ is continuous and bijective, so this follows from \Cref{thm:borel_bijection}
+		\item Since $T$ is a finite dimensional linear transformation, $T$ is essentially an $n \times n$ matrix with $T_{ij}=e_i^\top T e_j$, where $e_i$ is the indicator vector at the $i$th position. Since $T$ is invertible, its reduced row echelon form is $I$. So $\exists B_1,\ldots,B_k \in \RR^{n \times n}$ such that $T=B_1 B_2 \cdots B_k$, where each $B_l$ is one of the following 3 types of linear transformations:
+		\begin{align*}
+			T_1(x_1,\ldots,x_i,\ldots,x_n) &= (x_1,\ldots,cx_i,\ldots,x_n) \text{ for some } c \neq 0 \\
+			T_2(x_1,\ldots,x_i,\ldots,x_j,\ldots,x_n) &= (x_1,\ldots,x_j,\ldots,x_i,\ldots,x_n) \\
+			T_3(x_1,\ldots,x_i,\ldots,x_j,\ldots,x_n) &= (x_1,\ldots,x_i+x_j,\ldots,x_j,\ldots,x_n)
+		\end{align*}
+		with $\det(T_1)=c$, $\det(T_2)=-1$ and $\det(T_3)=1$. If ii) holds for these 3 types, then
+		\[ \mathcal L(TA)=\mathcal L(B_1 \cdots B_k A)=\left(\prod_{l=1}^k |\det(B_l)|\right) \mathcal L(A)=|\det(T)|\,\mathcal L(A) \]
+
+		So let $S$ be one of $T_1,T_2,T_3$ and define $\nu(A)=\mathcal L(SA)$ for $A \in \mathcal B(\RR^n)$. This is a measure as $S$ is bijective, and it is translation invariant as $S(A+x)=SA+Sx$. By \Cref{lem:translation_invariant_unique}, it is enough to check that $\mathcal L(S(0,1]^n)=|\det S|$.
+		\begin{itemize}
+			\item $T_1(0,1]^n$ is a box whose $i$th side is $(0,c]$ or $[c,0)$ and whose other sides are $(0,1]$. Hyperplanes of the form $\{x_i=a\}$ have measure zero (as in \Cref{lem:lebesgue_intervals}), so its measure is $|c|$.
+			\item $T_2(0,1]^n=(0,1]^n$, which has measure $1$.
+			\item $T_3(0,1]^n=\{x : x_j \in (0,1],\; x_i \in (x_j,x_j+1],\; x_l \in (0,1] \text{ for } l \neq i,j\}$. Cut it into the parts with $x_i \leq 1$ and $x_i>1$. Translating the second part by $-e_i$ gives the points with $x_i \in (0,x_j]$, while the first part has $x_i \in (x_j,1]$. Together, they form $(0,1]^n$ and are disjoint, so the measure is $1$.
+		\end{itemize}
+	\end{enumerate}
+\end{proof}
+
+\begin{remark}
+	In the lecture, ii) was argued through covers: $\mathcal F \in \mathcal U(A) \iff T\mathcal F \in \mathcal U(TA)$, assuming $\mathcal L(T_iF)=|\det(T_i)|\,\mathcal L(F)$ for boxes $F$. The catch is that $T_3F$ is not a box, so $T\mathcal F$ is not a cover by sets in $\mathcal A$. The argument via \Cref{lem:translation_invariant_unique} avoids this.
+\end{remark}
+
+\section{Lecture 12 (September 25): Regularity}
+
+\subsection{Approximating $\mu^*$-measurable sets}
+
+\begin{corollary}
+	\label{cor:approximation_measurable}
+	Let $\mathcal A \subseteq 2^\Omega$ be any semiring and let $\mu$ be as in the Approximation Theorem (\Cref{thm:approximation}). Then i) and ii) of the Approximation Theorem hold for every $A \in \mathcal M(\mu^*)$, with $\mu^*$ in place of $\mu$
+\end{corollary}
+
+\begin{proof}
+	Let $A^- \subseteq A \subseteq A^+$ be as in iii) of the Approximation Theorem.
+	\begin{enumerate}[i)]
+		\item As $A^+ \in \sigma(\mathcal A)$, there exist disjoint $A_n \in \mathcal A$, $n \geq 1$, such that $A \subseteq A^+ \subseteq \cup_{n \geq 1} A_n$ and $\mu((\cup_{n \geq 1} A_n) \setminus A^+) \leq \eps$. So
+		\[ \mu^*\left(\left(\bigcup_{n \geq 1} A_n\right) \setminus A\right)=\mu\left(\left(\bigcup_{n \geq 1} A_n\right) \setminus A^+\right)+\mu^*(A^+ \setminus A) \leq \eps+0=\eps \]
+		\item Here $\mu(A^-)=\mu^*(A)<\infty$, so there exist disjoint $A_1,\ldots,A_n \in \mathcal A$ such that $\mu((\cup_{k=1}^n A_k) \Delta A^-) \leq \eps$. Let $C \subseteq D$ and let $E$ be another set. Then
+		\begin{align*}
+			D \Delta E=(D \setminus E) \cup (E \setminus D) &= ((D \setminus C) \setminus E) \cup (C \setminus E) \cup (E \setminus D) \\
+			&\subseteq (D \setminus C) \cup (C \setminus E) \cup (E \setminus C)=(C \Delta E) \cup (D \setminus C)
+		\end{align*}
+		Plugging in $C=A^-$, $D=A$ and $E=\cup_{k=1}^n A_k$,
+		\[ \mu^*\left(A \Delta \left(\bigcup_{k=1}^n A_k\right)\right) \leq \mu\left(\left(\bigcup_{k=1}^n A_k\right) \Delta A^-\right)+\mu^*(A \setminus A^-) \leq \eps+0=\eps \qedhere \]
+	\end{enumerate}
+\end{proof}
+
+\subsection{Regularity of the Lebesgue measure}
+
+We apply this to the Lebesgue measure, with $\mathcal A$ the collection of half-open boxes in $\RR^n$.
+
+\begin{theorem}[Outer regularity of $\mathcal L$]
+	\label{thm:outer_regularity}
+	Let $A \in \mathcal L(\RR^n)$. Then for every $\eps>0$, $\exists U \supseteq A$ such that $U$ is open and $\mathcal L(U \setminus A)<\eps$
+\end{theorem}
+
+\begin{proof}
+	By i) of \Cref{cor:approximation_measurable}, there exist disjoint $A_m \in \mathcal A$, $m \geq 1$, such that $A \subseteq \cup_{m \geq 1} A_m$ and $\mathcal L((\cup_{m \geq 1} A_m) \setminus A)<\frac\eps2$. \\
+	Let $A_m=\prod_{i=1}^n (a_{m,i},b_{m,i}]$ and $A_{m,l}=\prod_{i=1}^n (a_{m,i},b_{m,i}+\frac1l)$, where WLOG $A_m \neq \phi$. Then $\cap_{l \geq 1} A_{m,l}=A_m$ and $A_{m,1} \supseteq A_{m,2} \supseteq \cdots$. By upper semicontinuity, $\mathcal L(A_{m,l}) \to \mathcal L(A_m)$ as $l \to \infty$. Therefore, $\exists l^*$ (depending on $m$) such that $\mathcal L(A_{m,l^*})<\mathcal L(A_m)+\eps 2^{-(m+1)}$.
+
+	Define $B_m \coloneqq A_{m,l^*}$, which are open. So $U \coloneqq \cup_{m \geq 1} B_m$ is open and $A \subseteq \cup_{m \geq 1} A_m \subseteq U$. Finally,
+	\begin{align*}
+		\mathcal L(U \setminus A) &= \mathcal L\left(\left(\bigcup_{m \geq 1} B_m\right) \setminus \left(\bigcup_{m \geq 1} A_m\right)\right)+\mathcal L\left(\left(\bigcup_{m \geq 1} A_m\right) \setminus A\right) \\
+		&< \mathcal L\left(\bigcup_{m \geq 1} (B_m \setminus A_m)\right)+\frac\eps2 \\
+		&\leq \sum_{m \geq 1} \mathcal L(B_m \setminus A_m)+\frac\eps2 \leq \sum_{m \geq 1} \eps 2^{-(m+1)}+\frac\eps2=\eps \qedhere
+	\end{align*}
+\end{proof}
+
+\begin{theorem}[Inner regularity of $\mathcal L$]
+	\label{thm:inner_regularity}
+	Let $A \in \mathcal L(\RR^n)$ be such that $\mathcal L(A)<\infty$. Then for every $\eps>0$, there is a compact set $K \subseteq A$ such that $\mathcal L(A \setminus K)<\eps$
+\end{theorem}
+
+\begin{proof}
+	Consider $B_m=A \cap [-m,m]^n$. Then $B_m \uparrow A \implies \mathcal L(B_m) \to \mathcal L(A)$, and so $\exists N$ such that $\mathcal L(B_N)>\mathcal L(A)-\frac\eps2$. Of course, $B_N \subseteq A$.
+
+	By outer regularity, there is an open $U \supseteq B_N^C$ such that $\mathcal L(U \setminus B_N^C)<\frac\eps2$. Let $K=[-N,N]^n \setminus U=[-N,N]^n \cap U^C$, which is closed and bounded, and hence compact. Also, $U^C \subseteq B_N$ and so $K=U^C \subseteq B_N \subseteq A$.
+
+	Now $B_N=(B_N \cap U) \cup (B_N \setminus U)=(U \setminus B_N^C) \cup K$, which is a disjoint union. So
+	\[ \mathcal L(A)-\frac\eps2<\mathcal L(B_N)=\mathcal L(U \setminus B_N^C)+\mathcal L(K)<\frac\eps2+\mathcal L(K) \]
+	and $\mathcal L(A \setminus K)=\mathcal L(A)-\mathcal L(K)<\eps$
+\end{proof}
+
+\section{Lecture 13 (September 30): Steinhaus' lemma}
+
+As an application of regularity, we show that the differences of points in a set of positive measure fill up an interval around $0$.
+
+\begin{theorem}[Steinhaus' lemma]
+	Let $A \in \mathcal L(\RR)$ be such that $\mathcal L(A)>0$. Then $\exists \delta>0$ such that $(-\delta,\delta) \subseteq A-A$, where $A-A \coloneqq \{x-y \mid x,y \in A\}$
+\end{theorem}
+
+\begin{proof}
+	If $B \subseteq A$, then $B-B \subseteq A-A$. So it is enough to prove the statement for some $B \subseteq A$ with $\mathcal L(B)>0$.
+
+	\textbf{Reduction to finite measure:} Consider $A_n=A \cap [-n,n]$. Then $A_n \uparrow A$ and $\mathcal L(A_n) \to \mathcal L(A)$ by lower semicontinuity. As $\mathcal L(A)>0$, $\exists n$ such that $0<\mathcal L(A_n) \leq 2n<\infty$. So we may assume that $\mathcal L(A)<\infty$.
+
+	\textbf{Reduction to compact sets:} By inner regularity, there is a compact set $K \subseteq A$ such that $\mathcal L(K)>\frac{\mathcal L(A)}{2}>0$. So it is enough to prove the result for $K$.
+
+	By outer regularity, there is an open set $U \supseteq K$ such that $\mathcal L(K)>\frac{\mathcal L(U)}{2}$.
+
+	\begin{claim}
+		$\exists \delta>0$ such that $K+y \subseteq U$ for all $y$ with $|y|<\delta$
+	\end{claim}
+	\begin{subproof}
+		For every $x \in K \subseteq U$, $\exists \delta_x>0$ such that $B(x,\delta_x) \subseteq U$ since $U$ is open. Now, $\{B(x,\frac{\delta_x}{2}) \mid x \in K\}$ is an open cover of $K$. By compactness of $K$, $\exists x_1,\ldots,x_k \in K$ such that $K \subseteq \cup_{i=1}^k B(x_i,\frac{\delta_{x_i}}{2})$. Let $\delta=\min_{1 \leq i \leq k} \frac{\delta_{x_i}}{2}$.
+
+		Pick any $y \in \RR$ with $|y|<\delta$ and any $x \in K$. Then $\exists i^* \in [k]$ such that $x \in B(x_{i^*},\frac{\delta_{x_{i^*}}}{2})$, and
+		\[ |x+y-x_{i^*}| \leq |y|+|x-x_{i^*}|<\delta+\frac{\delta_{x_{i^*}}}{2} \leq \frac{\delta_{x_{i^*}}}{2}+\frac{\delta_{x_{i^*}}}{2}=\delta_{x_{i^*}} \]
+		So $x+y \in B(x_{i^*},\delta_{x_{i^*}}) \subseteq U$, and thus $K+y \subseteq U$.
+	\end{subproof}
+
+	If $K \cap (K+y) \neq \phi$, then $\exists x_1,x_2 \in K$ such that $x_1=x_2+y$, which means $y \in K-K$. Thus we are done if $K \cap (K+y) \neq \phi$ for all $y$ with $|y|<\delta$. For such a $y$, $\mathcal L(K+y)=\mathcal L(K)$ and $K \cup (K+y) \subseteq U$. So
+	\begin{align*}
+		\mathcal L(K \cap (K+y)) &= \mathcal L(K)+\mathcal L(K+y)-\mathcal L(K \cup (K+y)) \\
+		&\geq 2\mathcal L(K)-\mathcal L(U)>0
+	\end{align*}
+	which implies $K \cap (K+y) \neq \phi$
+\end{proof}

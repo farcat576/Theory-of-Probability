@@ -1,0 +1,175 @@
+\chapter{Why do we need to theorize probability?}
+\label{ch:sales}
+% \pitch{part label}{dates}{lectures and problem sets}
+\newcommand{\pitch}[3]{\ii[\textsf{\color{blue}\ref{#1}}.] \textsf{\color{blue} \textbf{\nameref{#1}} (#2)} \\ \emph{#3.} \\[1ex]}
+\newcommand{\buzzword}[1]{\textbf{\color{green!40!black} #1}}
+
+This chapter explains why the usual definitions of probability are not enough,
+and gives some advice on how to read this book.
+
+\section{Two naive definitions}
+There are two definitions of probability that one usually meets first:
+\begin{itemize}
+	\ii \textbf{Classical:} The probability of an event is
+	\[ \frac{|\{\text{Favourable outcomes}\}|}{|\{\text{Sample space}\}|} \]
+	\ii \textbf{Frequentist:} Repeat the experiment over and over again,
+	where the $i$th trial has an arbitrary (finite and non-empty) sample space $\{\text{Sample space}_i\}$. The probability of an event is
+	\[ \lim_{n \to \infty} \frac1n \sum_{i=1}^n \frac{|\{\text{Favourable outcomes}_i\}|}{|\{\text{Sample space}_i\}|} \]
+\end{itemize}
+The first one only makes sense for a finite sample space with equally likely outcomes,
+and the second one does not tell us why the limit should exist.
+Measure theory fixes this by listing the properties that a probability should have,
+and then constructing objects that have them.
+
+\section{Prerequisites}
+As explained in the preface,
+the main prerequisite is a decent amount of mathematical maturity and an undergraduate level of familiarity with analysis.
+This means I expect the reader to know how
+to read and write an $\varepsilon-\delta$ proof, follow logical arguments about compact sets, and so on.
+
+I also assume the reader is familiar with basic terminology
+about sets and functions (e.g.\ ``what is a bijection?'').
+If not, one should consult \Cref{sec:sets_functions}.
+
+\section{Deciding what to read}
+Here is a brief chart showing how the chapters depend on each other.
+Dependencies are indicated by arrows;
+dotted lines are optional dependencies.
+Within a part, the chapters follow the order of the lectures,
+so they are best read in order.
+The dates show when the material was covered, and a lecture which spans two parts counts towards both.
+
+(The text in the following diagram should be clickable
+and links to the relevant part.)
+
+\input{tex/part-1-starting-out/ch00-dependency-chart}
+
+Here is a short overview of what you might expect to see in each part.
+\begin{itemize}
+	\pitch{part:startout}{July 31 to August 21}{Problem Set 0 and Lectures 1 to 3}
+	We recall some set theory and introduce the collections of sets
+	on which a probability can live: \buzzword{$\sigma$-algebras},
+	and the simpler \buzzword{semirings}, \buzzword{$\pi$-systems}
+	and \buzzword{$\lambda$-systems} which generate them.
+
+	\pitch{part:measure}{August 21 to September 9}{Lectures 3 to 8}
+	We define \buzzword{measures} and prove the \buzzword{Carath\'eodory Extension Theorem},
+	which builds a measure from its values on a \buzzword{semiring}.
+
+	\pitch{part:lebesgue}{September 9 to September 30}{Lectures 8 to 13}
+	We use the extension theorem to construct the \buzzword{Lebesgue measure} on $\RR^n$.
+	We meet the \buzzword{Cantor set}, which is uncountable but has measure zero, and the \buzzword{Cantor function}.
+	We then describe every probability measure on $\RR$ through its \buzzword{cumulative distribution function},
+	and finish with the approximation theorem and the \buzzword{regularity} of the Lebesgue measure.
+
+	\pitch{part:probability}{September 30 to October 4}{Lecture 13 and Problem Set 1}
+	We introduce \buzzword{measurable functions}, also known as \buzzword{random variables}.
+	This mostly needs \Cref{part:measure}, but the Lebesgue $\sigma$-algebra appears in one of the definitions.
+	The part ends with a problem set on everything so far, which also uses \Cref{part:lebesgue}.
+\end{itemize}
+
+\needspace{8\baselineskip}
+\section{Paper}
+As Dr.\ Manuj Mukherjee puts it,
+\begin{moral}
+We have progressed from the age of Bhimbetka.
+\end{moral}
+The rock shelters of Bhimbetka are famous for their prehistoric cave paintings.
+Back then, a picture on the wall was the best one could do. We can do better,
+so there will be no proof by pictures, Venn diagrams, or any other form of doodling.
+A proof is made of definitions and logical steps, written out in words and symbols.
+
+You are however encouraged to draw pictures to gain intuition.
+A picture can tell you what to prove and where to look for the proof,
+and it is often the quickest way to see why a statement should be true.
+Just remember to turn it into an argument afterwards.
+
+So read this book with pencil and paper, and keep the doodles around the proof instead of inside it:
+
+\begin{center}
+	\includegraphics[width=0.5\textwidth]{media/read-with-pencil.jpg}
+	\\ \scriptsize Image from \cite{img:read_with_pencil}
+\end{center}
+If you've printed out a hard copy, then write in the margins.
+If you're trying to save paper, grab a notebook.
+Either way, make sure you can write (and doodle).
+
+\section{What do we know about sets so far?}
+\label{sec:sets_functions}
+
+If we are to believe Wikipedia blindly, then
+\begin{quote}
+	In mathematics, a set is a collection of different things; these things are called elements or members of the set and are typically mathematical objects of any kind: numbers, symbols, points in space, lines, other geometrical shapes, variables, or even other sets.
+\end{quote}
+
+\begin{example}
+	[Famous sets]
+	Some sets you must have seen by now:
+	\begin{enumerate}
+	\item Natural Numbers: $\NN$
+	\item Integers: $\ZZ$
+	\item Rational Numbers: $\QQ$
+	\item Real Numbers: $\RR$
+	\item Complex Numbers: $\CC$
+	\end{enumerate}
+\end{example}
+
+\input{tex/part-1-starting-out/ch00-sets-and-functions}
+
+Assuming one has done high school mathematics or gone through the terminology above, we will refresh our set theory basics with a couple of exercises in \Cref{ch:sets}.
+
+\section{Conventions and notations}
+This part collects the notation which is used throughout the book.
+Most of it is defined properly when it first appears,
+so feel free to skip this and come back when something looks unfamiliar.
+
+\subsection{Sets}
+\begin{itemize}
+	\ii $\NN=\{1,2,3,\ldots\}$ does not include $0$, and $[n]=\{1,\ldots,n\}$ for $n \in \NN$.
+	\ii $\phi$ is the empty set.
+	\ii $\subseteq$ allows equality.
+	\ii $A \setminus B$ is the set of elements of $A$ which are not in $B$, and $A \Delta B=(A \setminus B) \cup (B \setminus A)$.
+	\ii $A^C=\Omega \setminus A$ is the complement of $A$, where $\Omega$ is the underlying set.
+	\ii $2^\Omega$ is the power set of $\Omega$, i.e.\ the set of all subsets of $\Omega$.
+	\ii Sets are disjoint if they are \emph{pairwise} disjoint, i.e.\ $A_i \cap A_j=\phi$ if $i \neq j$.
+	\ii $\coloneqq$ and $\triangleq$ both mean ``is defined as''.
+\end{itemize}
+
+\subsection{Collections of sets}
+\begin{itemize}
+	\ii Ordinary letters like $A$ and $B$ are subsets of $\Omega$,
+	while calligraphic letters like $\mathcal A$ and $\mathcal F$ are collections of such subsets.
+	So $A \in \mathcal A$ and $\mathcal A \subseteq 2^\Omega$.
+	\ii $\sigma(\mathcal A)$ is the smallest $\sigma$-algebra containing $\mathcal A$.
+	\ii $\mathcal B(\RR^n)$ is the Borel $\sigma$-algebra and $\mathcal L(\RR^n)$ is the Lebesgue $\sigma$-algebra on $\RR^n$.
+	\ii Rings and algebras are collections of sets, and not the ones from abstract algebra.
+\end{itemize}
+
+\subsection{Limits of sets}
+$A_n \uparrow A$ means that $A_1 \subseteq A_2 \subseteq \cdots$ and $\cup_{n \geq 1} A_n=A$. \\
+Similarly, $A_n \downarrow A$ means that $A_1 \supseteq A_2 \supseteq \cdots$ and $\cap_{n \geq 1} A_n=A$.
+
+\subsection{Measures and infinity}
+\begin{itemize}
+	\ii Measures take values in $[0,\infty]$, where $a+\infty=\infty$ for every $a \in [0,\infty]$.
+	So a sum of countably many terms in $[0,\infty]$ always makes sense, in any order.
+	On the other hand, $\infty-\infty$ does not,
+	which is why we check that a measure is finite before we subtract it.
+	\ii $\mu^*$ is an outer measure and $\mathcal M(\mu^*)$ is the collection of $\mu^*$-measurable sets.
+	\ii $\mathcal L$ is the Lebesgue measure.
+	\ii $\mathbf 1\{\cdots\}$ is $1$ if the statement in the brackets is true and $0$ otherwise.
+\end{itemize}
+
+\subsection{Functions}
+Let $f \colon X \to Y$ be a function, $S \subseteq X$ and $T \subseteq Y$.
+We write $f(S)$ for the image of $S$ and $f^{-1}(T)$ for the pre-image of $T$, even if $f$ has no inverse function.
+
+\subsection{Shorthand}
+\begin{itemize}
+	\ii $\forall$, $\exists$ and $\because$ stand for ``for all'', ``there exists'' and ``because''.
+	\ii ``iff'' means ``if and only if'', and ``WLOG'' means ``without loss of generality''.
+\end{itemize}
+
+\subsection{Choice}
+We accept the Axiom of Choice, and use it freely.
+For example, we use it whenever we pick a cover for each of countably many sets at once.

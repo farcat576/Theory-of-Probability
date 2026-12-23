@@ -1,13 +1,4 @@
-\chapter{Terminology on sets and functions}
-\label{ch:sets_functions}
-This appendix will cover some notions on sets and functions
-such as ``bijections'', ``equivalence classes'', and so on.
-
-Remark for experts: I am not dealing with foundational issues in this chapter.
-See \Cref{ch:zfc} (and onwards) if that's what you're interested in.
-Consequently I will not prove most assertions.
-
-\section{Sets}
+\subsection{Sets}
 A \vocab{set} for us will just be a collection of elements (whatever they may be).
 For example, the set $\NN = \{1, 2, 3, 4, \dots\}$ is the positive integers,
 and $\ZZ = \{ \dots, -2, -1, 0, 1, 2, \dots\}$ is the set of all integers.
@@ -16,7 +7,7 @@ As another example, we have a set of humans:
 (Here the ``$\mid$'' means ``such that''.)
 
 There's also a set with no elements, which we call the \vocab{empty set}.
-It's denoted by $\varnothing$.
+It's denoted by $\phi$.
 
 It's conventional to use capital letters for sets (like $H$),
 and lowercase letters for elements of sets (like $x$).
@@ -41,10 +32,10 @@ We write $x \in S$ to mean ``$x$ is in $S$'', for example $3 \in \NN$.
 	\listhack
 	\begin{enumerate}[(a)]
 		\ii $\{1,2,3\} \subseteq \NN \subseteq \ZZ$.
-		\ii $\varnothing \subseteq A$ for any set $A$. (Why?)
+		\ii $\phi \subseteq A$ for any set $A$. (Why?)
 		\ii $A \subseteq A$ for any set $A$.
 		\ii If $A = \{1,2\}$ then $2^A =
-		\left\{ \varnothing, \{1\}, \{2\}, \{1,2\} \right\}$.
+		\left\{ \phi, \{1\}, \{2\}, \{1,2\} \right\}$.
 	\end{enumerate}
 \end{example}
 
@@ -60,6 +51,7 @@ We write $x \in S$ to mean ``$x$ is in $S$'', for example $3 \in \NN$.
 	\end{itemize}
 \end{definition}
 
+\needspace{9\baselineskip}
 \begin{example}
 	[Examples of set operations]
 	Let $A = \{1,2,3\}$ and $B = \{3,4,5\}$. Then
@@ -75,18 +67,7 @@ We write $x \in S$ to mean ``$x$ is in $S$'', for example $3 \in \NN$.
 	we have $A \cap B \subseteq A \subseteq A \cup B$.
 \end{exercise}
 
-Here are some commonly recurring sets:
-\begin{itemize}
-	\ii $\CC$ is the set of complex numbers, like $3.2 + \sqrt 2 i$.
-	\ii $\RR$ is the set of real numbers, like $\sqrt 2$ or $\pi$.
-	\ii $\NN$ is the set of positive integers, like $5$ or $9$.
-	\ii $\QQ$ is the set of rational numbers, like $7/3$.
-	\ii $\ZZ$ is the set of integers, like $-2$ or $8$.
-\end{itemize}
-(These are pronounced in the way you would expect:
-``see'', ``are'', ``en'', ``cue'', ``zed''.)
-
-\section{Functions}
+\subsection{Functions}
 Given two sets $A$ and $B$, a \vocab{function} $f$ from $A$ to $B$
 is a mapping of every element of $A$ to some element of $B$.
 
@@ -182,31 +163,32 @@ Let $X \taking f Y$ be a function.
 
 \begin{definition}
 	Suppose $T \subseteq Y$.
-	The \vocab{pre-image} $f\pre(T)$ is the set of all
+	The \vocab{pre-image} $f^{-1}(T)$ is the set of all
 	$x \in X$ such that $f(x) \in T$.
-	Thus, $f\pre(T)$ is a subset of $X$.
+	Thus, $f^{-1}(T)$ is a subset of $X$.
+	Note that this makes sense even if $f$ has no inverse function.
 \end{definition}
 \begin{example}
 	[Examples of pre-image]
 	Let $f \colon H \to \ZZ$ be the age function from earlier.
 	Then
 	\begin{enumerate}[(a)]
-		\ii $f\pre(\{13, 14, 15, 16, 17, 18, 19\})$ is the set of teenagers.
-		\ii $f\pre(\{0\})$ is the set of newborns.
-		\ii $f\pre(\{1000, 1001, 1002, \dots \}) = \varnothing$,
+		\ii $f^{-1}(\{13, 14, 15, 16, 17, 18, 19\})$ is the set of teenagers.
+		\ii $f^{-1}(\{0\})$ is the set of newborns.
+		\ii $f^{-1}(\{1000, 1001, 1002, \dots \}) = \phi$,
 		as I don't think anyone is that old.
 	\end{enumerate}
 \end{example}
 
 \begin{abuse}
-	By abuse of notation, we may abbreviate $f\pre(\{y\})$ to $f\pre(y)$.
-	So for example, $f\pre(\{0\})$ above becomes shortened to $f\pre(0)$.
+	By abuse of notation, we may abbreviate $f^{-1}(\{y\})$ to $f^{-1}(y)$.
+	So for example, $f^{-1}(\{0\})$ above becomes shortened to $f^{-1}(0)$.
 \end{abuse}
 
 The dual notion is:
 \begin{definition}
 	Suppose $S \subseteq X$.
-	The \vocab{image} $f\im(S)$ is the set of
+	The \vocab{image} $f(S)$ is the set of
 	all things of the form $f(s)$.
 \end{definition}
 \begin{example}
@@ -221,16 +203,16 @@ The dual notion is:
 		f(5) = 234.
 	\]
 	\begin{enumerate}[(a)]
-		\ii The image $f\im(\{1,2,3\})$ is the set $\{17, 19\}$.
-		\ii The image $f\im(A)$ is the set $\{17, 19, 30, 234\}$.
+		\ii The image $f(\{1,2,3\})$ is the set $\{17, 19\}$.
+		\ii The image $f(A)$ is the set $\{17, 19, 30, 234\}$.
 	\end{enumerate}
 \end{example}
 \begin{ques}
 	Suppose $f \colon A \surjto B$ is surjective.
-	What is $f\im(A)$?
+	What is $f(A)$?
 \end{ques}
 
-\section{Equivalence relations}
+\subsection{Equivalence relations}
 Let $X$ be a fixed set now.
 A binary relation $\sim$ on $X$ assigns a truth value ``true''
 or ``false'' to $x \sim y$ for each $x$ or $y$.

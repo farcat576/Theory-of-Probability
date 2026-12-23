@@ -17,6 +17,7 @@
 \usepackage[usenames,svgnames,dvipsnames]{xcolor}
 \usepackage{textcomp}
 \usepackage{enumerate}
+\usepackage{needspace}
 \usepackage[textsize=scriptsize,shadow]{todonotes}
 \usepackage{mathtools}
 \usepackage{microtype}
@@ -236,8 +237,10 @@ style=thmbluebox,name=Theorem,numberwithin=section]{theorem}
 
 %%fakesection Answers
 \usepackage{answers}
-\Newassociation{hint}{answeritem}{tex/backmatter/all-hints}
-\Newassociation{sol}{answeritem}{tex/backmatter/all-solns}
+\newenvironment{hint}{\par\medskip\noindent\textbf{Hint:} \ignorespaces}{\par}
+% One environment and one solution file for each problem set
+\Newassociation{solzero}{answeritem}{tex/part-5-appendix/solutions-set-0}
+\Newassociation{solone}{answeritem}{tex/part-5-appendix/solutions-set-1}
 \renewcommand{\solutionextension}{out}
 \renewenvironment{answeritem}[1]{\item[\bfseries #1.]}{}
 

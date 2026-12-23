@@ -1,0 +1,123 @@
+\chapter{The Lebesgue Measure}
+\label{ch:lebesgue}
+
+\section{Lecture 8 (September 9): Boxes in $\RR^n$}
+
+We now run the machine of the previous chapter on $\RR^n$. Throughout this chapter, let
+\[ \mathcal A=\left\{\prod_{i=1}^n (a_i,b_i] : a_i,b_i \in \RR,\; a_i \leq b_i\right\} \]
+be the collection of half-open boxes, where $(x,y]=\{\lambda \in \RR \mid x<\lambda \leq y\}$.
+
+\begin{lemma}
+	$\mathcal A$ is a semiring and $\sigma(\mathcal A)=\mathcal B(\RR^n)$
+\end{lemma}
+
+\begin{proof}
+	\begin{enumerate}[i)]
+		\item $\phi \in \mathcal A$ by taking $a_i=b_i$
+		\item Let $A=\prod_{i=1}^n (a_i,b_i]$ and $B=\prod_{i=1}^n (c_i,d_i]$. If $\exists i \in [n]$ such that $(a_i,b_i] \cap (c_i,d_i]=\phi$, then $A \cap B=\phi \in \mathcal A$. Otherwise, $(a_i,b_i] \cap (c_i,d_i]=(\max(a_i,c_i),\min(b_i,d_i)] \neq \phi$ $\forall i \in [n]$, and so $A \cap B=\prod_{i=1}^n (\max(a_i,c_i),\min(b_i,d_i)] \in \mathcal A$
+		\item $A \setminus B$ is a finite disjoint union of sets in $\mathcal A$. This was left as homework, see \Cref{prob:boxes_semiring} below.
+	\end{enumerate}
+	For the second part, $\prod_{i=1}^n (a_i,b_i]=\cap_{k \in \NN} \prod_{i=1}^n (a_i,b_i+\frac1k) \in \mathcal B(\RR^n)$. Conversely, for $c_i,d_i \in \QQ$ with $c_i<d_i$, the open box $\prod_{i=1}^n (c_i,d_i)$ is the union of the boxes $\prod_{i=1}^n (c_i,d_i-\frac1k] \in \mathcal A$ over all large $k \in \NN$, and these open boxes generate $\mathcal B(\RR^n)$ as shown in the proof of \Cref{thm:borel_orthants}.
+\end{proof}
+
+\begin{sproblem}[Homework from Lecture 8]
+	\label{prob:boxes_semiring}
+	Let $A=\prod_{i=1}^n (a_i,b_i]$ and $B=\prod_{i=1}^n (c_i,d_i]$. Show that $A \setminus B$ is a finite disjoint union of half-open boxes.
+	\begin{hint}
+		Reduce to the case $B \subseteq A$ and cut every side of $A$ into three pieces.
+	\end{hint}
+\end{sproblem}
+
+\begin{soln}
+	As $A \setminus B=A \setminus (A \cap B)$ and $A \cap B$ is also a half-open box, we may assume that $B \subseteq A$. If $B=\phi$ there is nothing to do, so let $B \neq \phi$, which means $a_i \leq c_i<d_i \leq b_i$ for all $i$. Then $(a_i,b_i]$ is the disjoint union of $(a_i,c_i]$, $(c_i,d_i]$ and $(d_i,b_i]$. Choosing one of the three pieces for every $i$ and taking products, we write $A$ as a disjoint union of $3^n$ half-open boxes (some possibly empty). One of them is $B$ and the union of the others is $A \setminus B$.
+\end{soln}
+
+\begin{definition}[Volume of a box]
+	For $A=\prod_{i=1}^n (a_i,b_i] \in \mathcal A$, define $\mathcal L(A) \coloneqq \prod_{i=1}^n (b_i-a_i)$
+\end{definition}
+
+It is clear that $\mathcal L(\phi)=0$. Also, for $A_m=\prod_{i=1}^n (-m,m]$ we have $\mathcal L(A_m)=(2m)^n<\infty$ and $\cup_{m \geq 1} A_m=\RR^n$, so $\mathcal L$ is $\sigma$-finite. To use the Carath\'eodory Extension Theorem, we need to show that $\mathcal L$ is additive and $\sigma$-subadditive.
+
+\section{Lecture 9 (September 11): Existence of the Lebesgue measure}
+
+The trick for additivity is to count integer points. If $A=\prod_{i=1}^n (a_i,b_i]$ with $a_i,b_i \in \ZZ$, then
+\[ \mathcal L(A)=\prod_{i=1}^n (b_i-a_i)=|A \cap \ZZ^n|=\sum_{z \in \ZZ^n} \mathbf 1\{z \in A\} \]
+If instead $a_i,b_i \in \QQ$, then since $n$ is finite, $\exists q \in \NN$ and $c_i,d_i \in \ZZ$ such that $A=\prod_{i=1}^n \left(\frac{c_i}{q},\frac{d_i}{q}\right]$. For $qA \coloneqq \{(qx_1,\ldots,qx_n) \mid (x_1,\ldots,x_n) \in A\}=\prod_{i=1}^n (c_i,d_i]$, we get
+\begin{equation}
+	\label{eq:count_integer_points}
+	\mathcal L(A)=\frac{1}{q^n} \prod_{i=1}^n (d_i-c_i)=\frac{1}{q^n} \sum_{z \in \ZZ^n} \mathbf 1\{z \in qA\}
+\end{equation}
+
+\begin{lemma}
+	\label{lem:rational_boxes}
+	Let $\mathcal A_\QQ=\{\prod_{i=1}^n (a_i,b_i] : a_i \leq b_i,\; a_i,b_i \in \QQ\}$. Let $A_1,\ldots,A_m \in \mathcal A_\QQ$ be disjoint and let $B_1,\ldots,B_k \in \mathcal A_\QQ$ be such that $\cup_{l=1}^m A_l \subseteq \cup_{j=1}^k B_j$. Then $\sum_{l=1}^m \mathcal L(A_l) \leq \sum_{j=1}^k \mathcal L(B_j)$
+\end{lemma}
+
+\begin{proof}
+	Since there are finitely many boxes, we can choose a common denominator $q \in \NN$ for all of their endpoints. By \eqref{eq:count_integer_points},
+	\begin{align*}
+		\sum_{l=1}^m \mathcal L(A_l) &= \frac{1}{q^n} \sum_{z \in \ZZ^n} \sum_{l=1}^m \mathbf 1\{z \in qA_l\} \\
+		&\leq \frac{1}{q^n} \sum_{z \in \ZZ^n} \sum_{j=1}^k \mathbf 1\{z \in qB_j\}=\sum_{j=1}^k \mathcal L(B_j)
+	\end{align*}
+	The inequality holds as the $A_l$'s are disjoint and the $B_j$'s form a cover of $\cup_{l=1}^m A_l$.
+\end{proof}
+
+\begin{lemma}
+	$\mathcal L$ is additive on $\mathcal A$
+\end{lemma}
+
+\begin{proof}
+	Let $A,A_1,\ldots,A_m \in \mathcal A$ be such that $A_1,\ldots,A_m$ are disjoint and $A=\cup_{l=1}^m A_l$.
+
+	Suppose first that $A,A_1,\ldots,A_m \in \mathcal A_\QQ$. Then $A \subseteq \cup_{l=1}^m A_l$ and $\cup_{l=1}^m A_l \subseteq A$, so we are done by two applications of \Cref{lem:rational_boxes}.
+
+	In general the boxes may not have rational boundaries, so we approximate. Fix $\eps>0$.
+
+	\textbf{$\sum_{l=1}^m \mathcal L(A_l) \leq \mathcal L(A)$:} As $\QQ$ is dense in $\RR$, $\exists B_1,\ldots,B_m,B \in \mathcal A_\QQ$ such that $B_l \subseteq A_l$ with $\mathcal L(B_l) \geq \mathcal L(A_l)-\frac{\eps}{2m}$, and $B \supseteq A$ with $\mathcal L(B) \leq \mathcal L(A)+\frac\eps2$. The $B_l$ are disjoint and $\cup_{l=1}^m B_l \subseteq \cup_{l=1}^m A_l \subseteq A \subseteq B$. By \Cref{lem:rational_boxes}, $\sum_{l=1}^m \mathcal L(B_l) \leq \mathcal L(B)$, and so
+	\[ \sum_{l=1}^m \mathcal L(A_l)-\frac\eps2 \leq \mathcal L(A)+\frac\eps2 \implies \sum_{l=1}^m \mathcal L(A_l) \leq \mathcal L(A)+\eps \]
+
+	\textbf{$\mathcal L(A) \leq \sum_{l=1}^m \mathcal L(A_l)$:} Similarly, $\exists C_1,\ldots,C_m,C \in \mathcal A_\QQ$ such that $C_l \supseteq A_l$ with $\mathcal L(C_l) \leq \mathcal L(A_l)+\frac{\eps}{2m}$, and $C \subseteq A$ with $\mathcal L(C) \geq \mathcal L(A)-\frac\eps2$. Then $C \subseteq A \subseteq \cup_{l=1}^m A_l \subseteq \cup_{l=1}^m C_l$. By \Cref{lem:rational_boxes}, $\mathcal L(C) \leq \sum_{l=1}^m \mathcal L(C_l)$, and so
+	\[ \mathcal L(A)-\frac\eps2 \leq \sum_{l=1}^m \mathcal L(A_l)+\frac\eps2 \implies \mathcal L(A) \leq \sum_{l=1}^m \mathcal L(A_l)+\eps \]
+
+	Since $\eps>0$ was arbitrary, we get equality.
+\end{proof}
+
+\begin{lemma}
+	$\mathcal L$ is $\sigma$-subadditive on $\mathcal A$
+\end{lemma}
+
+\begin{proof}
+	Let $A,A_m \in \mathcal A$, $m \geq 1$, be such that $A \subseteq \cup_{m \geq 1} A_m$. We need to show that $\mathcal L(A) \leq \sum_{m \geq 1} \mathcal L(A_m)$. Let $A_m=\prod_{i=1}^n (a_{m,i},b_{m,i}]$ and $A=\prod_{i=1}^n (a_i,b_i]$, where WLOG $A \neq \phi$.
+
+	Fix $\eps>0$. By continuity of the volume in the endpoints,
+	\begin{align*}
+		\exists a_i^\eps \in (a_i,b_i) &\text{ such that } \mathcal L\left(\prod_{i=1}^n (a_i^\eps,b_i]\right) \geq \mathcal L(A)-\frac\eps2 \\
+		\exists b_{m,i}^\eps>b_{m,i} &\text{ such that } \mathcal L\left(\prod_{i=1}^n (a_{m,i},b_{m,i}^\eps]\right) \leq \mathcal L(A_m)+\eps 2^{-(m+1)}
+	\end{align*}
+	Now $\prod_{i=1}^n [a_i^\eps,b_i]$ is compact by the Heine-Borel theorem, and it has an open cover
+	\[ \prod_{i=1}^n [a_i^\eps,b_i] \subseteq A \subseteq \bigcup_{m \geq 1} A_m \subseteq \bigcup_{m \geq 1} \prod_{i=1}^n (a_{m,i},b_{m,i}^\eps) \]
+	So $\exists m_0$ such that
+	\[ \prod_{i=1}^n (a_i^\eps,b_i] \subseteq \prod_{i=1}^n [a_i^\eps,b_i] \subseteq \bigcup_{m=1}^{m_0} \prod_{i=1}^n (a_{m,i},b_{m,i}^\eps) \subseteq \bigcup_{m=1}^{m_0} \prod_{i=1}^n (a_{m,i},b_{m,i}^\eps] \]
+	$\mathcal L$ is a content on a semiring, and hence it is (finitely) subadditive by \Cref{thm:content_properties}. Therefore
+	\begin{align*}
+		\mathcal L(A)-\frac\eps2 \leq \mathcal L\left(\prod_{i=1}^n (a_i^\eps,b_i]\right) &\leq \sum_{m=1}^{m_0} \mathcal L\left(\prod_{i=1}^n (a_{m,i},b_{m,i}^\eps]\right) \\
+		&\leq \sum_{m=1}^\infty \left(\mathcal L(A_m)+\eps 2^{-(m+1)}\right)=\sum_{m=1}^\infty \mathcal L(A_m)+\frac\eps2
+	\end{align*}
+	So $\mathcal L(A) \leq \sum_{m=1}^\infty \mathcal L(A_m)+\eps$, and $\eps>0$ was arbitrary.
+\end{proof}
+
+\begin{theorem}[Lebesgue measure]
+	There is a unique measure $\mathcal L$ on $(\RR^n,\mathcal B(\RR^n))$ such that $\mathcal L\left(\prod_{i=1}^n (a_i,b_i]\right)=\prod_{i=1}^n (b_i-a_i)$ whenever $a_i \leq b_i$. It is called the Lebesgue measure on $\RR^n$.
+\end{theorem}
+
+\begin{proof}
+	Apply the Carath\'eodory Extension Theorem (\Cref{thm:caratheodory}).
+\end{proof}
+
+\begin{definition}[Lebesgue $\sigma$-algebra]
+	$\mathcal L(\RR^n) \coloneqq \mathcal M(\mathcal L^*)$ is called the Lebesgue $\sigma$-algebra on $\RR^n$, where $\mathcal L^*$ is the outer measure induced by $\mathcal L$. We know that $\mathcal B(\RR^n) \subseteq \mathcal L(\RR^n)$, and we write $\mathcal L$ for the measure $\mathcal L^*$ on $\mathcal L(\RR^n)$ as well.
+\end{definition}
+
+\begin{abuse}
+	Yes, $\mathcal L(A)$ is a number for $A \subseteq \RR^n$, and $\mathcal L(\RR^n)$ is a $\sigma$-algebra. Luckily, nobody needs a symbol for the measure of the whole space, which is just $\infty$.
+\end{abuse}

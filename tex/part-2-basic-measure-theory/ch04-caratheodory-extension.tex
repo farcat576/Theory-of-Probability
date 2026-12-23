@@ -1,0 +1,257 @@
+\chapter{The Carath\'eodory Extension Theorem}
+\label{ch:extension}
+
+\section{Lecture 5 (August 31): Uniqueness of extension}
+
+Suppose we want a measure on a measurable space $(\Omega,\mathcal F)$. Writing down $\mu(A)$ for every $A \in \mathcal F$ is usually hopeless, so here is the plan:
+\begin{enumerate}[1)]
+	\item Find a semiring $\mathcal A$ such that $\sigma(\mathcal A)=\mathcal F$
+	\item Define a $\sigma$-additive content $\mu$ on $\mathcal A$
+	\item Extend $\mu$ to a set function $\mu^*$, defined on every subset of $\Omega$, such that $\mu^*=\mu$ on $\mathcal A$
+	\item Show that $\mu^*$ is a measure on some $\sigma$-algebra $\mathcal G \supseteq \mathcal F$
+	\item Show that the extension is unique
+\end{enumerate}
+
+We start from the end.
+
+\begin{theorem}[Uniqueness of extension]
+	\label{thm:uniqueness_extension}
+	Let $\mathcal E \subseteq \mathcal A \subseteq 2^\Omega$ be such that $\mathcal A$ is a $\sigma$-algebra, $\mathcal E$ is a $\pi$-system and $\sigma(\mathcal E)=\mathcal A$. Let $\mu : \mathcal A \to [0,\infty]$ be a measure such that $\exists \Omega_n \in \mathcal E$, $n \geq 1$, with $\cup_{n \geq 1} \Omega_n=\Omega$ and $\mu(\Omega_n)<\infty$. Then $\mu$ is completely determined by $\{\mu(E) \mid E \in \mathcal E\}$
+\end{theorem}
+
+Let $\nu$ be another measure on $\mathcal A$ such that $\mu(E)=\nu(E)$ $\forall E \in \mathcal E$. We have to show that $\mu(A)=\nu(A)$ $\forall A \in \mathcal A$.
+
+Let $E \in \mathcal E$ satisfy $\mu(E)<\infty$ and define $\mathcal D_E \coloneqq \{A \in \mathcal A \mid \mu(A \cap E)=\nu(A \cap E)\} \subseteq \mathcal A$. Observe that $\mathcal E \subseteq \mathcal D_E$, since $\mathcal E$ is a $\pi$-system. So if we can show that $\mathcal D_E$ is a $\lambda$-system, then $\mathcal A=\sigma(\mathcal E) \subseteq \mathcal D_E$ by the $\pi$-$\lambda$ theorem.
+
+\begin{lemma}
+	\label{lem:DE_first}
+	Let $E \in \mathcal E$ with $\mu(E)<\infty$. Then:
+	\begin{enumerate}[i)]
+		\item $\Omega \in \mathcal D_E$
+		\item $A,B \in \mathcal D_E$ with $A \subseteq B \implies B \setminus A \in \mathcal D_E$
+	\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+	\begin{enumerate}[i)]
+		\item $\Omega \in \mathcal D_E$ since $\mu(E \cap \Omega)=\mu(E)=\nu(E)=\nu(E \cap \Omega)$
+		\item Let $A,B \in \mathcal D_E$ with $A \subseteq B$. Then $\mu(B \cap E)=\mu((B \setminus A) \cap E)+\mu(A \cap E)$, and everything is finite, so
+		\begin{align*}
+			\mu((B \setminus A) \cap E) &= \mu(B \cap E)-\mu(A \cap E) \\
+			&= \nu(B \cap E)-\nu(A \cap E)=\nu((B \setminus A) \cap E) \implies B \setminus A \in \mathcal D_E
+		\end{align*}
+	\end{enumerate}
+\end{proof}
+
+The last property of a $\lambda$-system and the rest of the proof are the first topic of the next lecture.
+
+\section{Lecture 6 (September 2): Outer measures}
+
+\subsection{Uniqueness of extension: the proof}
+
+We continue with the proof of \Cref{thm:uniqueness_extension}, where $\mathcal D_E=\{A \in \mathcal A \mid \mu(A \cap E)=\nu(A \cap E)\}$.
+
+\begin{lemma}
+	\label{lem:DE_second}
+	Let $E \in \mathcal E$ with $\mu(E)<\infty$. If $A_n \in \mathcal D_E$, $n \geq 1$, are disjoint, then $\cup_{n \geq 1} A_n \in \mathcal D_E$. Hence $\mathcal D_E$ is a $\lambda$-system and $\mathcal D_E=\mathcal A$
+\end{lemma}
+
+\begin{proof}
+	Let $A_n \in \mathcal D_E$, $n \geq 1$, be disjoint. Then
+	\[ \mu\left(\left(\bigcup_{n \geq 1} A_n\right) \cap E\right)=\sum_{n \geq 1} \mu(A_n \cap E)=\sum_{n \geq 1} \nu(A_n \cap E)=\nu\left(\left(\bigcup_{n \geq 1} A_n\right) \cap E\right) \]
+	and so $\cup_{n \geq 1} A_n \in \mathcal D_E$. \\
+	Together with \Cref{lem:DE_first}, $\mathcal D_E$ is a $\lambda$-system which contains the $\pi$-system $\mathcal E$. So $\mathcal D_E=\mathcal A$ by the $\pi$-$\lambda$ theorem.
+\end{proof}
+
+\begin{proof}[Proof of \Cref{thm:uniqueness_extension}]
+	Define $E_n=\cup_{i=1}^n \Omega_i$, so $E_n \uparrow \Omega$, and $G_n=\Omega_n \setminus \cup_{i=1}^{n-1} \Omega_i=\Omega_n \setminus E_{n-1}$ (with $E_0=\phi$). The $G_n$ are disjoint and $E_n=\cup_{i=1}^n G_i$. For any $A \in \mathcal A$,
+	\begin{align*}
+		\mu(A \cap E_n)=\sum_{i=1}^n \mu(A \cap G_i) &= \sum_{i=1}^n \mu(A \cap E_{i-1}^C \cap \Omega_i) \\
+		&= \sum_{i=1}^n \nu(A \cap E_{i-1}^C \cap \Omega_i)=\nu(A \cap E_n)
+	\end{align*}
+	where we used that $\Omega_i \in \mathcal E$ and $A \cap E_{i-1}^C \in \mathcal A=\mathcal D_{\Omega_i}$. \\
+	Since $E_n \uparrow \Omega$, we have $A \cap E_n \uparrow A$. By lower semicontinuity, $\mu(A \cap E_n) \to \mu(A)$ and $\nu(A \cap E_n) \to \nu(A)$. Hence $\mu(A)=\nu(A)$ $\forall A \in \mathcal A$
+\end{proof}
+
+\begin{remark}
+	If $\mu$ and $\nu$ are probability measures, then the last part is not needed. $\tilde{\mathcal E}=\mathcal E \cup \{\Omega\}$ is also a $\pi$-system with $\sigma(\tilde{\mathcal E})=\mathcal A$ and $\mu(\Omega)=\nu(\Omega)=1$, so $\mathcal D_\Omega=\mathcal A$ directly.
+\end{remark}
+
+\subsection{Outer measures}
+
+\begin{definition}[Outer measure]
+	$\mu^* : 2^\Omega \to [0,\infty]$ is called an outer measure if:
+	\begin{enumerate}[i)]
+		\item $\mu^*(\phi)=0$
+		\item $\mu^*$ is monotone
+		\item $\mu^*$ is $\sigma$-subadditive
+	\end{enumerate}
+\end{definition}
+
+\begin{definition}[$\mu^*$-measurable sets]
+	Let $\mu^* : 2^\Omega \to [0,\infty]$ be an outer measure. Then
+	\[ \mathcal M(\mu^*) \coloneqq \{A \in 2^\Omega : \mu^*(E)=\mu^*(A \cap E)+\mu^*(A^C \cap E) \;\forall E \in 2^\Omega\} \]
+\end{definition}
+
+\begin{lemma}
+	$A \in \mathcal M(\mu^*)$ iff $\mu^*(A \cap E)+\mu^*(A^C \cap E) \leq \mu^*(E)$ $\forall E \in 2^\Omega$
+\end{lemma}
+
+\begin{proof}
+	``$\implies$'' is trivial. For ``$\impliedby$'', we know that $\mu^*(A \cap E)+\mu^*(A^C \cap E) \geq \mu^*(E)$ always holds as $\mu^*$ is subadditive.
+\end{proof}
+
+We want to show that $\mathcal M(\mu^*)$ is a $\sigma$-algebra and that $\mu^*$ is a measure on it. The strategy is to show that $\mathcal M(\mu^*)$ is both a $\pi$-system and a $\lambda$-system.
+
+\begin{lemma}
+	\label{lem:M_first}
+	$\mathcal M(\mu^*)$ is a $\pi$-system, $\Omega \in \mathcal M(\mu^*)$, and $A,B \in \mathcal M(\mu^*)$ with $A \subseteq B \implies B \setminus A \in \mathcal M(\mu^*)$
+\end{lemma}
+
+\begin{proof}
+	\textbf{$\mathcal M(\mu^*)$ is a $\pi$-system:} Let $A,B \in \mathcal M(\mu^*)$ and fix any $E \subseteq \Omega$. As $(A \cap B)^C=(A^C \cap B^C) \cup (A^C \cap B) \cup (A \cap B^C)$,
+	\begin{align*}
+		&\mu^*(A \cap B \cap E)+\mu^*((A \cap B)^C \cap E) \\
+		&\leq \left[\mu^*(A \cap B \cap E)+\mu^*(A \cap B^C \cap E)\right] \\
+		&\quad +\left[\mu^*(A^C \cap B \cap E)+\mu^*(A^C \cap B^C \cap E)\right] \\
+		&= \mu^*(A \cap E)+\mu^*(A^C \cap E) && [\because B \in \mathcal M(\mu^*)] \\
+		&= \mu^*(E) && [\because A \in \mathcal M(\mu^*)]
+	\end{align*}
+	and so $A \cap B \in \mathcal M(\mu^*)$
+
+	\textbf{$\Omega \in \mathcal M(\mu^*)$:} $\forall E \in 2^\Omega$, $\mu^*(\Omega \cap E)+\mu^*(\phi \cap E)=\mu^*(E)+\mu^*(\phi)=\mu^*(E)$
+
+	\textbf{Closure under proper differences:} Let $A,B \in \mathcal M(\mu^*)$ with $A \subseteq B$. $\forall E \subseteq \Omega$,
+	\begin{align*}
+		&\mu^*(E \cap (B \setminus A))+\mu^*(E \cap (B \setminus A)^C) \\
+		&= \mu^*(E \cap B \cap A^C)+\mu^*((E \cap B^C) \cup (E \cap A)) \\
+		&\leq \mu^*(E \cap B \cap A^C)+\mu^*(E \cap B^C)+\mu^*(E \cap A) \\
+		&= \left[\mu^*(B \cap A^C \cap E)+\mu^*(B^C \cap A^C \cap E)\right]+\mu^*(A \cap E) && [\because B^C \subseteq A^C] \\
+		&= \mu^*(A^C \cap E)+\mu^*(A \cap E) && [\because B \in \mathcal M(\mu^*)] \\
+		&= \mu^*(E) && [\because A \in \mathcal M(\mu^*)]
+	\end{align*}
+	and so $B \setminus A \in \mathcal M(\mu^*)$
+\end{proof}
+
+\begin{lemma}
+	\label{lem:M_additive}
+	$\mu^*$ is additive on $\mathcal M(\mu^*)$. Moreover, if $A_1,\ldots,A_n \in \mathcal M(\mu^*)$ are disjoint, then $\cup_{i=1}^n A_i \in \mathcal M(\mu^*)$ and
+	\begin{equation}
+		\label{eq:outer_additive}
+		\mu^*\left(\left(\bigcup_{i=1}^n A_i\right) \cap E\right)=\sum_{i=1}^n \mu^*(A_i \cap E) \quad \forall E \subseteq \Omega
+	\end{equation}
+\end{lemma}
+
+\begin{proof}
+	If $A \in \mathcal M(\mu^*)$ then $A^C \in \mathcal M(\mu^*)$ by definition. Together with the $\pi$-system property, $A_1,\ldots,A_n \in \mathcal M(\mu^*) \implies \cup_{i=1}^n A_i \in \mathcal M(\mu^*)$. \\
+	Let $C,D \in \mathcal M(\mu^*)$ with $C \cap D=\phi$. For any $E \subseteq \Omega$, using $C \in \mathcal M(\mu^*)$ with the test set $(C \cup D) \cap E$,
+	\begin{align*}
+		\mu^*((C \cup D) \cap E) &= \mu^*(C \cap (C \cup D) \cap E)+\mu^*(C^C \cap (C \cup D) \cap E) \\
+		&= \mu^*(C \cap E)+\mu^*(D \cap E)
+	\end{align*}
+	Taking $E=\Omega$ shows that $\mu^*$ is additive on $\mathcal M(\mu^*)$. \eqref{eq:outer_additive} follows by induction on $n$.
+	Note that $E$ may or may not belong to $\mathcal M(\mu^*)$ here.
+\end{proof}
+
+\section{Lecture 7 (September 4): The Carath\'eodory Extension Theorem}
+
+\subsection{Measures from outer measures}
+
+\begin{theorem}
+	\label{thm:outer_measure_algebra}
+	$\mathcal M(\mu^*)$ is a $\sigma$-algebra and $\mu^*$ is a measure on it
+\end{theorem}
+
+\begin{proof}
+	By \Cref{lem:M_first}, only the disjoint unions are left.
+
+	\textbf{Closure under countable disjoint unions:} Let $A_n \in \mathcal M(\mu^*)$, $n \geq 1$, be disjoint. Let $B_n=\cup_{i=1}^n A_i \in \mathcal M(\mu^*)$ and fix $E \in 2^\Omega$. Since $B_n \subseteq \cup_{i \geq 1} A_i$, we have $(\cup_{i \geq 1} A_i)^C \subseteq B_n^C$. Hence, by monotonicity and \eqref{eq:outer_additive},
+	\begin{align*}
+		\mu^*(E)=\mu^*(B_n \cap E)+\mu^*(B_n^C \cap E) &\geq \mu^*(B_n \cap E)+\mu^*\left(\left(\bigcup_{i \geq 1} A_i\right)^C \cap E\right) \\
+		&= \sum_{i=1}^n \mu^*(A_i \cap E)+\mu^*\left(\left(\bigcup_{i \geq 1} A_i\right)^C \cap E\right)
+	\end{align*}
+	Taking $n \to \infty$ and using $\sigma$-subadditivity,
+	\begin{align*}
+		\mu^*(E) &\geq \sum_{i=1}^\infty \mu^*(A_i \cap E)+\mu^*\left(\left(\bigcup_{i \geq 1} A_i\right)^C \cap E\right) \\
+		&\geq \mu^*\left(\left(\bigcup_{i \geq 1} A_i\right) \cap E\right)+\mu^*\left(\left(\bigcup_{i \geq 1} A_i\right)^C \cap E\right)
+	\end{align*}
+	and so $\cup_{i \geq 1} A_i \in \mathcal M(\mu^*)$. Thus $\mathcal M(\mu^*)$ is both a $\pi$-system and a $\lambda$-system, and hence a $\sigma$-algebra.
+
+	\textbf{$\mu^*$ is a measure on $\mathcal M(\mu^*)$:} Let $A_n \in \mathcal M(\mu^*)$, $n \geq 1$, be disjoint. By $\sigma$-subadditivity, $\mu^*(\cup_{n \geq 1} A_n) \leq \sum_{n \geq 1} \mu^*(A_n)$. As $\mathcal M(\mu^*)$ is also a ring and $\mu^*$ is a content on it, $\mu^*(\cup_{n \geq 1} A_n) \geq \sum_{n \geq 1} \mu^*(A_n)$ by \Cref{thm:content_properties}. So $\mu^*(\cup_{n \geq 1} A_n)=\sum_{n \geq 1} \mu^*(A_n)$
+\end{proof}
+
+\subsection{Constructing an outer measure}
+
+\begin{definition}[Outer measure induced by a set function]
+	Let $\mathcal A \subseteq 2^\Omega$ with $\phi \in \mathcal A$ and let $\mu : \mathcal A \to [0,\infty]$ be such that $\mu(\phi)=0$. For $A \in 2^\Omega$, let
+	\[ \mathcal U(A) \coloneqq \left\{\mathcal F \subseteq \mathcal A \;\middle|\; \mathcal F \text{ is countable and } \bigcup_{F \in \mathcal F} F \supseteq A\right\} \]
+	be the set of countable covers of $A$ by sets in $\mathcal A$. Define
+	\[ \mu^*(A) \coloneqq \inf_{\mathcal F \in \mathcal U(A)} \sum_{F \in \mathcal F} \mu(F) \]
+	and $\mu^*(A) \coloneqq \infty$ if $\mathcal U(A)=\phi$
+\end{definition}
+
+\begin{lemma}
+	\label{lem:induced_outer_measure}
+	Let $\mu$ and $\mu^*$ be as above. Then:
+	\begin{enumerate}[i)]
+		\item $\mu^*$ is an outer measure
+		\item If $\mu$ is $\sigma$-subadditive on $\mathcal A$, then $\mu(A)=\mu^*(A)$ $\forall A \in \mathcal A$
+	\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+	\begin{enumerate}[i)]
+		\item $\mu^*(\phi) \geq 0$, but $\phi \in \mathcal A$ and $\{\phi\} \in \mathcal U(\phi)$, so $\mu^*(\phi) \leq \mu(\phi)=0$. Thus $\mu^*(\phi)=0$.
+
+		If $A \subseteq B$, then every cover of $B$ is a cover of $A$, i.e. $\mathcal U(A) \supseteq \mathcal U(B)$. An infimum over a larger collection is smaller, so $\mu^*(A) \leq \mu^*(B)$.
+
+		As $\mu^*$ is monotone, it is enough to show $\mu^*(\cup_{n \geq 1} A_n) \leq \sum_{n \geq 1} \mu^*(A_n)$ for $A_n \in 2^\Omega$, $n \geq 1$. This is trivial if $\mu^*(A_n)=\infty$ for some $n$, so assume otherwise and let $\eps>0$. For every $A_n$, $\exists \mathcal F_n \in \mathcal U(A_n)$ such that $\mu^*(A_n) \geq \sum_{F \in \mathcal F_n} \mu(F)-\eps 2^{-n}$. Then $\cup_{n \geq 1} A_n \subseteq \cup_{n \geq 1} \cup_{F \in \mathcal F_n} F$, which is a countable collection of sets from $\mathcal A$. So
+		\[ \mu^*\left(\bigcup_{n \geq 1} A_n\right) \leq \sum_{n=1}^\infty \sum_{F \in \mathcal F_n} \mu(F) \leq \sum_{n=1}^\infty \left(\mu^*(A_n)+\eps 2^{-n}\right)=\left(\sum_{n=1}^\infty \mu^*(A_n)\right)+\eps \]
+		Let $\eps \to 0$.
+		\item Let $A \in \mathcal A$ and $\mathcal F \in \mathcal U(A)$, so $A \subseteq \cup_{F \in \mathcal F} F$. By $\sigma$-subadditivity of $\mu$, $\mu(A) \leq \sum_{F \in \mathcal F} \mu(F)$. Taking the infimum over $\mathcal F \in \mathcal U(A)$, $\mu(A) \leq \mu^*(A)$. \\
+		Conversely, $\{A\} \in \mathcal U(A)$ and so $\mu(A) \geq \mu^*(A)$.
+	\end{enumerate}
+\end{proof}
+
+\subsection{The extension theorem}
+
+\begin{theorem}[Carath\'eodory Extension Theorem]
+	\label{thm:caratheodory}
+	Let $\mathcal A \subseteq 2^\Omega$ be a semiring and let $\mu : \mathcal A \to [0,\infty]$ be a set function with $\mu(\phi)=0$ which is additive, $\sigma$-subadditive and $\sigma$-finite. Then there exists a unique extension of $\mu$ to a $\sigma$-finite measure on $\sigma(\mathcal A)$
+\end{theorem}
+
+\begin{proof}
+	\textbf{Step 1:} Get the outer measure $\mu^*$ from $\mu$ by the covering argument. Since $\mu$ is $\sigma$-subadditive, $\mu^*|_{\mathcal A}=\mu$ by \Cref{lem:induced_outer_measure}.
+
+	\textbf{Step 2:} $\mathcal M(\mu^*)$ is a $\sigma$-algebra and $\mu^*$ is a measure on it by \Cref{thm:outer_measure_algebra}.
+
+	\textbf{Step 3:} $\sigma(\mathcal A) \subseteq \mathcal M(\mu^*)$. This is \Cref{thm:caratheodory_step3}, which we prove in the next lecture. So $\mu^*$ is a measure on $\sigma(\mathcal A)$ which extends $\mu$.
+
+	\textbf{Step 4:} $\mathcal A$ is a $\pi$-system and $\mu$ is $\sigma$-finite, so any extension to $\sigma(\mathcal A)$ is unique by \Cref{thm:uniqueness_extension}.
+\end{proof}
+
+\section{Lecture 8 (September 9): Completing the extension theorem}
+
+We complete Step 3 of the proof of \Cref{thm:caratheodory}.
+
+\begin{theorem}
+	\label{thm:caratheodory_step3}
+	Let $\mathcal A$ and $\mu$ be as in the Carath\'eodory Extension Theorem and let $\mu^*$ be the outer measure induced by $\mu$. Then $\sigma(\mathcal A) \subseteq \mathcal M(\mu^*)$
+\end{theorem}
+
+\begin{proof}
+	It is enough to show that $\mathcal A \subseteq \mathcal M(\mu^*)$. So for all $A \in \mathcal A$ and $E \in 2^\Omega$, we need to prove that $\mu^*(E) \geq \mu^*(E \cap A)+\mu^*(E \cap A^C)$. WLOG assume $\mu^*(E)<\infty$.
+
+	Pick $\eps>0$. Then $\exists E_n \in \mathcal A$, $n \geq 1$, such that $\cup_{n \geq 1} E_n \supseteq E$ and $\mu^*(E) \geq \sum_{n \geq 1} \mu(E_n)-\eps$. Let $B_n=E_n \cap A \in \mathcal A$. Since $\mathcal A$ is a semiring, there exist disjoint $C_{n,1},\ldots,C_{n,m_n} \in \mathcal A$ such that $E_n \setminus A=\cup_{j=1}^{m_n} C_{n,j}$. So $E_n=B_n \cup (E_n \setminus A)$ and by additivity of $\mu$,
+	\[ \mu(E_n)=\mu(B_n)+\sum_{j=1}^{m_n} \mu(C_{n,j}) \]
+	Also,
+	\begin{align*}
+		E \cap A &\subseteq \left(\bigcup_{n \geq 1} E_n\right) \cap A=\bigcup_{n \geq 1} B_n \\
+		E \cap A^C &\subseteq \left(\bigcup_{n \geq 1} E_n\right) \cap A^C=\bigcup_{n \geq 1} (E_n \setminus A)=\bigcup_{n \geq 1} \bigcup_{j=1}^{m_n} C_{n,j}
+	\end{align*}
+	As $\mu^*$ is an outer measure which agrees with $\mu$ on $\mathcal A$,
+	\[ \mu^*(E \cap A) \leq \sum_{n \geq 1} \mu(B_n), \qquad \mu^*(E \cap A^C) \leq \sum_{n \geq 1} \sum_{j=1}^{m_n} \mu(C_{n,j}) \]
+	Adding the two,
+	\[ \mu^*(E \cap A)+\mu^*(E \cap A^C) \leq \sum_{n \geq 1} \left(\mu(B_n)+\sum_{j=1}^{m_n} \mu(C_{n,j})\right)=\sum_{n \geq 1} \mu(E_n) \leq \mu^*(E)+\eps \]
+	Since $\eps>0$ was arbitrary, we are done.
+\end{proof}

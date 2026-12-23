@@ -1,0 +1,311 @@
+\chapter{The Cantor Set and the Cantor Function}
+\label{ch:cantor}
+
+\section{Tutorial: The Cantor set and the Cantor function}
+
+The goal is a set which is uncountable but has Lebesgue measure zero, and a continuous function which manages to climb from $0$ to $1$ while being constant on every interval outside that set.
+
+\subsection{Base-$p$ representations}
+
+\begin{theorem}
+	\label{thm:base_p}
+	Let $p \in \NN$, $p \geq 2$, and $a \in [0,1)$. Then $\exists a_n$, $n \geq 1$, such that:
+	\begin{enumerate}[i)]
+		\item $a_n \in \{0,1,\ldots,p-1\}$
+		\item $a=\sum_{n=1}^\infty a_n p^{-n}$
+	\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+	Let $s_n=\sum_{i=1}^n a_i p^{-i}$ (with $s_0=0$), where the $a_n$ are defined recursively by
+	\[ a_n=\floor{\left(a-\sum_{i=1}^{n-1} a_i p^{-i}\right)p^n}=\floor{(a-s_{n-1})p^n} \]
+	We show by induction that $0 \leq a-s_n<p^{-n}$ $\forall n \geq 0$. This is true for $n=0$ since $a \in [0,1)$. If it holds for $n-1$, then by the definition of the floor function
+	\[ a_n \leq (a-s_{n-1})p^n<a_n+1 \implies 0 \leq a-s_{n-1}-a_n p^{-n}<p^{-n} \]
+	and $s_n=s_{n-1}+a_n p^{-n}$.
+	\begin{enumerate}[i)]
+		\item As $0 \leq a-s_{n-1}<p^{-(n-1)}$, we have $(a-s_{n-1})p^n \in [0,p)$ and so $a_n \in \{0,1,\ldots,p-1\}$
+		\item We need to show that $\forall \eps>0$, $\exists n_\eps \in \NN$ such that $|a-s_n|<\eps$ $\forall n \geq n_\eps$. For $\eps<1$, choose $n_\eps=\ceiling{\frac{\log(1/\eps)}{\log p}}$, so that $p^{n_\eps} \geq \frac1\eps$. Then $\forall n \geq n_\eps$, $|a-s_n|=a-s_n<p^{-n} \leq p^{-n_\eps} \leq \eps$
+	\end{enumerate}
+\end{proof}
+
+\begin{example}
+	[Base 3]
+	Representations need not be unique. In base 3, $\frac13$ is $0.1$, but it is also $0.0222\ldots$ since
+	\[ \sum_{i=2}^\infty 2 \cdot 3^{-i}=\frac13 \sum_{i=1}^\infty 2 \cdot 3^{-i}=\frac23 \cdot \frac{1/3}{1-1/3}=\frac13 \]
+	Similarly, $1=\sum_{i=1}^\infty 2 \cdot 3^{-i}$ is $0.222\ldots$
+\end{example}
+
+\begin{lemma}
+	\label{lem:unique_02}
+	Any $a \in [0,1]$ has at most one base-3 representation involving only 0s and 2s
+\end{lemma}
+
+\begin{proof}
+	Assume that $\{a_n\}$ and $\{b_n\}$ are different, where $a_n,b_n \in \{0,2\}$ $\forall n \geq 1$ and $\sum_{n=1}^\infty a_n 3^{-n}=\sum_{n=1}^\infty b_n 3^{-n}$. Let $N$ be the first place where they differ. WLOG $a_N=0$, $b_N=2$ and $a_n=b_n$ $\forall n<N$. Then
+	\begin{align*}
+		\sum_{n=1}^\infty a_n 3^{-n}=\sum_{n=1}^{N-1} b_n 3^{-n}+\sum_{n=N+1}^\infty a_n 3^{-n} &\leq \sum_{n=1}^{N-1} b_n 3^{-n}+\sum_{n=N+1}^\infty 2 \cdot 3^{-n} \\
+		&= \sum_{n=1}^{N-1} b_n 3^{-n}+3^{-N} \\
+		&< \sum_{n=1}^{N-1} b_n 3^{-n}+2 \cdot 3^{-N}=\sum_{n=1}^N b_n 3^{-n} \leq \sum_{n=1}^\infty b_n 3^{-n}
+	\end{align*}
+	which is a contradiction.
+\end{proof}
+
+\begin{remark}
+	\label{rem:first_digits}
+	The proof only uses that $a_N,b_N \in \{0,2\}$ at the first place $N$ where they differ. So if two base-3 representations of the same number both have their first $n$ digits in $\{0,2\}$, then these first $n$ digits agree.
+\end{remark}
+
+\subsection{The Cantor set}
+
+\begin{definition}[Cantor set]
+	Let $C_0=[0,1]$ and define recursively
+	\[ C_n=\frac13 C_{n-1} \cup \left(\frac23+\frac13 C_{n-1}\right), \quad n \geq 1 \]
+	The Cantor set is $C \coloneqq \cap_{n \geq 1} C_n$
+\end{definition}
+
+So $C_1=[0,\frac13] \cup [\frac23,1]$, and we get $C_n$ from $C_{n-1}$ by removing the open middle third of every interval:
+
+\begin{center}
+\begin{tikzpicture}[x=10cm,y=0.9cm]
+	\foreach \a/\b in {0/1}
+		\draw[line width=2pt,blue] (\a,0) -- (\b,0);
+	\foreach \a/\b in {0/1,2/3}
+		\draw[line width=2pt,blue] (\a/3,-1) -- (\b/3,-1);
+	\foreach \a/\b in {0/1,2/3,6/7,8/9}
+		\draw[line width=2pt,blue] (\a/9,-2) -- (\b/9,-2);
+	\foreach \a/\b in {0/1,2/3,6/7,8/9,18/19,20/21,24/25,26/27}
+		\draw[line width=2pt,blue] (\a/27,-3) -- (\b/27,-3);
+	\foreach \n in {0,1,2,3}
+		\node[left] at (-0.03,-\n) {$C_\n$};
+	\foreach \p/\l in {0/0,1/1}
+		\node[below] at (\p,-0.05) {\footnotesize $\l$};
+	\foreach \p/\l in {0/0,1/\frac13,2/\frac23,3/1}
+		\node[below] at (\p/3,-1.05) {\footnotesize $\l$};
+	\foreach \p/\l in {0/0,1/\frac19,2/\frac29,3/\frac13,6/\frac23,7/\frac79,8/\frac89,9/1}
+		\node[below] at (\p/9,-2.05) {\footnotesize $\l$};
+\end{tikzpicture}
+\end{center}
+
+\begin{theorem}
+	\label{thm:cantor_digits}
+	$C$ consists of all points in $[0,1]$ which have a base-3 representation with only 0s and 2s
+\end{theorem}
+
+\begin{proof}
+	\begin{claim}
+		$C_n$ is the set of points in $[0,1]$ with a base-3 representation $\{d_i\}$ such that $d_i \in \{0,2\}$ $\forall i \in \{1,\ldots,n\}$
+	\end{claim}
+	\begin{subproof}
+		We use induction on $n$, and the case $n=0$ is \Cref{thm:base_p} together with $1=0.222\ldots$
+
+		``$\subseteq$'': Let $x \in C_n$. Then $x=\frac{x_1}{3}+\frac y3$ for some $y \in C_{n-1}$ and $x_1 \in \{0,2\}$. By the induction hypothesis, $y=\sum_{i=1}^\infty y_i 3^{-i}$ with $y_1,\ldots,y_{n-1} \in \{0,2\}$. So
+		\[ x=x_1 3^{-1}+\sum_{i=1}^\infty y_i 3^{-(i+1)} \]
+		i.e. $x$ has the digits $x_1$ and $x_i=y_{i-1}$ $\forall i>1$, and $x_1,\ldots,x_n \in \{0,2\}$.
+
+		``$\supseteq$'': Let $x=\sum_{i=1}^\infty x_i 3^{-i}$, where $x_1,\ldots,x_n \in \{0,2\}$. Let $y=\sum_{i=1}^\infty y_i 3^{-i}$ with $y_i=x_{i+1}$ $\forall i \geq 1$, so $y \in C_{n-1}$ by the induction hypothesis. If $x_1=0$, then $y=3x$ and $x=\frac y3 \in \frac13 C_{n-1} \subseteq C_n$. If $x_1=2$, then $y=3x-2$ and $x=\frac23+\frac y3 \in \frac23+\frac13 C_{n-1} \subseteq C_n$.
+	\end{subproof}
+
+	If $x$ has a base-3 representation with only 0s and 2s, then $x \in C_n$ $\forall n \geq 1$ by the claim and so $x \in C$. Conversely, let $x \in C$. By the claim, for every $n$ there is a representation of $x$ whose first $n$ digits are in $\{0,2\}$, and by \Cref{rem:first_digits} these first $n$ digits do not change if we increase $n$. So they define a sequence $\{d_i\}$ with $d_i \in \{0,2\}$ $\forall i \geq 1$ and $0 \leq x-\sum_{i=1}^n d_i 3^{-i} \leq 3^{-n}$ $\forall n \geq 1$. Taking $n \to \infty$, $x=\sum_{i=1}^\infty d_i 3^{-i}$
+\end{proof}
+
+\begin{theorem}
+	$C$ is uncountable
+\end{theorem}
+
+\begin{proof}
+	We will show that there exists an onto map $f : C \to [0,1]$, which is enough as $[0,1]$ is uncountable.
+
+	Let $x \in C$. By \Cref{thm:cantor_digits} and \Cref{lem:unique_02}, there are unique $d_{x,i} \in \{0,2\}$ such that $x=\sum_{i \geq 1} d_{x,i} 3^{-i}$. Define $f(x)=\sum_{i \geq 1} c_{x,i} 2^{-i}$, where
+	\[ c_{x,i}=\begin{cases} 0 & d_{x,i}=0 \\ 1 & d_{x,i}=2 \end{cases} \]
+
+	Let $y \in [0,1]$. Then $\exists c_{y,i} \in \{0,1\}$ such that $y=\sum_{i \geq 1} c_{y,i} 2^{-i}$. Define $d_{y,i}=0$ if $c_{y,i}=0$ and $d_{y,i}=2$ if $c_{y,i}=1$. Then $x=\sum_{i \geq 1} d_{y,i} 3^{-i} \in C$ and by definition, $f(x)=y$. Hence $f$ is onto.
+\end{proof}
+
+\begin{theorem}
+	\label{thm:cantor_null}
+	$\mathcal L(C)=0$
+\end{theorem}
+
+\begin{proof}
+	Every $C_n$ is a finite union of closed intervals, so $C_n \in \mathcal B(\RR)$ and consequently $C \in \mathcal B(\RR)$. We use two facts which are proved later, in \Cref{thm:lebesgue_linear,thm:translation_invariance}: $\mathcal L(cA)=|c|\,\mathcal L(A)$ and $\mathcal L(c+A)=\mathcal L(A)$ for $A \in \mathcal B(\RR)$ and $c \neq 0$. As $\frac13 C_{n-1}$ and $\frac23+\frac13 C_{n-1}$ are disjoint,
+	\[ \mathcal L(C_n)=\frac13 \mathcal L(C_{n-1})+\frac13 \mathcal L(C_{n-1})=\frac23 \mathcal L(C_{n-1}) \implies \mathcal L(C_n)=\left(\frac23\right)^n \]
+	Since $C_n \downarrow C$ and $\mathcal L(C_1)<\infty$, $\mathcal L(C)=\lim_{n \to \infty} \mathcal L(C_n)=0$ by upper semicontinuity.
+\end{proof}
+
+\subsection{The Cantor function}
+
+\begin{definition}
+	Define $f_n : [0,1] \to [0,1]$ recursively by
+	\[ f_1(x)=\begin{cases} \frac{3x}{2} & x \in [0,\frac13] \\ \frac12 & x \in (\frac13,\frac23) \\ \frac{3x-1}{2} & x \in [\frac23,1] \end{cases}
+	\qquad f_n(x)=\begin{cases} \frac12 f_{n-1}(3x) & x \in [0,\frac13] \\ \frac12 & x \in (\frac13,\frac23) \\ \frac12+\frac12 f_{n-1}(3x-2) & x \in [\frac23,1] \end{cases} \]
+	for $n \geq 2$. (The formula for $f_1$ is the same recursion with $f_0(x)=x$.)
+\end{definition}
+
+\begin{center}
+\begin{tikzpicture}[scale=4.6]
+	\draw[->] (0,0) -- (1.08,0);
+	\draw[->] (0,0) -- (0,1.08);
+	\draw[dashed,gray] (0,1) -- (1,1) -- (1,0);
+	\draw[dashed,gray] (0,1/2) -- (1/3,1/2) -- (1/3,0);
+	\draw[dashed,gray] (2/3,1/2) -- (2/3,0);
+	\draw[thick,blue] (0,0) -- (1/3,1/2) -- (2/3,1/2) -- (1,1);
+	\foreach \p/\l in {0/0,1/\frac13,2/\frac23,3/1}
+		\node[below] at (\p/3,0) {\footnotesize $\l$};
+	\foreach \p/\l in {1/\frac12,2/1}
+		\node[left] at (0,\p/2) {\footnotesize $\l$};
+	\node at (0.5,-0.25) {$y=f_1(x)$};
+\end{tikzpicture}
+\qquad
+\begin{tikzpicture}[scale=4.6]
+	\draw[->] (0,0) -- (1.08,0);
+	\draw[->] (0,0) -- (0,1.08);
+	\draw[dashed,gray] (0,1) -- (1,1) -- (1,0);
+	\draw[dashed,gray] (0,1/4) -- (1/9,1/4) -- (1/9,0);
+	\draw[dashed,gray] (2/9,1/4) -- (2/9,0);
+	\draw[dashed,gray] (0,1/2) -- (1/3,1/2) -- (1/3,0);
+	\draw[dashed,gray] (2/3,1/2) -- (2/3,0);
+	\draw[dashed,gray] (0,3/4) -- (7/9,3/4) -- (7/9,0);
+	\draw[dashed,gray] (8/9,3/4) -- (8/9,0);
+	\draw[thick,blue] (0,0) -- (1/9,1/4) -- (2/9,1/4) -- (1/3,1/2) -- (2/3,1/2) -- (7/9,3/4) -- (8/9,3/4) -- (1,1);
+	\foreach \p/\l in {0/0,1/\frac19,2/\frac29,3/\frac13,6/\frac23,7/\frac79,8/\frac89,9/1}
+		\node[below] at (\p/9,0) {\footnotesize $\l$};
+	\foreach \p/\l in {1/\frac14,2/\frac12,3/\frac34,4/1}
+		\node[left] at (0,\p/4) {\footnotesize $\l$};
+	\node at (0.5,-0.25) {$y=f_2(x)$};
+\end{tikzpicture}
+\end{center}
+
+\begin{lemma}
+	$f_n$ is continuous and non-decreasing with $f_n(0)=0$ and $f_n(1)=1$ $\forall n \in \NN$
+\end{lemma}
+
+\begin{proof}
+	We prove this by induction on $n$. The base case $f_1$ is trivial, so assume that the hypothesis holds up to $n-1$.
+
+	Observe that $\frac12 f_{n-1}(3x)$, $\frac12$ and $\frac12+\frac12 f_{n-1}(3x-2)$ are continuous by the induction hypothesis, so $f_n$ is continuous in $[0,1] \setminus \{\frac13,\frac23\}$. If $x_k \to \frac13$ from the left, then $\frac12 f_{n-1}(3x_k) \to \frac12 f_{n-1}(1)=\frac12=f_n(\frac13)$, and $f_n$ is $\frac12$ just to the right of $\frac13$. So $f_n$ is continuous at $\frac13$. Similarly, $f_n(\frac23)=\frac12+\frac12 f_{n-1}(0)=\frac12$ and $f_n$ is continuous at $\frac23$.
+
+	Furthermore, $f_n$ is non-decreasing on each of the three pieces by the induction hypothesis, and the pieces agree at $\frac13$ and $\frac23$. So $f_n$ is non-decreasing on the whole domain.
+
+	Finally, $f_n(0)=\frac12 f_{n-1}(0)=0$ and $f_n(1)=\frac12+\frac12 f_{n-1}(1)=1$
+\end{proof}
+
+We want to take a limit of the $f_n$, so let us recall the two notions of convergence for functions.
+
+\begin{definition}[Pointwise and uniform convergence]
+	Let $g_n,g : [a,b] \to \RR$ and let $\norm{g} \coloneqq \sup_{x \in [a,b]} |g(x)|$.
+	\begin{enumerate}[1)]
+		\item $g_n \to g$ pointwise if $\forall x \in [a,b]$, $g_n(x) \to g(x)$, i.e. $\forall \eps>0$, $\exists N_{\eps,x} \in \NN$ such that $|g_n(x)-g(x)|<\eps$ $\forall n \geq N_{\eps,x}$
+		\item $g_n \to g$ uniformly if $\forall \eps>0$, $\exists N_\eps \in \NN$ such that $|g_n(x)-g(x)|<\eps$ $\forall x \in [a,b]$, $n \geq N_\eps$. Equivalently, $\norm{g_n-g} \to 0$
+	\end{enumerate}
+\end{definition}
+
+\begin{remark}
+	The continuous functions on $[a,b]$ form a complete metric space under $\norm{\cdot}$, so every Cauchy sequence of continuous functions converges uniformly to a continuous function.
+\end{remark}
+
+\begin{lemma}
+	$\{f_n\}$ is a Cauchy sequence with respect to $\norm{\cdot}$
+\end{lemma}
+
+\begin{proof}
+	\begin{claim}
+		$\norm{f_n-f_{n-1}} \leq 2^{1-n}$ $\forall n \in \NN \setminus \{1\}$
+	\end{claim}
+	\begin{subproof}
+		By the recursion, $f_n-f_{n-1}$ is $\frac12(f_{n-1}-f_{n-2})(3x)$ on $[0,\frac13]$, zero on $(\frac13,\frac23)$ and $\frac12(f_{n-1}-f_{n-2})(3x-2)$ on $[\frac23,1]$, where $f_0(x)=x$. So $\norm{f_n-f_{n-1}} \leq \frac12 \norm{f_{n-1}-f_{n-2}}$ $\forall n \geq 2$. As $\norm{f_1-f_0} \leq 1$, the claim follows by induction on $n$.
+	\end{subproof}
+
+	WLOG assume $m<n$. Then by the claim and the triangle inequality,
+	\[ \norm{f_n-f_m} \leq \sum_{i=m+1}^n 2^{-(i-1)}<\sum_{i=m+1}^\infty 2^{-(i-1)}=\frac{2^{-m}}{1-1/2}=2^{-(m-1)} \]
+	So for $\eps \in (0,1)$ and $N_\eps=\ceiling{1+\log_2\left(\frac1\eps\right)}$, we have $\norm{f_n-f_m}<\eps$ $\forall m,n \geq N_\eps$
+\end{proof}
+
+\begin{definition}[Cantor function]
+	The uniform limit $f_C \coloneqq \lim_{n \to \infty} f_n$ is called the Cantor function (or the Devil's Staircase)
+\end{definition}
+
+\begin{lemma}
+	\label{lem:cantor_function}
+	The Cantor function satisfies:
+	\begin{enumerate}[1)]
+		\item $f_C$ is continuous
+		\item $f_C$ is non-decreasing
+		\item $f_C(0)=0$ and $f_C(1)=1$
+	\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+	Uniform convergence implies pointwise convergence, so $f_C(t)=\lim_{n \to \infty} f_n(t)$ $\forall t \in [0,1]$.
+	\begin{enumerate}[1)]
+		\item This is the standard fact that a uniform limit of continuous functions is continuous (see Baby Rudin). Let $x_k \to t$ in $[0,1]$ and let $\eps>0$. By uniform convergence, $\exists N$ such that $|f_N(x)-f_C(x)|<\frac\eps3$ $\forall x \in [0,1]$. As $f_N$ is continuous, $\exists k_0$ such that $|f_N(x_k)-f_N(t)|<\frac\eps3$ $\forall k \geq k_0$. So $\forall k \geq k_0$,
+		\[ |f_C(x_k)-f_C(t)| \leq |f_C(x_k)-f_N(x_k)|+|f_N(x_k)-f_N(t)|+|f_N(t)-f_C(t)|<\eps \]
+		\item If $x \leq y$, then $f_n(x) \leq f_n(y)$ $\forall n \in \NN$. Taking $n \to \infty$, $f_C(x) \leq f_C(y)$
+		\item $f_C(0)=\lim_{n \to \infty} f_n(0)=0$ and $f_C(1)=\lim_{n \to \infty} f_n(1)=1$
+	\end{enumerate}
+\end{proof}
+
+\subsection{The gaps of the Cantor set}
+
+\begin{theorem}
+	\label{thm:cantor_gaps}
+	Let $O_n=[0,1] \setminus C_n$. Then:
+	\begin{enumerate}[i)]
+		\item $O_n$ is open
+		\item $O_n=\cup_{k=1}^{2^n-1} I_{n,k}$, where $I_{n,k}$ are disjoint open intervals
+		\item If $x,y \in I_{n,k}$ for some $k$, then $f_n(x)=f_n(y)$
+	\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+	\begin{enumerate}[i)]
+		\item $C_n$ is closed, being a finite union of closed intervals, and $0,1 \in C_n$. So $O_n=(0,1) \setminus C_n$ is open.
+		\item We use induction on $n$. For instance, $O_1=(\frac13,\frac23)$ and $O_2=(\frac19,\frac29) \cup (\frac13,\frac23) \cup (\frac79,\frac89)$. Suppose that the statement holds for $n-1$. Then
+		\begin{align*}
+			[0,1] \setminus C_n &= [0,1] \setminus \left(\frac13 C_{n-1} \cup \left(\frac23+\frac13 C_{n-1}\right)\right) \\
+			&= \left(\left[0,\frac13\right] \setminus \frac13 C_{n-1}\right) \cup \left(\frac13,\frac23\right) \cup \left(\left[\frac23,1\right] \setminus \left(\frac23+\frac13 C_{n-1}\right)\right)
+		\end{align*}
+		By scaling and translating, the outer two sets are
+		\begin{align*}
+			\left[0,\frac13\right] \setminus \frac13 C_{n-1} &= \frac13([0,1] \setminus C_{n-1})=\bigcup_{k=1}^{2^{n-1}-1} \frac13 I_{n-1,k} \\
+			\left[\frac23,1\right] \setminus \left(\frac23+\frac13 C_{n-1}\right) &= \frac23+\frac13([0,1] \setminus C_{n-1})=\bigcup_{k=1}^{2^{n-1}-1} \left(\frac23+\frac13 I_{n-1,k}\right)
+		\end{align*}
+		So we can take the disjoint open intervals
+		\[ I_{n,k} \coloneqq \begin{cases} \frac13 I_{n-1,k} & 1 \leq k \leq 2^{n-1}-1 \\ (\frac13,\frac23) & k=2^{n-1} \\ \frac23+\frac13 I_{n-1,k-2^{n-1}} & 2^{n-1}+1 \leq k \leq 2^n-1 \end{cases} \]
+		\item We use induction and the recursive definitions of $f_n$ and $I_{n,k}$. If $k=2^{n-1}$, then $f_n=\frac12$ on $I_{n,k}$. If $k<2^{n-1}$, then $3x,3y \in I_{n-1,k}$ and so $f_n(x)=\frac12 f_{n-1}(3x)=\frac12 f_{n-1}(3y)=f_n(y)$. The case $k>2^{n-1}$ is similar, using $3x-2$ and $3y-2$.
+	\end{enumerate}
+\end{proof}
+
+\section{Lecture 10 (September 18): The staircase is flat almost everywhere}
+
+In the tutorial we saw that $f_n$ is constant on every interval of $O_n=[0,1] \setminus C_n$. We now pass to the limit.
+
+\begin{theorem}
+	\label{thm:cantor_flat}
+	If $(a,b) \subseteq [0,1] \setminus C$, then $f_C(a)=f_C(b)$
+\end{theorem}
+
+\begin{proof}
+	Since $C=\cap_{n \geq 1} C_n$, we have $[0,1] \setminus C=\cup_{n \geq 1} ([0,1] \setminus C_n)=\cup_{n \geq 1} O_n$. Also, $O_n \subseteq O_{n+1}$ as the $C_n$ are decreasing.
+
+	Let $x,y \in (a,b)$ with $x<y$. Then $[x,y] \subseteq (a,b) \subseteq \cup_{n \geq 1} O_n$. As $[x,y]$ is compact, $\exists n_1,\ldots,n_k$ such that $[x,y] \subseteq \cup_{l=1}^k O_{n_l}=O_{n_0}$, where $n_0=\max\{n_1,\ldots,n_k\}$.
+
+	Fix $n \geq n_0$. Then $[x,y] \subseteq O_n=\cup_{k=1}^{2^n-1} I_{n,k}$. An interval cannot be split between disjoint open intervals, so $\exists k$ such that $[x,y] \subseteq I_{n,k}$, and by iii) of \Cref{thm:cantor_gaps}, $f_n(x)=f_n(y)$. This holds $\forall n \geq n_0$, and taking $n \to \infty$, we get $f_C(x)=f_C(y)$.
+
+	So $f_C$ is constant on $(a,b)$, and by continuity $f_C(a)=f_C(b)$.
+\end{proof}
+
+\begin{remark}
+	It is tempting to say that $(a,b) \subseteq \cup_{n \geq 1} O_n$ directly implies $(a,b) \subseteq O_n$ for some $n$. An increasing union does not allow this for an arbitrary set, which is why we pass to the compact subinterval $[x,y]$ first.
+\end{remark}
+
+\begin{theorem}
+	There is no (integrable) $f : [0,1] \to \RR$ such that $f_C(x)=\int_0^x f(y) \, dy$ $\forall x \in [0,1]$
+\end{theorem}
+
+\begin{proof}[Proof (not in the lecture notes)]
+	We have not defined the integral yet, but the only facts we need are that it is countably additive over disjoint sets and that it vanishes on sets of measure zero. The open set $[0,1] \setminus C$ is a countable disjoint union of open intervals $(a_k,b_k)$. If such an $f$ existed, then $\int_{a_k}^{b_k} f(y) \, dy=f_C(b_k)-f_C(a_k)=0$ by \Cref{thm:cantor_flat}, and $\int_C f(y) \, dy=0$ since $\mathcal L(C)=0$. So
+	\[ 1=f_C(1)=\int_0^1 f(y) \, dy=\int_C f(y) \, dy+\sum_{k \geq 1} \int_{a_k}^{b_k} f(y) \, dy=0 \]
+	which is absurd.
+\end{proof}
+
+So $f_C$ is (after setting it to $0$ on $(-\infty,0)$ and to $1$ on $(1,\infty)$) a perfectly good continuous cumulative distribution function (see \Cref{ch:stieltjes}), whose probability measure has no density.

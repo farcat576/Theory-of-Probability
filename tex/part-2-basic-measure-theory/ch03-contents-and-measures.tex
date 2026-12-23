@@ -1,0 +1,246 @@
+\chapter{Contents, Premeasures and Measures}
+\label{ch:measure_space}
+
+\section{Lecture 3 (August 21): Set functions}
+
+\begin{definition}[Properties of set functions]
+	Let $\mathcal F \subseteq 2^\Omega$ and let $\mu : \mathcal F \to [0,\infty]$.
+	\begin{enumerate}[a)]
+		\item $\mu$ is monotone if $A,B \in \mathcal F$ such that $A \subseteq B \implies \mu(A) \leq \mu(B)$
+		\item $\mu$ is additive if $\forall n \in \NN$ and any $A_i \in \mathcal F$, $1 \leq i \leq n$, such that $\cup_{i=1}^n A_i \in \mathcal F$ and $A_i \cap A_j=\phi$ if $i \neq j$, we have $\mu(\cup_{i=1}^n A_i)=\sum_{i=1}^n \mu(A_i)$
+		\item $\mu$ is $\sigma$-additive if for any $A_i \in \mathcal F$, $i \geq 1$, such that $\cup_{i \geq 1} A_i \in \mathcal F$ and $A_i \cap A_j=\phi$ if $i \neq j$, we have $\mu(\cup_{i \geq 1} A_i)=\sum_{i \geq 1} \mu(A_i)$
+		\item $\mu$ is subadditive if $\forall n \in \NN$, $A_i \in \mathcal F$, $1 \leq i \leq n$, and $A \in \mathcal F$ such that $A \subseteq \cup_{i=1}^n A_i$, we have $\mu(A) \leq \sum_{i=1}^n \mu(A_i)$
+		\item $\mu$ is $\sigma$-subadditive if for any $A_i \in \mathcal F$, $i \geq 1$, and $A \in \mathcal F$ such that $A \subseteq \cup_{i \geq 1} A_i$, we have $\mu(A) \leq \sum_{i=1}^\infty \mu(A_i)$
+	\end{enumerate}
+\end{definition}
+
+\begin{definition}[Content, premeasure and measure]
+	Let $\mathcal F \subseteq 2^\Omega$ be a semiring and let $\mu : \mathcal F \to [0,\infty]$ with $\mu(\phi)=0$.
+	\begin{enumerate}[a)]
+		\item $\mu$ is called a content if $\mu$ is additive
+		\item $\mu$ is called a premeasure if $\mu$ is $\sigma$-additive
+		\item $\mu$ is called a measure if $\mu$ is a premeasure and $\mathcal F$ is a $\sigma$-algebra
+	\end{enumerate}
+\end{definition}
+
+\begin{definition}[Finite and $\sigma$-finite]
+	Let $\mathcal F \subseteq 2^\Omega$ be a semiring and let $\mu$ be a content on $\mathcal F$.
+	\begin{enumerate}[a)]
+		\item $\mu$ is finite if $\mu(A)<\infty$ $\forall A \in \mathcal F$
+		\item $\mu$ is $\sigma$-finite if $\exists A_n \in \mathcal F$, $n \geq 1$, such that $\cup_{n \geq 1} A_n=\Omega$ and $\mu(A_n)<\infty$ $\forall n \geq 1$
+	\end{enumerate}
+\end{definition}
+
+\begin{remark}
+	If $\Omega \in \mathcal F$, then $\mu$ is finite iff $\mu(\Omega)<\infty$. Recall that if $\mathcal F$ is a $\sigma$-algebra and $\mu$ is a measure with $\mu(\Omega)=1$, then $\mu$ is a probability measure.
+\end{remark}
+
+\begin{example}
+	[Some measures]
+	The following are measures on a $\sigma$-algebra $\mathcal F \subseteq 2^\Omega$:
+	\begin{enumerate}[i)]
+		\item \textbf{Dirac measure:} Let $\omega \in \Omega$. Then $\delta_\omega(A) \coloneqq \mathbf 1\{\omega \in A\}$ for $A \in \mathcal F$
+		\item \textbf{Uniform measure:} Let $\Omega$ be finite and $\mathcal F=2^\Omega$. Then $\mu(A) \coloneqq \frac{|A|}{|\Omega|}$
+		\item \textbf{Counting measure:} Let $\Omega$ be countable and $\mathcal F=2^\Omega$. Then $\mu(A) \coloneqq |A|$
+	\end{enumerate}
+	The first two are probability measures, and the counting measure is $\sigma$-finite.
+\end{example}
+
+\section{Tutorial: Semirings and rational orthants}
+
+The following lemma is used over and over again later: a semiring is closed under removing finitely many sets, as long as we allow finite disjoint unions.
+
+\begin{lemma}
+	\label{lem:semiring_difference}
+	Let $\mathcal A \subseteq 2^\Omega$ be a semiring, let $A,A_1,\ldots,A_n \in \mathcal A$ and let $B=A \setminus \cup_{i=1}^n A_i$. Then $\exists C_k \in \mathcal A$, $1 \leq k \leq m_n$, such that $B=\cup_{k=1}^{m_n} C_k$ and $C_{k_1} \cap C_{k_2}=\phi$ if $k_1 \neq k_2$
+\end{lemma}
+
+\begin{proof}
+	First observe that
+	\[ B=A \setminus \bigcup_{i=1}^n A_i=A \cap \left(\bigcup_{i=1}^n A_i\right)^C=A \cap \left(\bigcap_{i=1}^n A_i^C\right)=\bigcap_{i=1}^n (A \setminus A_i) \]
+	We now use induction on $n$.
+
+	\textbf{Base case:} For $n=1$, this is exactly property iii) of a semiring.
+
+	\textbf{Induction step:} Assume that $B^* \coloneqq A \setminus \cup_{i=1}^{n-1} A_i=\cup_{q=1}^{m_{n-1}} C_q^*$, where $C_q^* \in \mathcal A$ are pairwise disjoint. By the definition of a semiring, $\exists k \in \NN$ and pairwise disjoint $E_1,\ldots,E_k \in \mathcal A$ such that $A \setminus A_n=\cup_{i=1}^k E_i$. Then
+	\[ B=(A \setminus A_n) \cap B^*=\left(\bigcup_{i=1}^k E_i\right) \cap \left(\bigcup_{q=1}^{m_{n-1}} C_q^*\right)=\bigcup_{i=1}^k \bigcup_{q=1}^{m_{n-1}} (E_i \cap C_q^*) \]
+	where $E_i \cap C_q^* \in \mathcal A$ for all $1 \leq i \leq k$ and $1 \leq q \leq m_{n-1}$. These sets are pairwise disjoint, since if $(i,q) \neq (j,r)$ then
+	\[ (E_i \cap C_q^*) \cap (E_j \cap C_r^*)=(E_i \cap E_j) \cap (C_q^* \cap C_r^*)=\phi \]
+	as either $E_i \cap E_j=\phi$ or $C_q^* \cap C_r^*=\phi$. \\
+	Re-indexing with $m_n=k\,m_{n-1}$, $l=(i-1)m_{n-1}+q$ and $C_l=E_i \cap C_q^*$, we are done.
+\end{proof}
+
+\begin{theorem}
+	\label{thm:borel_orthants}
+	$\sigma\left(\left\{\prod_{i=1}^n [a_i,\infty) : a_i \in \QQ\right\}\right)=\mathcal B(\RR^n)$
+\end{theorem}
+
+\begin{proof}
+	Define the collections
+	\begin{align*}
+		\mathcal O &= \text{the set of open subsets of }\RR^n \\
+		\mathcal A &= \left\{\prod_{i=1}^n [a_i,\infty) : a_i \in \QQ\right\} \\
+		\mathcal P &= \left\{\prod_{i=1}^n (c_i,d_i) : c_i,d_i \in \QQ\right\}
+	\end{align*}
+
+	\textbf{$\sigma(\mathcal A) \subseteq \mathcal B(\RR^n)$:} Every $\prod_{i=1}^n [a_i,\infty)$ is closed, so it lies in $\mathcal B(\RR^n)$ by \Cref{lem:borel_closed_compact}. (One can also see this from $\prod_{i=1}^n [a_i,\infty)=\cap_{k \in \NN} \prod_{i=1}^n (a_i-\frac1k,\infty)$.)
+
+	\textbf{$\sigma(\mathcal P) \subseteq \sigma(\mathcal A)$:} It is enough to show $\mathcal P \subseteq \sigma(\mathcal A)$. Given $\prod_{i=1}^n (c_i,d_i) \in \mathcal P$, define for $j \in [n] \coloneqq \{1,\ldots,n\}$ and $k \in \NN$
+	\[ C_j=\prod_{i=1}^n E_{j,i},\; E_{j,i}=\begin{cases} \RR & i \neq j \\ [d_i,\infty) & i=j \end{cases}
+	\qquad C_{j,k}^*=\prod_{i=1}^n E_{j,i,k}^*,\; E_{j,i,k}^*=\begin{cases} [-k,\infty) & i \neq j \\ [d_i,\infty) & i=j \end{cases} \]
+	Since $C_{j,k}^* \in \mathcal A$ $\forall k \in \NN$, we have $C_j=\cup_{k \in \NN} C_{j,k}^* \in \sigma(\mathcal A)$ $\forall j \in [n]$, and so $\cup_{j=1}^n C_j \in \sigma(\mathcal A)$. \\
+	Similarly, $\prod_{i=1}^n [c_i+\frac1k,\infty) \in \mathcal A$ and so $\prod_{i=1}^n (c_i,\infty)=\cup_{k \in \NN} \prod_{i=1}^n [c_i+\frac1k,\infty) \in \sigma(\mathcal A)$. \\
+	Therefore $\prod_{i=1}^n (c_i,d_i)=\left(\prod_{i=1}^n (c_i,\infty)\right) \setminus \left(\cup_{j=1}^n C_j\right) \in \sigma(\mathcal A)$
+
+	\textbf{$\mathcal B(\RR^n) \subseteq \sigma(\mathcal P)$:} It is enough to show $\mathcal O \subseteq \sigma(\mathcal P)$. For $x \in \RR^n$ and $\delta>0$, let
+	\[ \text{BOX}_\delta(x) \coloneqq \{z \in \RR^n \mid \norm{z-x}_\infty<\delta\}=\{z \in \RR^n : |z_i-x_i|<\delta \;\forall i \in [n]\} \]
+	Let $B \in \mathcal O$ be non-empty and for $x \in B$ define
+	\[ R(x)=\min\left\{1,\sup\{\delta>0 : \text{BOX}_\delta(x) \subseteq B\}\right\} \]
+	which is positive as $B$ is open. Note that $\text{BOX}_{R(x)}(x) \subseteq B$. Also choose some rational $r(x) \in \left(\frac{R(x)}{2},R(x)\right) \cap \QQ$ for every $x \in B$.
+
+	Now let $y \in B$. As $\QQ^n$ is dense in $\RR^n$, we can choose $x \in \text{BOX}_{R(y)/3}(y) \cap \QQ^n$, and $x \in B$. Let $\delta' \coloneqq \frac{2R(y)}{3}$.
+
+	\begin{claim}
+		$R(x) \geq \delta'$
+	\end{claim}
+	\begin{subproof}
+		Let $z \in \text{BOX}_{\delta'}(x)$. Then $\forall i \in [n]$,
+		\[ |z_i-y_i| \leq |z_i-x_i|+|x_i-y_i|<\frac{2R(y)}{3}+\frac{R(y)}{3}=R(y) \]
+		So $z \in \text{BOX}_{R(y)}(y) \subseteq B$, and hence $\text{BOX}_{\delta'}(x) \subseteq B$. Therefore $\delta' \leq \sup\{\delta>0 : \text{BOX}_\delta(x) \subseteq B\}$. Also $\delta'=\frac23 R(y) \leq \frac23<1$, which gives $\delta' \leq R(x)$.
+	\end{subproof}
+
+	\begin{claim}
+		$y \in \text{BOX}_{r(x)}(x)$
+	\end{claim}
+	\begin{subproof}
+		By the choice of $x$, $\forall i \in [n]$, $|x_i-y_i|<\frac{R(y)}{3}=\frac{\delta'}{2} \leq \frac{R(x)}{2}<r(x)$
+	\end{subproof}
+
+	If $x \in \QQ^n$, then $\text{BOX}_{r(x)}(x) \in \mathcal P$, and $\text{BOX}_{r(x)}(x) \subseteq B$ since $r(x)<R(x)$. Together with the second claim,
+	\[ B=\bigcup_{x \in B \cap \QQ^n} \text{BOX}_{r(x)}(x) \]
+	which is a countable union since $\QQ^n$ is countable. Thus $B \in \sigma(\mathcal P)$.
+
+	Putting everything together, $\mathcal B(\RR^n) \subseteq \sigma(\mathcal P) \subseteq \sigma(\mathcal A) \subseteq \mathcal B(\RR^n)$
+\end{proof}
+
+\section{Lecture 4 (August 28): Properties of contents}
+
+\begin{theorem}[Properties of contents]
+	\label{thm:content_properties}
+	Let $\mathcal A \subseteq 2^\Omega$ be a semiring and let $\mu : \mathcal A \to [0,\infty]$ be a content. Then:
+	\begin{enumerate}[i)]
+		\item $\mu$ is monotone
+		\item $\mu$ is subadditive
+	\end{enumerate}
+	Moreover, if $\mathcal A$ is a ring, then:
+	\begin{enumerate}[i)]
+		\setcounter{enumi}{2}
+		\item $\mu(A \cup B)+\mu(A \cap B)=\mu(A)+\mu(B)$ $\forall A,B \in \mathcal A$
+		\item If $A_n \in \mathcal A$, $n \geq 1$, such that $A_m \cap A_n=\phi$ if $m \neq n$ and $\cup_{n \geq 1} A_n \in \mathcal A$, then $\mu(\cup_{n \geq 1} A_n) \geq \sum_{n \geq 1} \mu(A_n)$
+	\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+	\begin{enumerate}[i)]
+		\item Let $A,B \in \mathcal A$ and $A \subseteq B$. As $\mathcal A$ is a semiring, $B \setminus A=\cup_{i=1}^n C_i$, where $C_i \in \mathcal A$ are pairwise disjoint. Since $B=A \cup (\cup_{i=1}^n C_i)$ is a disjoint union, $\mu(B)=\mu(A)+\sum_{i=1}^n \mu(C_i) \geq \mu(A)$
+		\item Let $A,A_1,\ldots,A_m \in \mathcal A$ be such that $A \subseteq \cup_{i=1}^m A_i$. For $1 \leq n \leq m$, let $B_n=A_n \setminus \cup_{i=1}^{n-1} A_i$, which may or may not be in $\mathcal A$. By \Cref{lem:semiring_difference}, $B_n=\cup_{k=1}^{m_n} C_{n,k}$, where $C_{n,k} \in \mathcal A$ are pairwise disjoint. By the same lemma, $A_n \setminus B_n=A_n \setminus \cup_{k=1}^{m_n} C_{n,k}=\cup_{l=1}^{d_n} D_{n,l}$, where $D_{n,l} \in \mathcal A$ are pairwise disjoint. So
+		\begin{align*}
+			A_n &= B_n \cup (A_n \setminus B_n)=\left(\bigcup_{k=1}^{m_n} C_{n,k}\right) \cup \left(\bigcup_{l=1}^{d_n} D_{n,l}\right) \\
+			\implies \mu(A_n) &= \sum_{k=1}^{m_n} \mu(C_{n,k})+\sum_{l=1}^{d_n} \mu(D_{n,l})
+		\end{align*}
+		On the other hand, the $B_i$ are pairwise disjoint with $\cup_{i=1}^m B_i=\cup_{i=1}^m A_i$, so
+		\[ A=A \cap \left(\bigcup_{i=1}^m A_i\right)=A \cap \left(\bigcup_{i=1}^m B_i\right)=\bigcup_{i=1}^m (A \cap B_i)=\bigcup_{i=1}^m \bigcup_{k=1}^{m_i} (A \cap C_{i,k}) \]
+		is a disjoint union of the sets $A \cap C_{i,k} \in \mathcal A$. By additivity and monotonicity of $\mu$,
+		\begin{align*}
+			\mu(A)=\sum_{i=1}^m \sum_{k=1}^{m_i} \mu(A \cap C_{i,k}) &\leq \sum_{i=1}^m \sum_{k=1}^{m_i} \mu(C_{i,k}) \\
+			&\leq \sum_{i=1}^m \left(\sum_{k=1}^{m_i} \mu(C_{i,k})+\sum_{l=1}^{d_i} \mu(D_{i,l})\right)=\sum_{i=1}^m \mu(A_i)
+		\end{align*}
+		\item $A \cup B=(A \setminus B) \cup (A \cap B) \cup (B \setminus A)$ is a disjoint union, and $A \setminus B,A \cap B,B \setminus A \in \mathcal A$ since $\mathcal A$ is a ring. By additivity,
+		\begin{align*}
+			\mu(A \cup B)+\mu(A \cap B) &= \left[\mu(A \setminus B)+\mu(A \cap B)\right]+\left[\mu(B \setminus A)+\mu(A \cap B)\right] \\
+			&= \mu(A)+\mu(B)
+		\end{align*}
+		\item Since the $A_n$ are disjoint, $\mu$ is additive and $\mathcal A$ is a ring, $\forall m \in \NN$ we have
+		\[ \sum_{n=1}^m \mu(A_n)=\mu\left(\bigcup_{n=1}^m A_n\right) \leq \mu\left(\bigcup_{n \geq 1} A_n\right) \]
+		by monotonicity. Take $m \to \infty$.
+	\end{enumerate}
+\end{proof}
+
+\begin{theorem}[Union bound]
+	\label{thm:union_bound}
+	Let $\mathcal A \subseteq 2^\Omega$ be a $\sigma$-algebra and let $\mu : \mathcal A \to [0,\infty]$ be a measure. Then $\mu(\cup_{n \geq 1} A_n) \leq \sum_{n \geq 1} \mu(A_n)$ $\forall A_n \in \mathcal A$, $n \geq 1$
+\end{theorem}
+
+\begin{proof}
+	Let $B_n=A_n \setminus \cup_{i=1}^{n-1} A_i$. The $B_n$ are disjoint and $\cup_{n \geq 1} B_n=\cup_{n \geq 1} A_n$. Hence
+	\[ \mu\left(\bigcup_{n \geq 1} A_n\right)=\mu\left(\bigcup_{n \geq 1} B_n\right)=\sum_{n \geq 1} \mu(B_n) \leq \sum_{n \geq 1} \mu(A_n) \qedhere \]
+\end{proof}
+
+\begin{theorem}[Inclusion-Exclusion Formula]
+	Let $\mathcal A \subseteq 2^\Omega$ be a ring and let $\mu : \mathcal A \to [0,\infty]$ be a content. Let $A_1,\ldots,A_n \in \mathcal A$ be such that $\mu(\cup_{i=1}^n A_i)<\infty$. Then
+	\[ \mu\left(\bigcup_{i=1}^n A_i\right)=\sum_{k=1}^n (-1)^{k-1} \sum_{\{i_1,\ldots,i_k\} \subseteq [n]} \mu\left(\bigcap_{j=1}^k A_{i_j}\right) \]
+\end{theorem}
+
+\begin{proof}[Proof (not in the lecture notes)]
+	We use induction on $n$. The case $n=1$ is trivial. By monotonicity every measure below is finite, so we may subtract freely. By iii) of \Cref{thm:content_properties},
+	\[ \mu\left(\bigcup_{i=1}^n A_i\right)=\mu\left(\bigcup_{i=1}^{n-1} A_i\right)+\mu(A_n)-\mu\left(\bigcup_{i=1}^{n-1} (A_i \cap A_n)\right) \]
+	Apply the induction hypothesis to the two unions of $n-1$ sets. The first gives all the terms with $n \notin \{i_1,\ldots,i_k\}$. The second, with its minus sign, gives all the terms with $n \in \{i_1,\ldots,i_k\}$ and $k \geq 2$, and $\mu(A_n)$ is the remaining term.
+\end{proof}
+
+\begin{definition}[Monotone limits of sets]
+	\begin{enumerate}[i)]
+		\item $A_n \uparrow A$ if $A_n \subseteq A_{n+1}$ $\forall n \geq 1$ and $\cup_{n \geq 1} A_n=A$
+		\item $A_n \downarrow A$ if $A_n \supseteq A_{n+1}$ $\forall n \geq 1$ and $\cap_{n \geq 1} A_n=A$
+	\end{enumerate}
+\end{definition}
+
+\begin{definition}[Semicontinuity]
+	Let $\mathcal A \subseteq 2^\Omega$ be a ring and let $\mu$ be a content on $\mathcal A$.
+	\begin{enumerate}[i)]
+		\item $\mu$ is lower semicontinuous if $\lim_{n \to \infty} \mu(A_n)=\mu(A)$ whenever $A_n,A \in \mathcal A$ and $A_n \uparrow A$
+		\item $\mu$ is upper semicontinuous if $\lim_{n \to \infty} \mu(A_n)=\mu(A)$ whenever $A_n,A \in \mathcal A$, $A_n \downarrow A$ and $\exists n_0$ such that $\mu(A_{n_0})<\infty$
+		\item $\mu$ is $\phi$-continuous if $\lim_{n \to \infty} \mu(A_n)=0=\mu(\phi)$ whenever $A_n \in \mathcal A$, $A_n \downarrow \phi$ and $\exists n_0$ such that $\mu(A_{n_0})<\infty$
+	\end{enumerate}
+\end{definition}
+
+\begin{theorem}
+	\label{thm:continuity_equivalence}
+	Let $\mathcal A \subseteq 2^\Omega$ be a ring and let $\mu$ be a content on $\mathcal A$. Consider the statements:
+	\begin{enumerate}[i)]
+		\item $\mu$ is $\sigma$-additive
+		\item $\mu$ is $\sigma$-subadditive
+		\item $\mu$ is lower semicontinuous
+		\item $\mu$ is $\phi$-continuous
+		\item $\mu$ is upper semicontinuous
+	\end{enumerate}
+	Then $\text{i)} \iff \text{ii)} \iff \text{iii)} \implies \text{iv)} \iff \text{v)}$. If $\mu$ is finite, then also $\text{iv)} \implies \text{iii)}$, and so all of them are equivalent.
+\end{theorem}
+
+The proof is the first topic of the next lecture.
+
+\section{Lecture 5 (August 31): Continuity of contents}
+
+\begin{proof}[Proof of \Cref{thm:continuity_equivalence}]
+	\textbf{i) $\implies$ ii):} Let $A_n,A \in \mathcal A$ be such that $A \subseteq \cup_{n \geq 1} A_n$. Let $B_n=A_n \setminus \cup_{i=1}^{n-1} A_i$, which are disjoint and satisfy $\cup_{n \geq 1} B_n=\cup_{n \geq 1} A_n$. Then $\{A \cap B_n\}$ are disjoint, $A \cap B_n \in \mathcal A$ $\forall n \geq 1$ and $A \cap B_n \subseteq B_n \subseteq A_n$. Using i) and monotonicity,
+	\[ \mu(A)=\mu\left(A \cap \left(\bigcup_{n \geq 1} B_n\right)\right)=\mu\left(\bigcup_{n \geq 1} (A \cap B_n)\right)=\sum_{n \geq 1} \mu(A \cap B_n) \leq \sum_{n \geq 1} \mu(A_n) \]
+
+	\textbf{ii) $\implies$ i):} Let $A_n \in \mathcal A$, $n \geq 1$, be disjoint with $\cup_{n \geq 1} A_n \in \mathcal A$. Then $\mu(\cup_{n \geq 1} A_n) \geq \sum_{n \geq 1} \mu(A_n)$ since $\mu$ is a content on a ring (\Cref{thm:content_properties}), and $\mu(\cup_{n \geq 1} A_n) \leq \sum_{n \geq 1} \mu(A_n)$ by ii). So equality holds.
+
+	\textbf{i) $\implies$ iii):} Let $A_n,A \in \mathcal A$ with $A_n \uparrow A$. Let $B_1=A_1$ and $B_n=A_n \setminus A_{n-1}$ for $n>1$. Then $B_n \in \mathcal A$ are disjoint, $\cup_{i=1}^n B_i=A_n$ and $\cup_{n \geq 1} B_n=A$. So
+	\[ \mu(A)=\sum_{n \geq 1} \mu(B_n)=\lim_{n \to \infty} \sum_{i=1}^n \mu(B_i)=\lim_{n \to \infty} \mu(A_n) \]
+
+	\textbf{iii) $\implies$ i):} Let $A_n \in \mathcal A$, $n \geq 1$, be disjoint with $\cup_{n \geq 1} A_n \in \mathcal A$. Let $B_n=\cup_{i=1}^n A_i \in \mathcal A$, so $B_n \subseteq B_{n+1}$ and $\cup_{n \geq 1} B_n=\cup_{n \geq 1} A_n$. Then
+	\[ \mu\left(\bigcup_{n \geq 1} A_n\right)=\mu\left(\bigcup_{n \geq 1} B_n\right)=\lim_{n \to \infty} \mu(B_n)=\lim_{n \to \infty} \sum_{i=1}^n \mu(A_i)=\sum_{n \geq 1} \mu(A_n) \]
+
+	\textbf{v) $\implies$ iv):} iv) is the special case $A=\phi$ of v).
+
+	\textbf{iv) $\implies$ v):} Let $A_n,A \in \mathcal A$ with $A_n \downarrow A$. WLOG assume $\mu(A_1)<\infty$ (otherwise start the sequence at $n_0$). Let $B_n=A_n \setminus A \in \mathcal A$. Then $B_n \supseteq B_{n+1}$, $\mu(B_1)<\infty$ and $\cap_{n \geq 1} B_n=\phi$. By iv),
+	\[ 0=\lim_{n \to \infty} \mu(B_n)=\lim_{n \to \infty} \left[\mu(A_n)-\mu(A)\right] \implies \lim_{n \to \infty} \mu(A_n)=\mu(A) \]
+
+	\textbf{iii) $\implies$ iv):} Let $A_n \in \mathcal A$ with $A_n \downarrow \phi$ and WLOG assume $\mu(A_1)<\infty$. Let $B_n=A_1 \setminus A_n \in \mathcal A$, so $B_n \subseteq B_{n+1}$ and
+	\[ \bigcup_{n \geq 1} B_n=\bigcup_{n \geq 1} (A_1 \cap A_n^C)=A_1 \cap \left(\bigcap_{n \geq 1} A_n\right)^C=A_1 \cap \phi^C=A_1 \]
+	By iii), $\mu(A_1)=\lim_{n \to \infty} \mu(B_n)=\lim_{n \to \infty} \left[\mu(A_1)-\mu(A_n)\right] \implies \lim_{n \to \infty} \mu(A_n)=0$
+
+	\textbf{iv) $\implies$ iii) when $\mu$ is finite:} Let $A_n,A \in \mathcal A$ with $A_n \uparrow A$. Let $B_n=A \setminus A_n \in \mathcal A$, so $B_n \supseteq B_{n+1}$, $\cap_{n \geq 1} B_n=\phi$ and $\mu(B_1) \leq \mu(A)<\infty$. By iv),
+	\[ 0=\lim_{n \to \infty} \mu(B_n)=\lim_{n \to \infty} \left[\mu(A)-\mu(A_n)\right] \implies \lim_{n \to \infty} \mu(A_n)=\mu(A) \qedhere \]
+\end{proof}

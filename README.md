@@ -1,4 +1,4 @@
-# Theory of Probability v1.0
+# Theory of Probability v1.5
 
 These are the scribed notes for Dr. Manuj Mukherjee's _Theory of Probability_.
 
@@ -11,6 +11,19 @@ On a system with nix, just run `nix build`.
 
 _Pull requests are welcome!_
 You can email corrections directly to me as well.
+
+### Source layout
+
+`Napkin.tex` is the main file. The chapters are in `tex/`, with one folder for each part of the book:
+
+- `tex/frontmatter`: title page extras and preface
+- `tex/part-1-starting-out`: Chapters 0 to 2
+- `tex/part-2-basic-measure-theory`: Chapters 3 and 4
+- `tex/part-3-lebesgue-measure-and-cantor-set`: Chapters 5 to 8
+- `tex/part-4-basic-probability-theory`: Chapters 9 and 10
+- `tex/part-5-appendix`: solutions to the problem sets
+
+The shared setup is in `tex/preamble.tex`, `tex/macros.tex` and `tex/Qcircuit.tex`.
 
 ### Reference
 
