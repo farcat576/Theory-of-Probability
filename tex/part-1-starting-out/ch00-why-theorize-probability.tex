@@ -7,6 +7,20 @@
 This chapter explains why the usual definitions of probability are not enough,
 and gives some advice on how to read this book.
 
+\section{Why theory of probability}
+\begin{itemize}
+	\ii If you are working in theory, there may be situations where you need to deal with random variables taking values in uncountable sets.
+	These appear, for example, in communication, in learning theory, in stochastic control etc.
+	Thinking in terms of discrete probability spaces may not be enough in such cases.
+	\ii In your research, you may come across a situation where you need to study a complicated probabilistic system
+	(say graph percolations, stochastic integrals, distances between probability measures, concentration of measures, Brownian motion, ergodicity etc.).
+	It is quite difficult and time-consuming to start reading these from scratch,
+	and already having a solid theoretical grounding in probability helps in quickly picking up such advanced topics.
+	\ii For students, even if you are not working in theory, but you are undecided on what to do,
+	you can try to sit through this and gain some mathematical foundations.
+	Who knows, you might start liking theory.
+\end{itemize}
+
 \section{Two naive definitions}
 There are two definitions of probability that one usually meets first:
 \begin{itemize}
@@ -22,14 +36,12 @@ Measure theory fixes this by listing the properties that a probability should ha
 and then constructing objects that have them.
 
 \section{Prerequisites}
-As explained in the preface,
-the main prerequisite is a decent amount of mathematical maturity and an undergraduate level of familiarity with analysis.
-This means I expect the reader to know how
-to read and write an $\varepsilon-\delta$ proof, follow logical arguments about compact sets, and so on.
+To attend this ``course'', it is mandatory to have basic notions of set theory.
+The terminology about sets and functions that we need (e.g.\ ``what is a bijection?'')
+is recalled in \Cref{sec:sets_functions}.
 
-I also assume the reader is familiar with basic terminology
-about sets and functions (e.g.\ ``what is a bijection?'').
-If not, one should consult \Cref{sec:sets_functions}.
+In addition, knowledge of some notions from analysis such as limits, continuity,
+open/closed/compact sets, density of rationals, etc.\ are desired but not mandatory.
 
 \section{Deciding what to read}
 Here is a brief chart showing how the chapters depend on each other.
@@ -93,27 +105,41 @@ Here is a short overview of what you might expect to see in each part.
 As Dr.\ Manuj Mukherjee puts it,
 \begin{moral}
 We have progressed from the age of Bhimbetka.
+So no proof by pictures, Venn diagrams, or any other form of doodling.
+You are however encouraged to draw pictures to gain intuition.
 \end{moral}
-The rock shelters of Bhimbetka are famous for their prehistoric cave paintings.
-Back then, a picture on the wall was the best one could do. We can do better,
-so there will be no proof by pictures, Venn diagrams, or any other form of doodling.
+The rock shelters of Bhimbetka, in Madhya Pradesh, are famous for their cave paintings.
+The oldest ones are from the Mesolithic period, about 10,000 years ago,
+and people kept adding to them until historical times.
+\begin{center}
+	\includegraphics[width=0.7\textwidth]{media/bhimbetka.jpg}
+	\\ \scriptsize Riders and animals on the wall of a rock shelter in Bhimbetka. Image from \cite{img:bhimbetka}
+\end{center}
+
+What did mathematics look like back then?
+Nobody wrote it down, so we can only guess from the objects that were left behind.
+The Lebombo bone from southern Africa is about 40,000 years old and has 29 notches cut into it,
+and the Ishango bone from Central Africa is about 20,000 years old and has three columns of notches.
+Many people read them as tallies, or even as lunar calendars, but we do not know what they were for.
+If they are tallies, then this is mathematics as counting: one notch for each thing, and no symbols, statements or arguments.
+
+Writing changed what one could do.
+Around 1800 BC, Babylonian scribes made tables of Pythagorean triples on clay tablets,
+and knew $\sqrt 2$ to about six digits.
+In India, the Baudhayana Sulbasutra, from around 800 to 500 BC, explains how to lay out fire altars with ropes.
+It states what we now call the Pythagorean theorem, and gives the approximation
+\[ \sqrt 2 \approx 1+\frac13+\frac{1}{3 \cdot 4}-\frac{1}{3 \cdot 4 \cdot 34}=\frac{577}{408} \]
+This is a remarkable achievement, as $\left(\frac{577}{408}\right)^2=2+\frac{1}{408^2}$.
+But these texts are recipes. They tell us what to do, and not why it works.
+For an altar, that is enough, since nobody can see an error of two parts in a million.
+
+No amount of measuring will tell us, however, that \emph{no} fraction is equal to $\sqrt 2$.
+For this we need a proof, and proofs from clearly stated assumptions came later,
+most famously in Euclid's \emph{Elements} around 300 BC.
+This is the progress since the age of Bhimbetka, and we will hold on to it.
 A proof is made of definitions and logical steps, written out in words and symbols.
 
-You are however encouraged to draw pictures to gain intuition.
-A picture can tell you what to prove and where to look for the proof,
-and it is often the quickest way to see why a statement should be true.
-Just remember to turn it into an argument afterwards.
-
-So read this book with pencil and paper, and keep the doodles around the proof instead of inside it:
-
-\begin{center}
-	\includegraphics[width=0.5\textwidth]{media/read-with-pencil.jpg}
-	\\ \scriptsize Image from \cite{img:read_with_pencil}
-\end{center}
-If you've printed out a hard copy, then write in the margins.
-If you're trying to save paper, grab a notebook.
-Either way, make sure you can write (and doodle).
-
+\needspace{10\baselineskip}
 \section{What do we know about sets so far?}
 \label{sec:sets_functions}
 
